@@ -66,7 +66,7 @@ canvas{display:block;width:100%;height:auto}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
-nav div{display:flex;max-width:560px;width:100%}
+nav div{display:flex;max-width:560px;width:100%}nav button{padding:0 4px}
 nav button{flex:1;background:none;border-radius:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mute)}
 nav button.on{color:var(--sea)}
 nav svg{width:26px;height:26px}
@@ -89,6 +89,23 @@ nav svg{width:26px;height:26px}
 .modal.on{display:flex}
 .modal .panel{max-width:360px;width:100%;text-align:center}
 .code{font-size:30px;font-weight:900;letter-spacing:.12em;color:var(--coral);margin:8px 0}
+
+.mapwrap{position:relative;border-radius:20px;overflow:hidden;background:#bfeef0;border:1px solid var(--line);touch-action:none;height:min(62vh,520px)}
+:root[data-theme=dark] .mapwrap{background:#0b4a55}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mapwrap{background:#0b4a55}}
+#map{display:block;width:100%;height:100%;cursor:grab;user-select:none}
+#map text{font:700 13px "Noto Sans TC",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3.5px;fill:#0b2a2f}
+.mz{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.mz button{width:44px;padding:0;background:#fff;color:#0b2a2f;box-shadow:0 2px 8px #0003;font-size:20px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px}
+.chips button{flex:none;background:var(--sea2);font-size:14px;min-height:38px;border-radius:99px}
+.chips button.on{background:var(--sea);color:#fff}
+.legend{font-size:13px;color:var(--mute);margin:6px 0 0}
+.spot h3{font-size:22px;margin:0}.spot .tag{display:inline-block;font-size:13px;border-radius:99px;padding:1px 10px;background:var(--sea2);margin:6px 6px 8px 0}
+.spot .tag.approx{background:var(--sand)}
+.spot dl{margin:8px 0 0;display:grid;gap:8px}.spot dt{font-weight:700;font-size:14px;color:var(--sea)}.spot dd{margin:0}
+.tips li{margin-bottom:10px}.tips b{display:block}
+.src{font-size:13px;color:var(--mute)}.src a{color:var(--sea)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -206,6 +223,26 @@ nav svg{width:26px;height:26px}
   </div>
 </section>
 
+<!-- 地圖 -->
+<section class="view" id="v-map">
+  <h2>小琉球景點地圖</h2>
+  <p class="mute" style="margin-bottom:0">拖曳移動、雙指或滾輪縮放，點圖示看介紹與保育須知。</p>
+  <div class="chips" id="chips"></div>
+  <div class="mapwrap">
+    <svg id="map" role="img" aria-label="小琉球景點示意地圖"></svg>
+    <div class="mz"><button id="zin" aria-label="放大">+</button><button id="zout" aria-label="縮小">−</button><button id="zre" aria-label="重設" style="font-size:14px">全島</button></div>
+  </div>
+  <p class="legend">實心圓框：依公開座標標示。虛線圓框：依方位描述的大略位置（示意）。本圖為示意，不可用於導航。</p>
+  <div class="panel spot" id="spot" style="margin-top:12px"></div>
+  <div class="panel" style="margin-top:12px">
+    <h2 style="font-size:24px">讓小琉球玩得更好的建議</h2>
+    <ol class="tips" id="tips" style="padding-left:20px;margin:0"></ol>
+  </div>
+  <div class="panel src" style="margin-top:12px">
+    <b>資料來源</b>：景點座標取自維基百科條目（花瓶岩、美人洞、龍蝦洞）與 Mapcarta（烏鬼洞），其餘位置依維基百科「琉球嶼」及旅遊網站的方位描述示意；潮間帶管制依屏東縣政府公告（<a href="https://www.storm.mg/lifestyle/5089851">風傳媒報導</a>）；勸阻統計為海洋保育署 2025 年發布之 2024 年琉球保育巡守報告。規定可能更新，出發前請查「屏東縣潮琉生態保育網」。
+  </div>
+</section>
+
 <!-- 知識卡 -->
 <section class="view" id="v-know">
   <h2>為什麼不能撿？</h2>
@@ -219,6 +256,7 @@ nav svg{width:26px;height:26px}
 <nav><div>
   <button class="on" data-v="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>貼圖相機</button>
   <button data-v="pts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>集點兌換</button>
+  <button data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>景點地圖</button>
   <button data-v="know"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h10l4 4v12H5z"/><path d="M9 11h6M9 15h6"/></svg>知識卡</button>
 </div></nav>
 
@@ -285,7 +323,7 @@ function loadImg(src){const im=new Image();im.onload=()=>{
   base=document.createElement("canvas");base.width=cv.width;base.height=cv.height;
   base.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
   $("#blurNote").textContent="分享前請確認畫面中的臉都已打上馬賽克。";
-  items=[];blurs=[];sel=null;verdict=null;awarded=false;show("edit");draw();analyze();
+  items=[];blurs=[];sel=null;verdict=null;awarded=false;show("edit");draw();addPending();analyze();
  };im.src=src}
 $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);loadImg(u);e.target.value=""};
 $("#demo").onclick=()=>{ // 範例圖：用程式畫一張海邊照片
@@ -468,6 +506,116 @@ $("#coupons").onclick=e=>{const b=e.target.closest("[data-r]");if(!b||b.disabled
  $("#mP").textContent="這是示意兌換碼，提案展示用，店家無法實際使用。";$("#modal").classList.add("on")};
 $("#mX").onclick=()=>$("#modal").classList.remove("on");
 $("#reset").onclick=()=>{if($("#reset").dataset.k){S={pts:0,log:[],quiz:{},red:[]};save();renderPts();renderCards();$("#reset").textContent="清除點數（重新試玩）";delete $("#reset").dataset.k;toast("已清除")}else{$("#reset").dataset.k=1;$("#reset").textContent="再按一次確認清除"}};
+
+/* ---------- 景點地圖 ---------- */
+const CAT={tide:"潮間帶",cave:"洞穴岩石",view:"看海夕陽",port:"港口",cult:"人文"};
+const SPOTS=[
+ {id:"vase",n:"花瓶岩",c:"cave",lat:22.35567,lon:120.38075,ap:0,side:2,
+  d:"珊瑚礁岩受海水侵蝕成「頭大身細」的岩柱，是小琉球的地標。周邊淺水常有綠蠵龜出沒。",
+  r:"看海龜不追、不摸、不餵、不擋路。退潮走礁岩時不踩珊瑚，石頭、貝殼都留在原地。",
+  t:"白沙港下船後的第一站，人最集中。建議清晨或傍晚再來，中午先往南、往東玩。",sl:"花瓶岩看海龜/只看不摸"},
+ {id:"zhongao",n:"中澳沙灘",c:"view",lat:22.3536,lon:120.3848,ap:1,side:-2,
+  d:"北岸的沙灘，適合戲水、浮潛。",r:"沙灘上的貝殼、珊瑚碎片不帶走；離開前把鞋裡的沙拍回沙灘。",t:"與花瓶岩相鄰，可同一趟走完，避開正午最熱時段。",sl:"沙子也是小琉球的/拍一拍再走"},
+ {id:"baisha",n:"白沙觀光港",c:"port",lat:22.3542,lon:120.3768,ap:1,side:-2,
+  d:"島北端的主要交通船碼頭，多數遊客從這裡登島。",r:"登島前先看「只看不拿」守則，把行李裡的塑膠袋留著裝垃圾。",t:"下船潮集中，建議反向環島，先去南邊與東邊景點。",sl:"小琉球你了！/今天只帶走照片"},
+ {id:"duzi",n:"肚仔坪潮間帶",c:"tide",lat:22.3500,lon:120.3672,ap:1,side:-1,
+  d:"西北側的潮間帶，退潮可觀察海參、螃蟹、螺貝，也是看夕陽的熱點。",
+  r:"保育示範區：同時段限 300 人，只走規劃路線；12/1–3/31 休養期禁止進入；4/1–6/15 夜間 20 時至清晨 5 時禁入；夜觀須用紅光手電筒。",
+  t:"查好潮汐，退潮前後跟著解說員去。看完生物一定放回原處。",sl:"海參不是紀念品/看完請放回"},
+ {id:"beauty",n:"美人洞",c:"cave",lat:22.35289,lon:120.37183,ap:0,side:2,
+  d:"珊瑚礁岩的溶蝕洞穴與海蝕地形，旁有望海亭。需購票，可與山豬溝、烏鬼洞買聯票。",
+  r:"步道兩旁的寄居蟹、陸蟹與螺貝不抓不帶走，不爬上礁岩。",t:"中午太陽大時適合走有遮蔭的洞穴與步道，把潮間帶留到退潮時段。",sl:"寄居蟹在找房子/殼請留給牠"},
+ {id:"geban",n:"蛤板灣（威尼斯海灘）",c:"view",lat:22.3462,lon:120.3615,ap:1,side:-1,
+  d:"西岸的貝殼砂海灘，砂子由貝殼與珊瑚碎屑累積而成，是看夕陽的熱門地點。",
+  r:"屬自然人文生態景觀區。貝殼砂一粒都不裝走，不撿貝殼。",t:"夕陽時段人潮多，可改去落日亭或杉福分流。",sl:"這片沙是貝殼變的/一粒都不帶走"},
+ {id:"shanfu",n:"杉福潮間帶・生態廊道",c:"tide",lat:22.3395,lon:120.3572,ap:1,side:-1,
+  d:"西岸潮間帶與海岸步道，有舊軍事碉堡與高處看海的視野。",
+  r:"保育示範區：同時段限 300 人，只走規劃路線；12/1–3/31 休養期禁止進入；4/1–6/15 夜間禁入；夜觀用紅光。",
+  t:"與山豬溝相鄰，適合安排在下午；冬季休養期改走步道看海。",sl:"翻開的石頭/記得翻回去"},
+ {id:"pig",n:"山豬溝",c:"cave",lat:22.3355,lon:120.3605,ap:1,side:1,
+  d:"珊瑚礁岩裂谷與海岸林步道，有「一線天」地形。需購票（聯票）。",r:"不摘植物、不抓昆蟲和陸蟹，留在步道上。",t:"潮間帶休養期（12–3 月）的好去處。",sl:"森林裡的蟹也是居民/不抓不帶走"},
+ {id:"wugui",n:"烏鬼洞",c:"cave",lat:22.33019,lon:120.35648,ap:0,side:1,
+  d:"西南側的珊瑚礁洞穴，有窄洞、石階與礁岩上的觀景亭，伴隨島上的歷史傳說。需購票（聯票）。",r:"洞內不刻字、不帶走鐘乳與礁石碎片。",t:"與山豬溝、美人洞一起用聯票安排半天。",sl:"礁石是小魚的幼稚園/拍照就好"},
+ {id:"sunset",n:"落日亭",c:"view",lat:22.3238,lon:120.3615,ap:1,side:1,
+  d:"島的西南角，看夕陽的觀景點。",r:"不在礁岩上放天燈、不留垃圾。",t:"蛤板灣夕陽太擠時的替代選擇。",sl:"夕陽帶走/貝殼留下"},
+ {id:"yucheng",n:"漁埕尾潮間帶",c:"tide",lat:22.3228,lon:120.3735,ap:1,side:1,
+  d:"南側的潮間帶，生物多樣性高，常見海參、陽燧足與螺貝。",
+  r:"保育示範區：同時段限 300 人，只走規劃路線；12/1–3/31 休養期禁止進入；4/1–6/15 夜間禁入；夜觀用紅光。",
+  t:"比北邊潮間帶人少，適合分流。務必先查潮汐。",sl:"小琉球你了！/貝殼是寄居蟹的家"},
+ {id:"houshi",n:"厚石裙礁（紅番石、觀音石）",c:"cave",lat:22.3285,lon:120.3795,ap:1,side:1,
+  d:"東南側的裙礁地形，有紅番石、觀音石、老鼠石等象形岩。",r:"踩礁時不翻石頭，翻了請照原樣放回；不碰觸珊瑚。",t:"環島順路停留 20–30 分鐘拍照，人潮比北岸少。",sl:"放回去！/它在等漲潮"},
+ {id:"light",n:"白燈塔（琉球嶼燈塔）",c:"cult",lat:22.3335,lon:120.3815,ap:1,side:1,
+  d:"位於島東南的山丘上，白色燈塔可眺望海面。",r:"沿步道行走，不採摘海岸植物。",t:"可搭配厚石裙礁，安排在上午人少時。",sl:"從高處看海/只看不拿"},
+ {id:"lobster",n:"龍蝦洞",c:"tide",lat:22.34486,lon:120.38831,ap:0,side:1,
+  d:"東岸的海蝕洞，周邊有珊瑚礁、壺穴與溝槽，退潮時才能走到。",r:"屬自然人文生態景觀區。壺穴裡的小魚、螃蟹只看不抓。",t:"漲潮時危險，務必查潮汐；東岸人潮通常比北岸少。",sl:"壺穴裡的小魚/讓牠繼續游"},
+ {id:"dafu",n:"大福漁港",c:"port",lat:22.3405,lon:120.3868,ap:1,side:-1,
+  d:"東岸的漁港，可以看到在地漁業的日常。",r:"不餵食港內魚群與海龜。",t:"可在附近用餐，支持在地店家。",sl:"漁港的海/也要乾乾淨淨"},
+ {id:"biyun",n:"碧雲寺",c:"cult",lat:22.3445,lon:120.3745,ap:1,side:1,
+  d:"島中央的寺廟，是在地信仰中心之一。",r:"參拜保持安靜，尊重在地習俗。",t:"雨天或中午炎熱時，可改看人文景點。",sl:"小琉球的故事/用眼睛帶走"}
+];
+const TIPS=[
+ ["把高峰分散開","下船人潮集中在北端的花瓶岩、白沙港一帶。建議反向環島，先去東岸與南岸（龍蝦洞、厚石裙礁、漁埕尾），傍晚再回北邊。"],
+ ["潮間帶看潮汐、跟解說員","杉福、肚仔坪、漁埕尾是保育示範區：同時段限 300 人、只走規劃路線、夜觀用紅光。出發前查潮汐表，退潮前後再去。"],
+ ["按季節換玩法","12 月到 3 月是潮間帶休養期，禁止進入，可改走美人洞、山豬溝、烏鬼洞等步道，或搭半潛艇。3 到 6 月是勸阻高峰：2024 年 4 月單月就勸阻 52 次（海洋保育署）。"],
+ ["最常見的違規是一彎腰","2024 年巡守隊勸阻 291 次，撿拾石頭貝殼 159 次、採集或騷擾生物 113 次。帶孩子去潮間帶，先約好「只看不拿」，讓孩子當抓拍隊長。"],
+ ["看海龜保持距離","不追、不摸、不餵、不擋住牠上來換氣的路。浮潛選有保育觀念的業者。"],
+ ["熱門夕陽點有替代","蛤板灣夕陽很擠時，可改去落日亭或杉福生態廊道，一樣看得到海上夕陽。"],
+ ["用 App 把守護變成紀念","每個景點都有專屬標語，按「用專屬標語拍照」會放上「上上之選」貼圖，分享就是宣導。"],
+ ["給管理單位的建議","在花瓶岩、肚仔坪等熱點放「你了拍照框」與 QR Code；用 App 的匿名統計找出擁擠時段，調整巡守與解說人力；把店家優惠與離峰景點綁在一起，引導遊客分流。"]
+];
+const MX=lon=>(lon-120.350)*10296,MY=lat=>(22.362-lat)*11075;
+const COAST=[[120.3760,22.3560],[120.3810,22.3551],[120.3862,22.3531],[120.3898,22.3492],[120.3900,22.3450],[120.3884,22.3400],[120.3852,22.3340],[120.3805,22.3272],[120.3745,22.3208],[120.3680,22.3196],[120.3620,22.3226],[120.3572,22.3278],[120.3553,22.3330],[120.3560,22.3400],[120.3606,22.3468],[120.3668,22.3518],[120.3712,22.3540]];
+const GLY={tide:'<path d="M-6 1q3-3 6 0t6 0M-6 5q3-3 6 0t6 0" stroke="#fff" stroke-width="1.8" fill="none"/>',
+ cave:'<path d="M-6 6V1a6 6 0 0 1 12 0v5h-3V2a3 3 0 0 0-6 0v4z" fill="#fff"/>',
+ view:'<path d="M-6 4h12M-4 4a4 4 0 0 1 8 0" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M0-6v2M-5-3l1.4 1.4M5-3l-1.4 1.4" stroke="#fff" stroke-width="1.6"/>',
+ port:'<path d="M0-6v11M-5 1q5 7 10 0M-3-3h6" stroke="#fff" stroke-width="1.8" fill="none"/>',
+ cult:'<path d="M-7-1 0-6l7 5M-5-1v6h10v-6" stroke="#fff" stroke-width="1.8" fill="none"/>'};
+const COL={tide:"#0098a8",cave:"#8a6d4b",view:"#ff8a3c",port:"#3f5f9e",cult:"#b0457a"};
+const map=$("#map"),VB0={x:-70,y:-30,w:580,h:530};let vb={...VB0},flt="all",cur=null,pendingSl=null;
+function renderMap(){
+ const coast=COAST.map(([lo,la],i)=>(i?"L":"M")+MX(lo).toFixed(1)+" "+MY(la).toFixed(1)).join("")+"Z";
+ map.innerHTML=`<defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".25"/></filter></defs>
+ <path d="${coast}" fill="none" stroke="#8fdde3" stroke-width="40" stroke-linejoin="round" opacity=".55"/>
+ <path d="${coast}" fill="none" stroke="#e6fbfb" stroke-width="14" stroke-linejoin="round" opacity=".8"/>
+ <path d="${coast}" fill="#f6dfa6" stroke="#e2c27a" stroke-width="2" stroke-linejoin="round" filter="url(#sh)"/>
+ <path d="${coast}" fill="#a9d18e" transform="translate(${MX(120.3725)} ${MY(22.3385)}) scale(.78) translate(${-MX(120.3725)} ${-MY(22.3385)})" opacity=".85"/>
+ <text x="${MX(120.3705)}" y="${MY(22.3345)}" text-anchor="middle" style="font-size:22px;opacity:.35;stroke:none;fill:#2e5a2a">琉球嶼</text>
+ <g id="pins">${SPOTS.map((s,i)=>`<g class="pin" data-i="${i}" style="cursor:pointer"><circle r="15" fill="transparent"/>
+  <circle r="11" fill="${COL[s.c]}" stroke="#fff" stroke-width="2.5" ${s.ap?'stroke-dasharray="4 2.5"':""}/>${GLY[s.c]}
+  <text x="${Math.abs(s.side)===2?0:s.side*15}" y="${s.side===2?-17:s.side===-2?27:4.5}" text-anchor="${Math.abs(s.side)===2?"middle":s.side>0?"start":"end"}">${s.n.replace(/（.*）/,"")}</text></g>`).join("")}</g>`;
+ setVB()}
+function setVB(){const k=vb.w/VB0.w;map.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+ map.querySelectorAll(".pin").forEach(g=>{const s=SPOTS[g.dataset.i];g.style.display=flt==="all"||flt===s.c?"":"none";
+  g.setAttribute("transform",`translate(${MX(s.lon)} ${MY(s.lat)}) scale(${Math.max(.32,k)})`);g.style.opacity=cur&&cur!==s?.75:1})}
+function fitAspect(){const r=map.clientWidth/map.clientHeight||1;const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;if(vb.w/vb.h<r)vb.w=vb.h*r;else vb.h=vb.w/r;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2}
+function zoom(f,cx,cy){const nw=Math.min(900,Math.max(60,vb.w*f)),k=nw/vb.w;cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;
+ vb={x:cx-(cx-vb.x)*k,y:cy-(cy-vb.y)*k,w:nw,h:vb.h*k};setVB()}
+const toMap=(x,y)=>{const r=map.getBoundingClientRect();return[vb.x+(x-r.left)/r.width*vb.w,vb.y+(y-r.top)/r.height*vb.h]};
+const ptrs=new Map();let moved=0,pinch=0;
+map.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;map.setPointerCapture(e.pointerId)});
+map.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId),r=map.getBoundingClientRect();
+ if(ptrs.size===1){const dx=(e.clientX-p.x)/r.width*vb.w,dy=(e.clientY-p.y)/r.height*vb.h;vb.x-=dx;vb.y-=dy;moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});setVB()}
+ else{const o=[...ptrs.values()];const d0=Math.hypot(o[0].x-o[1].x,o[0].y-o[1].y);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const n=[...ptrs.values()];
+  const d1=Math.hypot(n[0].x-n[1].x,n[0].y-n[1].y);const [cx,cy]=toMap((n[0].x+n[1].x)/2,(n[0].y+n[1].y)/2);if(d0&&d1)zoom(d0/d1,cx,cy);moved=99;pinch=1}});
+const pend=e=>{ptrs.delete(e.pointerId);if(!ptrs.size){if(moved<8&&!pinch){const g=document.elementFromPoint(e.clientX,e.clientY)?.closest(".pin");if(g)pick(+g.dataset.i)}pinch=0}};
+map.addEventListener("pointerup",pend);map.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId)});
+map.addEventListener("wheel",e=>{e.preventDefault();const [cx,cy]=toMap(e.clientX,e.clientY);zoom(e.deltaY>0?1.15:1/1.15,cx,cy)},{passive:false});
+$("#zin").onclick=()=>zoom(1/1.4);$("#zout").onclick=()=>zoom(1.4);$("#zre").onclick=()=>{vb={...VB0};fitAspect();setVB()};
+$("#chips").innerHTML=[["all","全部"],...Object.entries(CAT)].map(([k,v])=>`<button data-f="${k}" class="${k==="all"?"on":""}">${v}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;flt=b.dataset.f;document.querySelectorAll("#chips button").forEach(x=>x.classList.toggle("on",x===b));setVB()};
+function pick(i){const s=SPOTS[i];cur=s;setVB();
+ $("#spot").innerHTML=`<h3>${s.n}</h3><span class="tag">${CAT[s.c]}</span><span class="tag ${s.ap?"approx":""}">${s.ap?"位置示意":"依公開座標"}</span>
+ <p>${s.d}</p><dl><dt>保育須知</dt><dd>${s.r}</dd><dt>玩法建議</dt><dd>${s.t}</dd><dt>專屬標語</dt><dd>「${s.sl.replace("/","，")}」</dd></dl>
+ <button class="big" id="useSl" style="margin-top:12px">用專屬標語拍照</button>`;
+ $("#useSl").onclick=()=>{pendingSl=s.sl.replace("/","\n");document.querySelector('nav button[data-v="cam"]').click();
+  if(base&&!$("#edit").hidden){addPending()}else{show("start");toast("拍一張照片，專屬標語會自動貼上")}};
+ $("#spot").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function addPending(){if(!pendingSl||!base)return;sel={type:"txt",t:pendingSl,g:"top",x:cv.width/2,y:cv.height*.2,s:1,r:-.04};items.push(sel);pendingSl=null;draw();toast("已貼上景點專屬標語（上上之選）")}
+$("#tips").innerHTML=TIPS.map(([h,b])=>`<li><b>${h}</b>${b}</li>`).join("");
+renderMap();
+document.querySelector('nav button[data-v="map"]').addEventListener("click",()=>requestAnimationFrame(()=>{if(!map._f){map._f=1;fitAspect();setVB()}}));
+new ResizeObserver(()=>{if(map.clientWidth){fitAspect();setVB()}}).observe(map);
+$("#spot").innerHTML='<p class="mute" style="margin:0">點地圖上的圖示，看景點介紹、保育須知與專屬標語。</p>';
 
 /* ---------- 知識卡 ---------- */
 function renderCards(){$("#cards").innerHTML=CARDS.map((c,i)=>{const done=S.quiz[i];
