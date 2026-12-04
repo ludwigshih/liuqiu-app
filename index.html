@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0098a8">
+<meta name="theme-color" content="#0b3c44">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -107,6 +107,46 @@ nav svg{width:26px;height:26px}
 .spot dl{margin:8px 0 0;display:grid;gap:8px}.spot dt{font-weight:700;font-size:14px;color:var(--sea)}.spot dd{margin:0}
 .tips li{margin-bottom:10px}.tips b{display:block}
 .src{font-size:13px;color:var(--mute)}.src a{color:var(--sea)}
+
+/* ---- 質感外框 ---- */
+:root{--bg:light-dark(#f6f8f7,#06191c);--card:light-dark(#ffffff,#0c272b);--ink:light-dark(#0f2a2e,#eaf4f2);--mute:light-dark(#5b6f71,#9db6b7);
+--sea:#0a7d88;--deep:#0b3c44;--sea2:light-dark(#e4f1ef,#12363b);--sand:light-dark(#f3e6c9,#3b331f);--coral:#ff6a4d;--line:light-dark(#e3e9e7,#1b4046);
+--shadow:0 1px 2px rgba(11,60,68,.06),0 10px 28px rgba(11,60,68,.08)}
+body{letter-spacing:.01em}
+header{background:linear-gradient(135deg,var(--deep),var(--sea));padding:16px 20px;box-shadow:0 6px 24px rgba(11,60,68,.25)}
+header h1{font-size:19px;letter-spacing:.08em}
+header h1::after{content:"只看不拿・拍照帶走";display:block;font-size:11px;font-weight:400;letter-spacing:.2em;opacity:.75;margin-top:2px}
+.pts{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);padding:6px 14px}
+main{padding:22px 18px}
+h2{font-size:30px;letter-spacing:-.01em}
+h3{font-size:16px;letter-spacing:.04em}
+.panel,.kc{border:0;border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+:root[data-theme=dark] .panel,:root[data-theme=dark] .kc{box-shadow:none;border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .panel,:root:not([data-theme=light]) .kc{box-shadow:none;border:1px solid var(--line)}}
+.tools{gap:14px}
+.hero{border-radius:26px;box-shadow:var(--shadow);background:var(--card)}
+.hero .txt{padding:22px 20px 20px}
+.hero .big svg{width:24px;height:24px;display:inline-block;flex:none}
+button{border-radius:14px;transition:transform .12s,box-shadow .2s,background .2s}
+button:active{transform:scale(.97)}
+.big{border-radius:16px;font-weight:900;letter-spacing:.04em;box-shadow:0 10px 22px rgba(255,106,77,.32)}
+.big.nav{box-shadow:0 10px 22px rgba(10,125,136,.28)}
+.sec{background:var(--sea)}
+.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.strip button{border-radius:12px;box-shadow:inset 0 0 0 1px rgba(15,42,46,.06)}
+.strip button.top{background:linear-gradient(135deg,#ffe07a,#ffc94a)}
+.tier>b span{background:var(--deep);color:#fff}
+.ai{border-radius:16px}
+.stage{border-radius:22px;box-shadow:var(--shadow)}
+nav{background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav button{font-size:12px;letter-spacing:.04em}
+nav button svg{width:56px;height:30px;padding:3px 15px;border-radius:99px;transition:background .2s}
+nav button.on svg{background:var(--sea2)}
+nav button.on{color:var(--sea);font-weight:900}
+.toast{border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mapwrap{border:0;box-shadow:var(--shadow);border-radius:24px}
+.chips button{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chips button.on{box-shadow:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -153,7 +193,7 @@ nav svg{width:26px;height:26px}
     <div class="stage"><canvas id="cv"></canvas></div>
     <div class="selbar" id="selbar">
       <button class="ghost" data-z="-1">縮小</button><button class="ghost" data-z="1">放大</button>
-      <button class="ghost" id="flipH">左右翻</button><button class="ghost" id="flipV">上下翻</button><button class="ghost" id="rot">轉</button><button class="ghost" id="del">移除</button>
+      <button class="ghost" id="talk">對白</button><button class="ghost" id="flipH">左右翻</button><button class="ghost" id="flipV">上下翻</button><button class="ghost" id="rot">轉</button><button class="ghost" id="del">移除</button>
     </div>
     <p class="note">拖曳貼圖可移動，點一下選取後可縮放。</p>
     <div class="tools">
@@ -170,7 +210,7 @@ nav svg{width:26px;height:26px}
       <div class="panel">
         <h3>AI 動作判定</h3>
         <div class="ai" id="aiBox"><div><b id="aiT">AI 準備中…</b><span id="aiP" class="mute">第一次使用要下載約 20 MB 的辨識模型，之後就快了。</span></div></div>
-        <p class="note" style="margin:10px 0 6px">人形剪影：點一個放上照片，選取後可以左右翻、上下翻。</p>
+        <p class="note" style="margin:10px 0 6px">人形剪影：點一個放上照片，會附上一句內心話。選取後可以翻轉，或按「對白」關掉。</p>
         <div class="strip sils" id="sils"></div>
         <button style="background:var(--coral);color:#fff;width:100%;margin-top:8px" id="caught">手動抓到了</button>
         <p class="note">AI 偵測到「彎腰、手伸向地面」會自動抓拍、套上剪影與警告貼圖；偵測到「蹲下觀察、雙手沒碰地」，有計點標語的照片再加 5 點。辨識全部在手機上執行，照片不上傳。</p>
@@ -271,11 +311,15 @@ nav svg{width:26px;height:26px}
 {
 const $=s=>document.querySelector(s);
 const STK=[
- {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"礁石是小魚的幼稚園\n翻開記得翻回去"},{g:"top",t:"鸚哥魚在幫珊瑚打掃\n只看不抓"},
+ {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？"},
+ {g:"top",t:"你帶走的不是貝殼\n是螃蟹的整個人生"},{g:"top",t:"礁石下面是托兒所\n翻開記得翻回去"},
+ {g:"top",t:"鸚哥魚在幫珊瑚打掃\n請勿打擾，謝謝"},{g:"top",t:"海龜不是寵物\n是小琉球的同事"},
  {g:"top",t:"放回去！\n它在等漲潮",w:1},{g:"top",t:"貪小利，賠大益\n生態是小琉球的飯碗",w:1},
  {g:"must",t:"這顆石頭想留在家"},{g:"must",t:"只看不拿\n海龜會記得你"},{g:"must",t:"拍照帶走，貝殼留下"},
+ {g:"must",t:"手放口袋\n眼睛負責看就好"},{g:"must",t:"一顆也不行\n真的，一顆也不行"},{g:"must",t:"石頭：我不想搬家"},
  {g:"must",t:"不撿、不拿、不騷擾"},{g:"must",t:"蹲下看，不伸手"},
- {g:"free",t:"小琉球你了！"},{g:"free",t:"⚠ 警告：偵測到彎腰",w:1},{g:"free",t:"今日抓拍隊長"},{g:"free",t:"提醒不是公審 ♡"},{g:"free",t:"海龜好可愛"}
+ {g:"free",t:"小琉球你了！"},{g:"free",t:"⚠ 警告：偵測到彎腰",w:1},{g:"free",t:"今日抓拍隊長"},{g:"free",t:"我負責拍\n你負責不撿"},
+ {g:"free",t:"曬黑了但很快樂"},{g:"free",t:"提醒不是公審 ♡"},{g:"free",t:"海龜好可愛"}
 ];
 const PTS={top:10,must:5,free:0};
 const CARDS=[
@@ -349,12 +393,12 @@ function measure(it){ // 回傳貼圖寬高
  const lines=it.t.split("\n");const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+fs*1.2;
  return{w,h:lines.length*fs*1.25+fs*.8,fs,lines}}
 const POSES=[
- {n:"彎腰撿貝殼",L:[[[48,98],[60,52],[70,98]],[[60,52],[28,44]],[[32,46],[26,84]],[[36,47],[40,82]]],h:[18,46],p:["shell",26,90]},
- {n:"蹲下抓螃蟹",L:[[[44,98],[40,62],[55,72],[66,64],[62,98]],[[55,72],[46,44]],[[46,44],[36,70],[28,90]],[[46,44],[60,62],[50,80]]],h:[44,32],p:["crab",26,94]},
- {n:"翻石頭",L:[[[52,98],[56,76],[62,54],[70,76],[72,98]],[[62,54],[32,52]],[[34,52],[30,74],[26,80]],[[38,52],[40,72],[38,80]]],h:[22,56],p:["rock",32,86]},
- {n:"偷塞口袋",L:[[[42,98],[45,79],[50,60],[56,79],[58,98]],[[50,60],[50,30]],[[50,32],[40,46],[46,58]],[[50,32],[62,44],[60,58]]],h:[55,18],p:["shell",47,62]},
- {n:"炫耀戰利品",L:[[[42,98],[44,80],[50,62],[56,80],[58,98]],[[50,62],[50,32]],[[50,34],[64,22],[68,10]],[[50,34],[38,48],[36,62]]],h:[48,19],p:["shell",70,6]},
- {n:"伸手摸海龜",L:[[[96,48],[80,46],[60,52],[80,58],[94,62]],[[60,52],[32,50]],[[32,50],[18,62],[8,70]],[[34,52],[30,66],[26,74]]],h:[22,44],p:["turtle",12,84]}
+ {n:"彎腰撿貝殼",say:"就一顆而已啦…",L:[[[48,98],[60,52],[70,98]],[[60,52],[28,44]],[[32,46],[26,84]],[[36,47],[40,82]]],h:[18,46],p:["shell",26,90]},
+ {n:"蹲下抓螃蟹",say:"螃蟹：放開我！",L:[[[44,98],[40,62],[55,72],[66,64],[62,98]],[[55,72],[46,44]],[[46,44],[36,70],[28,90]],[[46,44],[60,62],[50,80]]],h:[44,32],p:["crab",26,94]},
+ {n:"翻石頭",say:"下面好像有人住…",L:[[[52,98],[56,76],[62,54],[70,76],[72,98]],[[62,54],[32,52]],[[34,52],[30,74],[26,80]],[[38,52],[40,72],[38,80]]],h:[22,56],p:["rock",32,86]},
+ {n:"偷塞口袋",say:"我口袋沒東西喔",L:[[[42,98],[45,79],[50,60],[56,79],[58,98]],[[50,60],[50,30]],[[50,32],[40,46],[46,58]],[[50,32],[62,44],[60,58]]],h:[55,18],p:["shell",47,62]},
+ {n:"炫耀戰利品",say:"寄居蟹：那是我家！",L:[[[42,98],[44,80],[50,62],[56,80],[58,98]],[[50,62],[50,32]],[[50,34],[64,22],[68,10]],[[50,34],[38,48],[36,62]]],h:[48,19],p:["shell",70,6]},
+ {n:"伸手摸海龜",say:"海龜：社交距離！",L:[[[96,48],[80,46],[60,52],[80,58],[94,62]],[[60,52],[32,50]],[[32,50],[18,62],[8,70]],[[34,52],[30,66],[26,74]]],h:[22,44],p:["turtle",12,84]}
 ];
 function poseBox(P){const xs=[],ys=[];P.L.flat().forEach(([x,y])=>{xs.push(x);ys.push(y)});xs.push(P.h[0]-10,P.h[0]+10,P.p[1]-8,P.p[1]+8);ys.push(P.h[1]-10,P.p[2]-6,P.p[2]+6);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}
 function drawProp(g,[t,x,y]){g.save();g.translate(x,y);
@@ -369,8 +413,19 @@ function drawSil(it,m){const P=POSES[it.pose||0],k=m.w/100;ctx.save();ctx.transl
  ctx.strokeStyle="rgba(11,42,47,.55)";ctx.lineWidth=15;path();ctx.stroke();ctx.beginPath();ctx.arc(P.h[0],P.h[1],11,0,7);ctx.fillStyle="rgba(11,42,47,.55)";ctx.fill();
  ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=10;path();ctx.stroke();ctx.beginPath();ctx.arc(P.h[0],P.h[1],8,0,7);ctx.fillStyle="rgba(255,255,255,.6)";ctx.fill();
  drawProp(ctx,P.p);
+ const[hx,hy]=P.h;ctx.fillStyle="#0f2a2e";ctx.beginPath();ctx.arc(hx-3,hy-1,1.3,0,7);ctx.arc(hx+3,hy-1,1.3,0,7);ctx.fill();
+ ctx.strokeStyle="#0f2a2e";ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(hx,hy+3.2,1.8,0,7);ctx.stroke();
+ ctx.fillStyle="rgba(120,200,255,.95)";ctx.beginPath();ctx.moveTo(hx+8,hy-7);ctx.quadraticCurveTo(hx+11,hy-2,hx+8,hy-1);ctx.quadraticCurveTo(hx+5,hy-2,hx+8,hy-7);ctx.fill();
  if(it.caught){const[x0,y0,x1,y1]=poseBox(P);ctx.strokeStyle="#ff5a3c";ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.strokeRect(x0-3,y0-3,x1-x0+6,y1-y0+6);ctx.setLineDash([])}
  ctx.restore()}
+function drawTalk(it,m){const P=POSES[it.pose||0],k=m.w/100,fx=it.fx||1,fy=it.fy||1;
+ const hx=(P.h[0]*k-m.w/2)*fx,hy=(P.h[1]*k-m.h/2)*fy,fs=m.w*.085;ctx.font=`900 ${fs}px "Noto Sans TC",sans-serif`;
+ const tw=ctx.measureText(P.say).width+fs*1.1,th=fs*1.9,bx=hx-tw/2+fx*m.w*.12,by=hy-m.h*.22-th;
+ ctx.save();ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=fs*.5;ctx.shadowOffsetY=fs*.15;
+ roundRect(bx,by,tw,th,th/2);ctx.fillStyle="#fff";ctx.fill();ctx.shadowColor="transparent";
+ ctx.beginPath();ctx.moveTo(hx-fs*.35+fx*fs*.2,by+th-1);ctx.lineTo(hx+fs*.35+fx*fs*.2,by+th-1);ctx.lineTo(hx+fx*fs*.1,hy-m.w*.1);ctx.closePath();ctx.fill();
+ ctx.lineWidth=fs*.12;ctx.strokeStyle="#ff6a4d";roundRect(bx,by,tw,th,th/2);ctx.stroke();
+ ctx.fillStyle="#0f2a2e";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(P.say,bx+tw/2,by+th/2);ctx.restore()}
 function draw(){if(!base)return;ctx.drawImage(base,0,0);
  blurs.forEach(b=>mosaic(b.x,b.y,b.r));
  items.forEach(it=>{const m=measure(it);ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.r);ctx.save();if(it.type==="sil")ctx.scale(it.fx||1,it.fy||1);
@@ -381,9 +436,10 @@ function draw(){if(!base)return;ctx.drawImage(base,0,0);
    ctx.fillStyle=it.w?"#fff":"#0b2a2f";ctx.textAlign="center";ctx.textBaseline="middle";
    m.lines.forEach((l,i)=>ctx.fillText(l,0,(i-(m.lines.length-1)/2)*m.fs*1.25))}
   ctx.restore();
+  if(it.type==="sil"&&it.talk!==false)drawTalk(it,m);
   if(it===sel){ctx.strokeStyle="#ffd25a";ctx.lineWidth=U()*.5;ctx.setLineDash([U()*1.5,U()]);ctx.strokeRect(-m.w/2-U(),-m.h/2-U(),m.w+U()*2,m.h+U()*2);ctx.setLineDash([])}
   ctx.restore()});
- $("#selbar").classList.toggle("on",!!sel);const f=!!sel&&sel.type==="sil";$("#flipH").hidden=!f;$("#flipV").hidden=!f;showScore()}
+ $("#selbar").classList.toggle("on",!!sel);const f=!!sel&&sel.type==="sil";$("#flipH").hidden=!f;$("#talk").hidden=!f;$("#flipV").hidden=!f;showScore()}
 function counts(it){return it.type==="txt"&&it.s>=.7&&it.x>0&&it.y>0&&it.x<cv.width&&it.y<cv.height}
 function score(){const gs=items.filter(counts).map(i=>i.g);const t=gs.includes("top")?"top":gs.includes("must")?"must":null;
  const p=t?PTS[t]:0,bonus=p&&verdict==="squat"?5:0;return{t,p,bonus,total:p+bonus}}
@@ -405,6 +461,7 @@ $("#caught").onclick=()=>{if(!base)return;
  sel={type:"txt",t:"抓到了！\n石頭貝殼請留下",w:1,g:"free",x:cv.width/2,y:cv.height*.18,s:1.3,r:-.06};items.push(sel);draw();beep()};
 function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[880,660,990].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type="square";o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(A.destination);o.start(A.currentTime+i*.12);o.stop(A.currentTime+i*.12+.1)})}catch(e){}}
 document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{if(sel){sel.s=Math.max(.4,Math.min(4,sel.s*(b.dataset.z>0?1.2:1/1.2)));draw()}});
+$("#talk").onclick=()=>{if(sel&&sel.type==="sil"){sel.talk=sel.talk===false;draw()}};
 $("#flipH").onclick=()=>{if(sel&&sel.type==="sil"){sel.fx=-(sel.fx||1);draw()}};
 $("#flipV").onclick=()=>{if(sel&&sel.type==="sil"){sel.fy=-(sel.fy||1);draw()}};
 $("#addTxt").onclick=()=>{const v=$("#myTxt").value.trim();if(!v||!base){toast(base?"先輸入文字":"先拍一張照片");return}
@@ -514,45 +571,45 @@ const SPOTS=[
  {id:"vase",n:"花瓶岩",c:"cave",lat:22.35567,lon:120.38075,ap:0,side:2,
   d:"珊瑚礁岩受海水侵蝕成「頭大身細」的岩柱，是小琉球的地標。周邊淺水常有綠蠵龜出沒。",
   r:"看海龜不追、不摸、不餵、不擋路。退潮走礁岩時不踩珊瑚，石頭、貝殼都留在原地。",
-  t:"白沙港下船後的第一站，人最集中。建議清晨或傍晚再來，中午先往南、往東玩。",sl:"花瓶岩看海龜/只看不摸"},
+  t:"白沙港下船後的第一站，人最集中。建議清晨或傍晚再來，中午先往南、往東玩。",sl:"海龜說：拍可以/摸就不行喔"},
  {id:"zhongao",n:"中澳沙灘",c:"view",lat:22.3536,lon:120.3848,ap:1,side:-2,
-  d:"北岸的沙灘，適合戲水、浮潛。",r:"沙灘上的貝殼、珊瑚碎片不帶走；離開前把鞋裡的沙拍回沙灘。",t:"與花瓶岩相鄰，可同一趟走完，避開正午最熱時段。",sl:"沙子也是小琉球的/拍一拍再走"},
+  d:"北岸的沙灘，適合戲水、浮潛。",r:"沙灘上的貝殼、珊瑚碎片不帶走；離開前把鞋裡的沙拍回沙灘。",t:"與花瓶岩相鄰，可同一趟走完，避開正午最熱時段。",sl:"沙子想留下來/鞋子拍一拍再走"},
  {id:"baisha",n:"白沙觀光港",c:"port",lat:22.3542,lon:120.3768,ap:1,side:-2,
   d:"島北端的主要交通船碼頭，多數遊客從這裡登島。",r:"登島前先看「只看不拿」守則，把行李裡的塑膠袋留著裝垃圾。",t:"下船潮集中，建議反向環島，先去南邊與東邊景點。",sl:"小琉球你了！/今天只帶走照片"},
  {id:"duzi",n:"肚仔坪潮間帶",c:"tide",lat:22.3500,lon:120.3672,ap:1,side:-1,
   d:"西北側的潮間帶，退潮可觀察海參、螃蟹、螺貝，也是看夕陽的熱點。",
   r:"保育示範區：同時段限 300 人，只走規劃路線；12/1–3/31 休養期禁止進入；4/1–6/15 夜間 20 時至清晨 5 時禁入；夜觀須用紅光手電筒。",
-  t:"查好潮汐，退潮前後跟著解說員去。看完生物一定放回原處。",sl:"海參不是紀念品/看完請放回"},
+  t:"查好潮汐，退潮前後跟著解說員去。看完生物一定放回原處。",sl:"海參：我裝死/不是要你帶走"},
  {id:"beauty",n:"美人洞",c:"cave",lat:22.35289,lon:120.37183,ap:0,side:2,
   d:"珊瑚礁岩的溶蝕洞穴與海蝕地形，旁有望海亭。需購票，可與山豬溝、烏鬼洞買聯票。",
-  r:"步道兩旁的寄居蟹、陸蟹與螺貝不抓不帶走，不爬上礁岩。",t:"中午太陽大時適合走有遮蔭的洞穴與步道，把潮間帶留到退潮時段。",sl:"寄居蟹在找房子/殼請留給牠"},
+  r:"步道兩旁的寄居蟹、陸蟹與螺貝不抓不帶走，不爬上礁岩。",t:"中午太陽大時適合走有遮蔭的洞穴與步道，把潮間帶留到退潮時段。",sl:"寄居蟹看房中/空殼請勿下架"},
  {id:"geban",n:"蛤板灣（威尼斯海灘）",c:"view",lat:22.3462,lon:120.3615,ap:1,side:-1,
   d:"西岸的貝殼砂海灘，砂子由貝殼與珊瑚碎屑累積而成，是看夕陽的熱門地點。",
-  r:"屬自然人文生態景觀區。貝殼砂一粒都不裝走，不撿貝殼。",t:"夕陽時段人潮多，可改去落日亭或杉福分流。",sl:"這片沙是貝殼變的/一粒都不帶走"},
+  r:"屬自然人文生態景觀區。貝殼砂一粒都不裝走，不撿貝殼。",t:"夕陽時段人潮多，可改去落日亭或杉福分流。",sl:"這裡的沙是貝殼做的/一粒都別打包"},
  {id:"shanfu",n:"杉福潮間帶・生態廊道",c:"tide",lat:22.3395,lon:120.3572,ap:1,side:-1,
   d:"西岸潮間帶與海岸步道，有舊軍事碉堡與高處看海的視野。",
   r:"保育示範區：同時段限 300 人，只走規劃路線；12/1–3/31 休養期禁止進入；4/1–6/15 夜間禁入；夜觀用紅光。",
-  t:"與山豬溝相鄰，適合安排在下午；冬季休養期改走步道看海。",sl:"翻開的石頭/記得翻回去"},
+  t:"與山豬溝相鄰，適合安排在下午；冬季休養期改走步道看海。",sl:"翻石頭可以/復原才是本事"},
  {id:"pig",n:"山豬溝",c:"cave",lat:22.3355,lon:120.3605,ap:1,side:1,
-  d:"珊瑚礁岩裂谷與海岸林步道，有「一線天」地形。需購票（聯票）。",r:"不摘植物、不抓昆蟲和陸蟹，留在步道上。",t:"潮間帶休養期（12–3 月）的好去處。",sl:"森林裡的蟹也是居民/不抓不帶走"},
+  d:"珊瑚礁岩裂谷與海岸林步道，有「一線天」地形。需購票（聯票）。",r:"不摘植物、不抓昆蟲和陸蟹，留在步道上。",t:"潮間帶休養期（12–3 月）的好去處。",sl:"陸蟹：我是本地人/不用帶我去觀光"},
  {id:"wugui",n:"烏鬼洞",c:"cave",lat:22.33019,lon:120.35648,ap:0,side:1,
-  d:"西南側的珊瑚礁洞穴，有窄洞、石階與礁岩上的觀景亭，伴隨島上的歷史傳說。需購票（聯票）。",r:"洞內不刻字、不帶走鐘乳與礁石碎片。",t:"與山豬溝、美人洞一起用聯票安排半天。",sl:"礁石是小魚的幼稚園/拍照就好"},
+  d:"西南側的珊瑚礁洞穴，有窄洞、石階與礁岩上的觀景亭，伴隨島上的歷史傳說。需購票（聯票）。",r:"洞內不刻字、不帶走鐘乳與礁石碎片。",t:"與山豬溝、美人洞一起用聯票安排半天。",sl:"洞裡只留腳印/不留名字也不帶石頭"},
  {id:"sunset",n:"落日亭",c:"view",lat:22.3238,lon:120.3615,ap:1,side:1,
   d:"島的西南角，看夕陽的觀景點。",r:"不在礁岩上放天燈、不留垃圾。",t:"蛤板灣夕陽太擠時的替代選擇。",sl:"夕陽帶走/貝殼留下"},
  {id:"yucheng",n:"漁埕尾潮間帶",c:"tide",lat:22.3228,lon:120.3735,ap:1,side:1,
   d:"南側的潮間帶，生物多樣性高，常見海參、陽燧足與螺貝。",
   r:"保育示範區：同時段限 300 人，只走規劃路線；12/1–3/31 休養期禁止進入；4/1–6/15 夜間禁入；夜觀用紅光。",
-  t:"比北邊潮間帶人少，適合分流。務必先查潮汐。",sl:"小琉球你了！/貝殼是寄居蟹的家"},
+  t:"比北邊潮間帶人少，適合分流。務必先查潮汐。",sl:"陽燧足正在上班/請勿打擾"},
  {id:"houshi",n:"厚石裙礁（紅番石、觀音石）",c:"cave",lat:22.3285,lon:120.3795,ap:1,side:1,
-  d:"東南側的裙礁地形，有紅番石、觀音石、老鼠石等象形岩。",r:"踩礁時不翻石頭，翻了請照原樣放回；不碰觸珊瑚。",t:"環島順路停留 20–30 分鐘拍照，人潮比北岸少。",sl:"放回去！/它在等漲潮"},
+  d:"東南側的裙礁地形，有紅番石、觀音石、老鼠石等象形岩。",r:"踩礁時不翻石頭，翻了請照原樣放回；不碰觸珊瑚。",t:"環島順路停留 20–30 分鐘拍照，人潮比北岸少。",sl:"石頭翻了要翻回來/這是基本禮貌"},
  {id:"light",n:"白燈塔（琉球嶼燈塔）",c:"cult",lat:22.3335,lon:120.3815,ap:1,side:1,
-  d:"位於島東南的山丘上，白色燈塔可眺望海面。",r:"沿步道行走，不採摘海岸植物。",t:"可搭配厚石裙礁，安排在上午人少時。",sl:"從高處看海/只看不拿"},
+  d:"位於島東南的山丘上，白色燈塔可眺望海面。",r:"沿步道行走，不採摘海岸植物。",t:"可搭配厚石裙礁，安排在上午人少時。",sl:"燈塔看海幾十年/從沒帶走一顆石頭"},
  {id:"lobster",n:"龍蝦洞",c:"tide",lat:22.34486,lon:120.38831,ap:0,side:1,
-  d:"東岸的海蝕洞，周邊有珊瑚礁、壺穴與溝槽，退潮時才能走到。",r:"屬自然人文生態景觀區。壺穴裡的小魚、螃蟹只看不抓。",t:"漲潮時危險，務必查潮汐；東岸人潮通常比北岸少。",sl:"壺穴裡的小魚/讓牠繼續游"},
+  d:"東岸的海蝕洞，周邊有珊瑚礁、壺穴與溝槽，退潮時才能走到。",r:"屬自然人文生態景觀區。壺穴裡的小魚、螃蟹只看不抓。",t:"漲潮時危險，務必查潮汐；東岸人潮通常比北岸少。",sl:"壺穴是小魚的泳池/請勿包場"},
  {id:"dafu",n:"大福漁港",c:"port",lat:22.3405,lon:120.3868,ap:1,side:-1,
-  d:"東岸的漁港，可以看到在地漁業的日常。",r:"不餵食港內魚群與海龜。",t:"可在附近用餐，支持在地店家。",sl:"漁港的海/也要乾乾淨淨"},
+  d:"東岸的漁港，可以看到在地漁業的日常。",r:"不餵食港內魚群與海龜。",t:"可在附近用餐，支持在地店家。",sl:"海龜不吃人類零食/請勿投餵"},
  {id:"biyun",n:"碧雲寺",c:"cult",lat:22.3445,lon:120.3745,ap:1,side:1,
-  d:"島中央的寺廟，是在地信仰中心之一。",r:"參拜保持安靜，尊重在地習俗。",t:"雨天或中午炎熱時，可改看人文景點。",sl:"小琉球的故事/用眼睛帶走"}
+  d:"島中央的寺廟，是在地信仰中心之一。",r:"參拜保持安靜，尊重在地習俗。",t:"雨天或中午炎熱時，可改看人文景點。",sl:"拜拜帶走平安/海邊不帶走石頭"}
 ];
 const TIPS=[
  ["把高峰分散開","下船人潮集中在北端的花瓶岩、白沙港一帶。建議反向環島，先去東岸與南岸（龍蝦洞、厚石裙礁、漁埕尾），傍晚再回北邊。"],
