@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0098a8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小琉球你了">
+<title>小琉球你了！</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 親切、好玩的島嶼旅伴，不說教
+   IDEA: 一張海島明信片＋拍貼機：照片是主角，貼圖像蓋章
+   PICTURE: 開場是海浪、礁石與海龜的插畫；拍照後照片本身就是畫面
+   COLOUR and TYPE: 海水青綠為主、沙灘黃為輔、珊瑚橘為警示重點；Noto Sans TC 900/700/400
+   LAYOUT: 手機 App 外殼：上方標題、中間工作區、底部三個分頁 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4fbfb,#06272c);--card:light-dark(#fff,#0d3a41);--ink:light-dark(#0b2a2f,#e8f7f6);
+--mute:light-dark(#4d6c70,#a7c9cb);--sea:#0098a8;--sea2:light-dark(#d5f2f2,#0f4b53);--sand:light-dark(#ffe9b5,#4a3d1c);
+--coral:#ff5a3c;--line:light-dark(#d4e7e8,#1d5359)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;font-weight:700}
+button:focus-visible,label:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-bottom:84px}
+header{background:var(--sea);color:#fff;padding:14px 18px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:22px;font-weight:900;letter-spacing:.02em;flex:1}
+.pts{background:#fff;color:var(--sea);border-radius:99px;padding:4px 12px;font-weight:900;font-size:15px;white-space:nowrap}
+main{flex:1;padding:16px}
+.view{display:none}.view.on{display:block}
+.hero{border-radius:22px;overflow:hidden;background:var(--sea2);position:relative}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{padding:18px}
+h2{font-size:28px;line-height:1.1;margin:0 0 8px;font-weight:900;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:14px}
+.big{width:100%;min-height:58px;font-size:18px;background:var(--coral);color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px}
+.sec{background:var(--sea);color:#fff}
+.ghost{background:var(--sea2);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#000;touch-action:none}
+canvas{display:block;width:100%;height:auto}
+.tools{margin-top:12px;display:grid;gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.strip button{flex:none;scroll-snap-align:start;background:var(--sand);color:var(--ink);font-size:15px;max-width:220px;text-align:left;line-height:1.3;padding:8px 12px}
+.strip button.warn{background:var(--coral);color:#fff}
+.chip{display:flex;align-items:center;gap:10px;min-height:44px}
+.chip input{width:22px;height:22px;accent-color:var(--coral)}
+.selbar{display:none;gap:6px;margin-top:10px;flex-wrap:wrap}.selbar.on{display:flex}.selbar button{flex:1 0 auto;padding:0 10px;font-size:15px;white-space:nowrap}
+.in{display:flex;gap:8px;margin-top:10px}.in input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
+.tier{margin-top:10px}.tier>b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:6px}.tier>b span{font-size:13px;font-weight:700;background:var(--sea2);border-radius:99px;padding:1px 10px}
+.sils button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--sea2)!important;color:var(--ink)!important;padding:8px 10px!important;font-size:13px!important;text-align:center!important}.sils svg{width:48px;height:48px;color:var(--sea)}
+.strip button.top{background:#ffd25a;color:#0b2a2f}.strip button.free{background:var(--sea2)}
+.ai{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--sea2);font-size:15px}.ai b{display:block}.ai.good{background:#d8f5dc;color:#0b3d17}.ai.bad{background:#ffe0d8;color:#5a1405}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+.out img{width:100%;border-radius:18px;display:block}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:flex;max-width:560px;width:100%}
+nav button{flex:1;background:none;border-radius:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mute)}
+nav button.on{color:var(--sea)}
+nav svg{width:26px;height:26px}
+.meter{height:14px;border-radius:99px;background:var(--sea2);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .4s}
+.coupon{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px dashed var(--line)}
+.coupon:first-of-type{border-top:0}
+.coupon b{display:block}.coupon .cost{font-weight:900;color:var(--coral);white-space:nowrap}
+.coupon button{flex:none}
+.coupon button:disabled{opacity:.4;cursor:default}
+.kc{scroll-snap-align:center;flex:none;width:86%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column}
+.kc .ill{height:110px;border-radius:14px;background:var(--sea2);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.kc .ill svg{height:90px}
+.kc .q{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.kc .q button{background:var(--sea2);margin:4px 6px 0 0;font-size:15px}
+.kc .q button.ok{background:var(--sea);color:#fff}.kc .q button.no{background:var(--coral);color:#fff}
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.log li{font-size:14px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+.modal.on{display:flex}
+.modal .panel{max-width:360px;width:100%;text-align:center}
+.code{font-size:30px;font-weight:900;letter-spacing:.12em;color:var(--coral);margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>小琉球你了！</h1><span class="pts" id="ptsTop">0 點</span></header>
+<main>
+
+<!-- 相機 -->
+<section class="view on" id="v-cam">
+  <div id="start">
+    <div class="hero">
+      <svg viewBox="0 0 400 210" aria-hidden="true">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe3ea"/><stop offset="1" stop-color="#d9f7f4"/></linearGradient>
+        <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18b7c4"/><stop offset="1" stop-color="#007f8f"/></linearGradient></defs>
+        <rect width="400" height="210" fill="url(#sky)"/>
+        <circle cx="330" cy="46" r="26" fill="#ffd25a"/>
+        <path d="M250 96 q20-40 50-38 q14 0 22 16 q10-6 18 4 l0 18z" fill="#6b8f5a"/>
+        <path d="M285 70 l10 -30 l12 2 l-6 30 z" fill="#c9b48a"/><ellipse cx="300" cy="38" rx="22" ry="12" fill="#7aa36a"/>
+        <rect y="96" width="400" height="114" fill="url(#wat)"/>
+        <path d="M0 104 q25-10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#e6fbfb" stroke-width="4" opacity=".7"/>
+        <path d="M0 182 q60-34 140-20 q60 10 100 34 v14 H0z" fill="#ffe2a0"/>
+        <path d="M0 196 q80-18 170-4 v18 H0z" fill="#f5cf7b"/>
+        <g transform="translate(205 140) rotate(-12)">
+          <ellipse cx="0" cy="0" rx="40" ry="26" fill="#3d7d4f"/><ellipse cx="0" cy="-2" rx="32" ry="19" fill="#5ea36a"/>
+          <path d="M-14-10 h28 M-18 2 h36 M-12 12 h24 M0 -18 v32" stroke="#3d7d4f" stroke-width="2.5"/>
+          <ellipse cx="50" cy="-6" rx="14" ry="10" fill="#7cbf86"/><circle cx="56" cy="-9" r="2.4" fill="#173"/>
+          <path d="M-22 18 q-18 18 -30 10 q12-10 18-20z M24 -20 q20-22 34-12 q-14 6 -22 20z" fill="#7cbf86"/>
+        </g>
+        <g fill="#fff4e0" stroke="#d99a5b" stroke-width="2"><path d="M70 186 q8-16 16 0z"/><circle cx="118" cy="190" r="6"/></g>
+      </svg>
+      <div class="txt">
+        <h2>這顆石頭想留在家</h2>
+        <p>拍下海景、海龜或旅伴，貼上標語，抓拍「彎腰撿拾」的剪影。拍到「只看不拿」還能集點。</p>
+        <label class="big" for="file"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>拍照或選照片</label>
+        <input id="file" type="file" accept="image/*" capture="environment" hidden>
+        <p class="note">照片只在你的手機裡處理，不會上傳到任何地方。</p>
+        <button class="ghost" id="demo" style="width:100%;margin-top:6px">沒有照片？用範例圖試玩</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="edit" hidden>
+    <div class="stage"><canvas id="cv"></canvas></div>
+    <div class="selbar" id="selbar">
+      <button class="ghost" data-z="-1">縮小</button><button class="ghost" data-z="1">放大</button>
+      <button class="ghost" id="flipH">左右翻</button><button class="ghost" id="flipV">上下翻</button><button class="ghost" id="rot">轉</button><button class="ghost" id="del">移除</button>
+    </div>
+    <p class="note">拖曳貼圖可移動，點一下選取後可縮放。</p>
+    <div class="tools">
+      <div class="panel">
+        <h3>標語貼圖</h3>
+        <p class="note" style="margin:0 0 8px">照片上有「上上之選」得 10 點，有「必須的」得 5 點，「你隨意」好玩但不給點。標語要放在畫面內、不能縮太小才算。</p>
+        <div class="tier"><b>上上之選 <span>10 點</span></b><div class="strip" id="stk-top"></div></div>
+        <div class="tier"><b>必須的 <span>5 點</span></b><div class="strip" id="stk-must"></div></div>
+        <div class="tier"><b>你隨意 <span>不給點</span></b><div class="strip" id="stk-free"></div></div>
+        <div class="in"><input id="myTxt" maxlength="24" placeholder="自己寫一句，例如：阿嬤說貝殼要留給螃蟹" aria-label="自訂字卡文字"><button class="sec" id="addTxt">加上</button></div>
+        <p class="note">自己寫的字卡算「你隨意」。換行請輸入「/」，最多 24 字。</p>
+        <div class="ai" id="scoreBox" style="margin-top:12px"><div><b id="scT">這張目前 0 點</b><span id="scP" class="mute"></span></div></div>
+      </div>
+      <div class="panel">
+        <h3>AI 動作判定</h3>
+        <div class="ai" id="aiBox"><div><b id="aiT">AI 準備中…</b><span id="aiP" class="mute">第一次使用要下載約 20 MB 的辨識模型，之後就快了。</span></div></div>
+        <p class="note" style="margin:10px 0 6px">人形剪影：點一個放上照片，選取後可以左右翻、上下翻。</p>
+        <div class="strip sils" id="sils"></div>
+        <button style="background:var(--coral);color:#fff;width:100%;margin-top:8px" id="caught">手動抓到了</button>
+        <p class="note">AI 偵測到「彎腰、手伸向地面」會自動抓拍、套上剪影與警告貼圖；偵測到「蹲下觀察、雙手沒碰地」，有計點標語的照片再加 5 點。辨識全部在手機上執行，照片不上傳。</p>
+      </div>
+      <div class="panel">
+        <h3>拍行為，不拍人</h3>
+        <div class="row">
+          <button class="sec" id="autoBlur">重新偵測人臉</button>
+          <button class="ghost" id="tapBlur">手動點臉模糊</button>
+        </div>
+        <p class="note" id="blurNote">分享前請確認畫面中的臉都已打上馬賽克。</p>
+      </div>
+      <div class="row">
+        <button class="ghost" id="redo">換一張</button>
+        <button class="big" id="done" style="flex:2">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="out" class="out" hidden>
+    <img id="outImg" alt="完成的貼圖照片">
+    <p class="note" style="text-align:center">手機上長按圖片也可以直接儲存。</p>
+    <div class="row" style="margin-top:8px">
+      <button class="sec" id="share">分享</button>
+      <button class="sec" id="save">存到手機</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="ghost" id="back">回去修改</button>
+      <button class="ghost" id="again">再拍一張</button>
+    </div>
+  </div>
+</section>
+
+<!-- 集點 -->
+<section class="view" id="v-pts">
+  <div class="panel">
+    <h2 id="ptsBig">0 點</h2>
+    <div class="meter"><i id="meter"></i></div>
+    <p class="mute" id="nextTxt"></p>
+    <p class="mute">怎麼得點：照片放上「上上之選」標語 +10、「必須的」標語 +5，AI 判定蹲下觀察再加 5（照片每天最多 5 張計點）；答對知識卡 +5。</p>
+  </div>
+  <div class="panel" style="margin-top:12px">
+    <h3>只看不拿友善店家</h3>
+    <p class="note" style="margin-top:0">以下店家與優惠皆為示意，供提案展示，尚無實際合作。</p>
+    <div id="coupons"></div>
+  </div>
+  <div class="panel" style="margin-top:12px">
+    <h3>紀錄</h3>
+    <ul class="log" id="log" style="padding-left:18px;margin:0"></ul>
+    <button class="ghost" id="reset" style="margin-top:10px">清除點數（重新試玩）</button>
+  </div>
+</section>
+
+<!-- 知識卡 -->
+<section class="view" id="v-know">
+  <h2>為什麼不能撿？</h2>
+  <p class="mute">左右滑動，答對每張可得 5 點。</p>
+  <div class="cards" id="cards"></div>
+  <div class="row"><button class="ghost" id="kPrev">上一張</button><button class="ghost" id="kNext">下一張</button></div>
+</section>
+</main>
+</div>
+
+<nav><div>
+  <button class="on" data-v="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>貼圖相機</button>
+  <button data-v="pts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>集點兌換</button>
+  <button data-v="know"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h10l4 4v12H5z"/><path d="M9 11h6M9 15h6"/></svg>知識卡</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="panel">
+  <h3 id="mT"></h3><div class="code" id="mC"></div><p class="mute" id="mP"></p>
+  <button class="sec" id="mX" style="width:100%">好</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const STK=[
+ {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"礁石是小魚的幼稚園\n翻開記得翻回去"},{g:"top",t:"鸚哥魚在幫珊瑚打掃\n只看不抓"},
+ {g:"top",t:"放回去！\n它在等漲潮",w:1},{g:"top",t:"貪小利，賠大益\n生態是小琉球的飯碗",w:1},
+ {g:"must",t:"這顆石頭想留在家"},{g:"must",t:"只看不拿\n海龜會記得你"},{g:"must",t:"拍照帶走，貝殼留下"},
+ {g:"must",t:"不撿、不拿、不騷擾"},{g:"must",t:"蹲下看，不伸手"},
+ {g:"free",t:"小琉球你了！"},{g:"free",t:"⚠ 警告：偵測到彎腰",w:1},{g:"free",t:"今日抓拍隊長"},{g:"free",t:"提醒不是公審 ♡"},{g:"free",t:"海龜好可愛"}
+];
+const PTS={top:10,must:5,free:0};
+const CARDS=[
+ {h:"貝殼是寄居蟹的家",b:"寄居蟹長大就要換更大的殼。海邊的空貝殼被撿走，寄居蟹只能擠在小殼裡，甚至拿塑膠瓶蓋當家。",q:"空貝殼可以帶走當紀念嗎？",a:["可以，反正空的","不行，寄居蟹要用"],c:1,i:"shell"},
+ {h:"礁石下是幼小生物的庇護所",b:"翻開的石頭下面躲著小螃蟹、海參和魚卵。看完一定要輕輕翻回原位，石頭被帶走，這些小生命就失去了家。",q:"翻石頭觀察後應該？",a:["放著就好","輕輕翻回原位"],c:1,i:"rock"},
+ {h:"鸚哥魚是珊瑚的清潔工",b:"鸚哥魚會啃食礁石上的藻類，讓珊瑚有空間生長。少了牠們，藻類會蓋過珊瑚。",q:"鸚哥魚對珊瑚礁的幫助是？",a:["啃食藻類","吃掉珊瑚"],c:0,i:"fish"},
+ {h:"看海龜，保持距離",b:"小琉球的綠蠵龜是野生動物。不觸摸、不追逐、不擋住牠上來換氣的路，讓牠自在地游，也是讓下次的遊客還看得到。",q:"在水中遇到海龜，最好的做法？",a:["保持距離慢慢看","游過去摸一下"],c:0,i:"turtle"},
+ {h:"一彎腰，加起來很驚人",b:"2024 年巡守隊勸阻遊客不當行為 291 次，其中撿拾石頭貝殼 159 次、採集或騷擾生物 113 次（海洋保育署，2025）。每年近百萬人次登島，每人帶走一點，海岸就少一片。",q:"2024 年最常被勸阻的行為是？",a:["釣魚","撿拾石頭貝殼"],c:1,i:"bend"},
+ {h:"潮間帶受保育規定保護",b:"小琉球周邊海域劃有水產動植物繁殖保育區。撿拾、採集海洋生物可能違反規定，巡守隊看到會上前勸導。",q:"在小琉球潮間帶撿生物？",a:["可能違規，不要撿","沒有規定"],c:0,i:"sign"}
+];
+const SHOPS=[
+ {n:"海景民宿（示意）",d:"續住一晚 9 折",c:30},{n:"浮潛體驗（示意）",d:"折抵 100 元",c:50},
+ {n:"在地冰店（示意）",d:"招牌剉冰加料免費",c:20},{n:"半潛艇（示意）",d:"親子票折 50 元",c:40}
+];
+const ILL={
+ shell:'<path d="M20 70 q30-60 60 0z" fill="#ffd9a8" stroke="#c98a4b" stroke-width="3"/><path d="M50 70 v-40 M35 70 l12-34 M65 70 l-12-34" stroke="#c98a4b" stroke-width="3"/><circle cx="72" cy="78" r="5" fill="#ff7a5c"/><path d="M68 82 l-8 6 M76 82 l8 6" stroke="#ff7a5c" stroke-width="3"/>',
+ rock:'<path d="M10 80 q10-40 45-42 q35 2 40 42z" fill="#8a9a9c"/><ellipse cx="40" cy="84" rx="8" ry="4" fill="#ff7a5c"/><ellipse cx="66" cy="85" rx="10" ry="3" fill="#2a6b5c"/>',
+ fish:'<ellipse cx="48" cy="50" rx="30" ry="18" fill="#3cc0b0"/><path d="M76 50 l18-14 v28z" fill="#2aa5a0"/><circle cx="30" cy="45" r="4" fill="#123"/><path d="M20 55 q6 4 12 0" stroke="#fff" stroke-width="3" fill="none"/>',
+ turtle:'<ellipse cx="50" cy="52" rx="30" ry="20" fill="#5ea36a"/><circle cx="86" cy="48" r="9" fill="#7cbf86"/><path d="M28 66 l-14 10 M70 66 l12 12 M30 36 l-14-10 M70 36 l14-10" stroke="#7cbf86" stroke-width="7" stroke-linecap="round"/>',
+ bend:'<circle cx="22" cy="50" r="9" fill="#ff5a3c"/><path d="M32 50 L64 44 L54 92 M64 44 L74 92 M38 50 L30 84" stroke="#ff5a3c" stroke-width="8" stroke-linecap="round" fill="none"/>',
+ sign:'<rect x="20" y="16" width="60" height="44" rx="6" fill="#ffd25a" stroke="#0b2a2f" stroke-width="3"/><path d="M50 60 v34" stroke="#0b2a2f" stroke-width="5"/><path d="M38 30 l24 18 M62 30 l-24 18" stroke="#ff5a3c" stroke-width="5"/>'
+};
+
+/* ---------- 狀態（只存在本機） ---------- */
+let S={pts:0,log:[],quiz:{},red:[]};
+try{const s=JSON.parse(localStorage.getItem("xlq")||"null");if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("xlq",JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2200)};
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+function addPts(n,why){S.pts+=n;S.log.unshift(`${today()}　${why}　+${n}`);S.log=S.log.slice(0,30);save();renderPts();toast(`+${n} 點！${why}`)}
+
+/* ---------- 分頁 ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));
+ scrollTo(0,0)});
+
+/* ---------- 相機與編輯 ---------- */
+const cv=$("#cv"),ctx=cv.getContext("2d");
+let base=null,items=[],blurs=[],sel=null,tapMode=false,verdict=null;
+const show=id=>["start","edit","out"].forEach(k=>$("#"+k).hidden=k!==id);
+
+function loadImg(src){const im=new Image();im.onload=()=>{
+  const M=1600,k=Math.min(1,M/Math.max(im.width,im.height));
+  cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+  base=document.createElement("canvas");base.width=cv.width;base.height=cv.height;
+  base.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  $("#blurNote").textContent="分享前請確認畫面中的臉都已打上馬賽克。";
+  items=[];blurs=[];sel=null;verdict=null;awarded=false;show("edit");draw();analyze();
+ };im.src=src}
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);loadImg(u);e.target.value=""};
+$("#demo").onclick=()=>{ // 範例圖：用程式畫一張海邊照片
+ const c=document.createElement("canvas");c.width=1200;c.height=900;const g=c.getContext("2d");
+ let gr=g.createLinearGradient(0,0,0,900);gr.addColorStop(0,"#8fe3ea");gr.addColorStop(.45,"#cdf3f1");gr.addColorStop(.46,"#17b0bf");gr.addColorStop(.7,"#0a8796");gr.addColorStop(.71,"#f2d189");gr.addColorStop(1,"#e0b766");
+ g.fillStyle=gr;g.fillRect(0,0,1200,900);
+ g.fillStyle="#7c8c8e";for(let i=0;i<14;i++){g.beginPath();g.ellipse(80+i*85,700+(i%3)*50,40+(i%4)*12,22+(i%2)*10,0,0,7);g.fill()}
+ g.fillStyle="#fff4e0";g.strokeStyle="#c98a4b";g.lineWidth=5;g.beginPath();g.moveTo(560,800);g.quadraticCurveTo(590,740,620,800);g.closePath();g.fill();g.stroke();
+ g.fillStyle="#ffd25a";g.beginPath();g.arc(1020,120,60,0,7);g.fill();
+ loadImg(c.toDataURL("image/jpeg",.9))};
+
+const U=()=>cv.width/100; // 比例單位
+function mosaic(x,y,r){const s=Math.max(6,Math.round(r/5));const w=Math.ceil(r*2/s),h=w;
+ const t=document.createElement("canvas");t.width=w;t.height=h;const tg=t.getContext("2d");
+ tg.drawImage(base,x-r,y-r,r*2,r*2,0,0,w,h);
+ ctx.save();ctx.beginPath();ctx.ellipse(x,y,r,r*1.15,0,0,7);ctx.clip();ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(t,0,0,w,h,x-r,y-r*1.15,r*2,r*2.3);ctx.restore();ctx.imageSmoothingEnabled=true}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function measure(it){ // 回傳貼圖寬高
+ if(it.type==="sil")return{w:it.s*U()*28,h:it.s*U()*30};
+ const fs=it.s*U()*4.2;ctx.font=`900 ${fs}px "Noto Sans TC",sans-serif`;
+ const lines=it.t.split("\n");const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+fs*1.2;
+ return{w,h:lines.length*fs*1.25+fs*.8,fs,lines}}
+const POSES=[
+ {n:"彎腰撿貝殼",L:[[[48,98],[60,52],[70,98]],[[60,52],[28,44]],[[32,46],[26,84]],[[36,47],[40,82]]],h:[18,46],p:["shell",26,90]},
+ {n:"蹲下抓螃蟹",L:[[[44,98],[40,62],[55,72],[66,64],[62,98]],[[55,72],[46,44]],[[46,44],[36,70],[28,90]],[[46,44],[60,62],[50,80]]],h:[44,32],p:["crab",26,94]},
+ {n:"翻石頭",L:[[[52,98],[56,76],[62,54],[70,76],[72,98]],[[62,54],[32,52]],[[34,52],[30,74],[26,80]],[[38,52],[40,72],[38,80]]],h:[22,56],p:["rock",32,86]},
+ {n:"偷塞口袋",L:[[[42,98],[45,79],[50,60],[56,79],[58,98]],[[50,60],[50,30]],[[50,32],[40,46],[46,58]],[[50,32],[62,44],[60,58]]],h:[55,18],p:["shell",47,62]},
+ {n:"炫耀戰利品",L:[[[42,98],[44,80],[50,62],[56,80],[58,98]],[[50,62],[50,32]],[[50,34],[64,22],[68,10]],[[50,34],[38,48],[36,62]]],h:[48,19],p:["shell",70,6]},
+ {n:"伸手摸海龜",L:[[[96,48],[80,46],[60,52],[80,58],[94,62]],[[60,52],[32,50]],[[32,50],[18,62],[8,70]],[[34,52],[30,66],[26,74]]],h:[22,44],p:["turtle",12,84]}
+];
+function poseBox(P){const xs=[],ys=[];P.L.flat().forEach(([x,y])=>{xs.push(x);ys.push(y)});xs.push(P.h[0]-10,P.h[0]+10,P.p[1]-8,P.p[1]+8);ys.push(P.h[1]-10,P.p[2]-6,P.p[2]+6);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}
+function drawProp(g,[t,x,y]){g.save();g.translate(x,y);
+ if(t==="shell"){g.fillStyle="rgba(255,226,160,.95)";g.strokeStyle="rgba(150,90,40,.8)";g.lineWidth=1.5;g.beginPath();g.moveTo(-7,4);g.quadraticCurveTo(0,-12,7,4);g.closePath();g.fill();g.stroke()}
+ if(t==="crab"){g.fillStyle="rgba(255,110,80,.95)";g.strokeStyle="rgba(255,110,80,.95)";g.lineWidth=2;g.beginPath();g.ellipse(0,0,6,4,0,0,7);g.fill();g.beginPath();for(const sx of[-1,1]){g.moveTo(sx*5,1);g.lineTo(sx*10,5);g.moveTo(sx*4,-2);g.lineTo(sx*9,-7)}g.stroke()}
+ if(t==="rock"){g.fillStyle="rgba(130,145,148,.95)";g.beginPath();g.ellipse(0,0,13,7,0,0,7);g.fill()}
+ if(t==="turtle"){g.fillStyle="rgba(94,163,106,.95)";g.beginPath();g.ellipse(0,0,10,6,0,0,7);g.fill();g.beginPath();g.arc(-12,-1,3.5,0,7);g.fill()}
+ g.restore()}
+function drawSil(it,m){const P=POSES[it.pose||0],k=m.w/100;ctx.save();ctx.translate(-m.w/2,-m.h/2);ctx.scale(k,k);
+ const path=()=>{ctx.beginPath();P.L.forEach(l=>{ctx.moveTo(...l[0]);l.slice(1).forEach(q=>ctx.lineTo(...q))})};
+ ctx.lineCap="round";ctx.lineJoin="round";
+ ctx.strokeStyle="rgba(11,42,47,.55)";ctx.lineWidth=15;path();ctx.stroke();ctx.beginPath();ctx.arc(P.h[0],P.h[1],11,0,7);ctx.fillStyle="rgba(11,42,47,.55)";ctx.fill();
+ ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=10;path();ctx.stroke();ctx.beginPath();ctx.arc(P.h[0],P.h[1],8,0,7);ctx.fillStyle="rgba(255,255,255,.6)";ctx.fill();
+ drawProp(ctx,P.p);
+ if(it.caught){const[x0,y0,x1,y1]=poseBox(P);ctx.strokeStyle="#ff5a3c";ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.strokeRect(x0-3,y0-3,x1-x0+6,y1-y0+6);ctx.setLineDash([])}
+ ctx.restore()}
+function draw(){if(!base)return;ctx.drawImage(base,0,0);
+ blurs.forEach(b=>mosaic(b.x,b.y,b.r));
+ items.forEach(it=>{const m=measure(it);ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.r);ctx.save();if(it.type==="sil")ctx.scale(it.fx||1,it.fy||1);
+  if(it.type==="sil")drawSil(it,m);else{
+   ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=m.fs*.4;ctx.shadowOffsetY=m.fs*.12;
+   roundRect(-m.w/2,-m.h/2,m.w,m.h,m.fs*.5);ctx.fillStyle=it.w?"#ff5a3c":it.g==="top"?"#ffd25a":"#ffffff";ctx.fill();ctx.shadowColor="transparent";
+   ctx.lineWidth=m.fs*.14;ctx.strokeStyle=it.w?"#ffffff":"#0098a8";ctx.stroke();
+   ctx.fillStyle=it.w?"#fff":"#0b2a2f";ctx.textAlign="center";ctx.textBaseline="middle";
+   m.lines.forEach((l,i)=>ctx.fillText(l,0,(i-(m.lines.length-1)/2)*m.fs*1.25))}
+  ctx.restore();
+  if(it===sel){ctx.strokeStyle="#ffd25a";ctx.lineWidth=U()*.5;ctx.setLineDash([U()*1.5,U()]);ctx.strokeRect(-m.w/2-U(),-m.h/2-U(),m.w+U()*2,m.h+U()*2);ctx.setLineDash([])}
+  ctx.restore()});
+ $("#selbar").classList.toggle("on",!!sel);const f=!!sel&&sel.type==="sil";$("#flipH").hidden=!f;$("#flipV").hidden=!f;showScore()}
+function counts(it){return it.type==="txt"&&it.s>=.7&&it.x>0&&it.y>0&&it.x<cv.width&&it.y<cv.height}
+function score(){const gs=items.filter(counts).map(i=>i.g);const t=gs.includes("top")?"top":gs.includes("must")?"must":null;
+ const p=t?PTS[t]:0,bonus=p&&verdict==="squat"?5:0;return{t,p,bonus,total:p+bonus}}
+function showScore(){const r=score(),box=$("#scoreBox");if(!box)return;
+ $("#scT").textContent=r.total?`這張可得 ${r.total} 點`:"這張目前 0 點";
+ $("#scP").textContent=r.t?`${r.t==="top"?"上上之選":"必須的"}標語 ${r.p} 點`+(r.bonus?"，AI 判定蹲下觀察再加 5 點":verdict==="squat"?"":"。拍到旅伴蹲下觀察、雙手不碰，可再加 5 點")
+  :items.some(i=>i.type==="txt"&&(i.g==="top"||i.g==="must"))?"標語縮太小或拖出畫面了，放大一點才算":"放上「上上之選」或「必須的」標語才會得點";
+ box.className="ai "+(r.total?"good":"")}
+
+["top","must","free"].forEach(g=>{const el=$("#stk-"+g);
+ el.innerHTML=STK.map((s,i)=>s.g!==g?"":`<button class="${s.w?"warn":g}" data-i="${i}">${s.t.replace("\n"," ")}</button>`).join("");
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(!base){toast("先拍一張照片");return}const s=STK[b.dataset.i];
+ sel={type:"txt",t:s.t,w:s.w,g:s.g,x:cv.width/2,y:cv.height*(.2+Math.random()*.15),s:1,r:(Math.random()-.5)*.15};items.push(sel);draw()}});
+$("#sils").innerHTML=POSES.map((P,i)=>`<button data-p="${i}"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${P.L.map(l=>`<polyline points="${l.join(" ")}"/>`).join("")}</g><circle cx="${P.h[0]}" cy="${P.h[1]}" r="9" fill="currentColor"/></svg>${P.n}</button>`).join("");
+$("#sils").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(!base){toast("先拍一張照片");return}
+ sel={type:"sil",pose:+b.dataset.p,x:cv.width/2,y:cv.height*.62,s:1.2,r:0};items.push(sel);draw();toast("把剪影拖到要抓拍的位置")};
+$("#caught").onclick=()=>{if(!base)return;
+ let s=sel&&sel.type==="sil"?sel:items.filter(i=>i.type==="sil").pop();if(s)s.caught=true;
+ sel={type:"txt",t:"抓到了！\n石頭貝殼請留下",w:1,g:"free",x:cv.width/2,y:cv.height*.18,s:1.3,r:-.06};items.push(sel);draw();beep()};
+function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[880,660,990].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type="square";o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(A.destination);o.start(A.currentTime+i*.12);o.stop(A.currentTime+i*.12+.1)})}catch(e){}}
+document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{if(sel){sel.s=Math.max(.4,Math.min(4,sel.s*(b.dataset.z>0?1.2:1/1.2)));draw()}});
+$("#flipH").onclick=()=>{if(sel&&sel.type==="sil"){sel.fx=-(sel.fx||1);draw()}};
+$("#flipV").onclick=()=>{if(sel&&sel.type==="sil"){sel.fy=-(sel.fy||1);draw()}};
+$("#addTxt").onclick=()=>{const v=$("#myTxt").value.trim();if(!v||!base){toast(base?"先輸入文字":"先拍一張照片");return}
+ const t=v.split("/").map(x=>x.trim()).filter(Boolean).flatMap(l=>l.match(/.{1,10}/g)).slice(0,4).join("\n");
+ sel={type:"txt",t,g:"free",x:cv.width/2,y:cv.height*.5,s:1,r:0};items.push(sel);$("#myTxt").value="";draw()};
+$("#myTxt").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#addTxt").click()}};
+$("#rot").onclick=()=>{if(sel){sel.r+=.26;draw()}};
+$("#del").onclick=()=>{if(sel){items=items.filter(i=>i!==sel);sel=null;draw()}};
+
+/* 拖曳 */
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
+let drag=null;
+cv.addEventListener("pointerdown",e=>{const p=pt(e);
+ if(tapMode){blurs.push({x:p.x,y:p.y,r:cv.width*.07});draw();return}
+ sel=null;for(let i=items.length-1;i>=0;i--){const it=items[i],m=measure(it);
+  const dx=p.x-it.x,dy=p.y-it.y,c=Math.cos(-it.r),s=Math.sin(-it.r),lx=dx*c-dy*s,ly=dx*s+dy*c;
+  if(Math.abs(lx)<m.w/2+U()*2&&Math.abs(ly)<m.h/2+U()*2){sel=it;items.splice(i,1);items.push(it);drag={dx,dy};break}}
+ draw();if(drag)cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag||!sel)return;const p=pt(e);sel.x=p.x-drag.dx;sel.y=p.y-drag.dy;draw()});
+const up=()=>drag=null;cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+
+/* 人臉模糊 */
+async function faceBlur(quiet){const n=$("#blurNote");let fs=null;
+ try{if(AI.face){fs=AI.face.detect(base).detections.map(d=>d.boundingBox).map(b=>({x:b.originX,y:b.originY,width:b.width,height:b.height}))}
+  else if("FaceDetector" in window){fs=(await new FaceDetector({maxDetectedFaces:20}).detect(base)).map(f=>f.boundingBox)}}catch(e){fs=null}
+ if(!fs){n.textContent="這個瀏覽器無法自動偵測人臉。請按「手動點臉模糊」，點畫面上的每張臉。";return}
+ fs.forEach(b=>blurs.push({x:b.x+b.width/2,y:b.y+b.height/2,r:Math.max(b.width,b.height)*.7}));draw();
+ n.textContent=fs.length?`已自動模糊 ${fs.length} 張臉。遠處或側臉可能漏掉，請用「手動點臉模糊」補。`:"沒有偵測到人臉。畫面若有人（尤其是遠處），請用「手動點臉模糊」。"}
+$("#autoBlur").onclick=()=>faceBlur();
+function setTap(on){tapMode=on;const b=$("#tapBlur");b.textContent=on?"完成點臉":"手動點臉模糊";b.className=on?"sec":"ghost";if(on){sel=null;draw();toast("點畫面上的臉，就會打上馬賽克")}}
+$("#tapBlur").onclick=()=>setTap(!tapMode);
+
+/* ---------- AI 判定（MediaPipe，在手機本機執行） ---------- */
+const AI={st:"idle",pose:null,face:null};let aiP=null;
+function aiMsg(t,p,c){$("#aiT").textContent=t;$("#aiP").textContent=p||"";$("#aiBox").className="ai "+(c||"");showScore()}
+const b64=async u=>{const t=(await import(u)).default,r=atob(t),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a};
+function loadAI(){if(aiP)return aiP;AI.st="loading";
+ aiP=(async()=>{const B=new URL("mp/",location.href).href;
+  const m=await import(B+"vision_bundle.mjs");const fs=await m.FilesetResolver.forVisionTasks(B+"wasm");
+  AI.pose=await m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetBuffer:await b64(B+"pose_model.js"),delegate:"CPU"},runningMode:"IMAGE",numPoses:4,minPoseDetectionConfidence:.4});
+  try{AI.face=await m.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetBuffer:await b64(B+"face_model.js"),delegate:"CPU"},runningMode:"IMAGE",minDetectionConfidence:.45})}catch(e){}
+  AI.st="ready"})().catch(e=>{AI.st="fail";console.warn(e)});return aiP}
+function classify(L,W,H){const P=i=>({x:L[i].x*W,y:L[i].y*H,v:L[i].visibility??1}),mid=(a,b)=>{a=P(a);b=P(b);return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,v:Math.min(a.v,b.v)}};
+ const sh=mid(11,12),hp=mid(23,24),kn=mid(25,26),an=mid(27,28),nose=P(0),w1=P(15),w2=P(16);
+ const xs=L.map(l=>l.x*W),ys=L.map(l=>l.y*H),box={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};
+ const tl=Math.hypot(sh.x-hp.x,sh.y-hp.y)||1,lean=Math.atan2(Math.abs(sh.x-hp.x),hp.y-sh.y)*180/Math.PI;
+ const wy=Math.max(w1.y,w2.y),full=an.v>.4&&kn.v>.4;
+ const ground=full?an.y:hp.y+tl*1.6;
+ const touch=wy>ground-tl*.3||(lean>45&&wy>(full?kn.y:hp.y+tl*.6));
+ const kL=P(25),kR=P(26),hL=P(23),hR=P(24),aL=P(27),aR=P(28);
+ const squat=full&&(kL.y-hL.y)<tl*.5&&(kR.y-hR.y)<tl*.5&&Math.abs(aL.x-aR.x)<tl*1.2&&lean<55;
+ return{kind:touch?"bend":squat?"squat":"none",box,face:nose.x>hp.x?-1:1,full}}
+async function analyze(){if(!base)return;
+ if(AI.st!=="ready"){aiMsg("AI 載入中…","第一次使用要下載約 20 MB 的辨識模型，請稍候。");await loadAI()}
+ if(AI.st!=="ready"){verdict=null;aiMsg("這個瀏覽器無法執行 AI 判定","仍可貼標語得點，只是沒有蹲下觀察的加分。建議用新版 Chrome 或 Safari。","bad");faceBlur();return}
+ const img=base;await faceBlur(true);let res;
+ try{res=AI.pose.detect(img).landmarks.map(L=>classify(L,img.width,img.height))}catch(e){res=null}
+ if(!res){verdict=null;aiMsg("判定失敗","標語照樣計點，只是沒有 AI 加分。","bad");return}
+ if(!res.length){verdict="none";aiMsg("沒有偵測到人","拍旅伴「蹲下觀察、雙手不碰」的樣子，可再加 5 點。");return}
+ const bad=res.filter(r=>r.kind==="bend"),good=res.filter(r=>r.kind==="squat");
+ if(bad.length){verdict="bend";
+  bad.forEach(r=>{const h=(r.box.y1-r.box.y0)*1.1;items.push({type:"sil",x:(r.box.x0+r.box.x1)/2,y:(r.box.y0+r.box.y1)/2,s:Math.max(.4,h/(U()*30)),r:0,fx:r.face,caught:true})});
+  sel={type:"txt",t:"抓到了！\n石頭貝殼請留下",w:1,g:"free",x:cv.width/2,y:cv.height*.14,s:1.3,r:-.06};items.push(sel);draw();beep();
+  aiMsg("抓到了！偵測到彎腰、手伸向地面",`已自動套上剪影（${bad.length} 人）。這張沒有 AI 加分，提醒同伴放回去吧。`,"bad");return}
+ if(good.length){verdict="squat";aiMsg("判定：只看不拿","偵測到蹲下觀察、雙手沒有碰地。放上計點標語，可再加 5 點。","good");return}
+ verdict="none";aiMsg(res.some(r=>!r.full)?"看不到全身，無法判定":"沒有偵測到蹲下觀察的動作",res.some(r=>!r.full)?"請把旅伴的腳也拍進畫面，才能拿 AI 加分。":"沒有 AI 加分。蹲下、雙手放膝上觀察就算！")}
+loadAI();
+
+/* 完成、分享、儲存 */
+let blob=null,awarded=false;
+$("#done").onclick=()=>{setTap(false);sel=null;draw();
+ cv.toBlob(b=>{blob=b;$("#outImg").src=URL.createObjectURL(b);show("out");scrollTo(0,0);
+  const r=score();if(r.total&&!awarded){awarded=true;const d=new Date().toDateString();if(S.day!==d){S.day=d;S.cnt=0}
+   if(S.cnt>=5){toast("今天的照片點數已達 5 張上限")}else{S.cnt++;addPts(r.total,(r.t==="top"?"上上之選標語":"必須的標語")+(r.bonus?"＋蹲下觀察":""))}}},"image/jpeg",.9)};
+$("#back").onclick=()=>show("edit");
+$("#again").onclick=$("#redo").onclick=()=>show("start");
+$("#share").onclick=async()=>{const f=new File([blob],"xiaoliuqiu.jpg",{type:"image/jpeg"});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:"小琉球你了！只看不拿，海龜會記得你 #小琉球你了"});return}throw 0}
+ catch(e){if(e&&e.name==="AbortError")return;
+  try{const png=new Promise(r=>cv.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
+   toast("圖片已複製，可以直接貼到 LINE、FB 或 IG 限動");return}catch(e2){}
+  if(dl){try{await dl.save({filename:"xiaoliuqiu.jpg",data:blob});toast("已存圖，請從相簿分享出去");return}catch(e3){}}
+  toast("這裡無法直接分享，請長按圖片儲存後再分享")}};
+let dl=null;
+(async()=>{try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}})();
+$("#save").onclick=async()=>{
+ if(dl){try{await dl.save({filename:"xiaoliuqiu.jpg",data:blob});return}catch(e){toast("沒有存成功，請長按圖片儲存");return}}
+ try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="xiaoliuqiu.jpg";document.body.appendChild(a);a.click();a.remove();toast("已嘗試下載；若沒反應，請長按圖片儲存")}catch(e){toast("請長按圖片儲存")}};
+
+/* ---------- 集點 ---------- */
+function renderPts(){const p=S.pts;$("#ptsTop").textContent=p+" 點";$("#ptsBig").textContent=p+" 點";
+ const nx=SHOPS.map(s=>s.c).filter(c=>c>p).sort((a,b)=>a-b)[0];
+ $("#meter").style.width=(nx?Math.min(100,p/nx*100):100)+"%";
+ $("#nextTxt").textContent=nx?`再 ${nx-p} 點可以兌換下一個優惠`:"所有優惠都可以兌換了！";
+ $("#coupons").innerHTML=SHOPS.map((s,i)=>`<div class="coupon"><div style="flex:1"><b>${s.n}</b><span class="mute">${s.d}</span></div><span class="cost">${s.c} 點</span><button class="sec" data-r="${i}" ${p<s.c?"disabled":""}>兌換</button></div>`).join("");
+ $("#log").innerHTML=S.log.length?S.log.map(l=>`<li>${l}</li>`).join(""):"<li>還沒有紀錄，去拍一張「只看不拿」吧。</li>"}
+$("#coupons").onclick=e=>{const b=e.target.closest("[data-r]");if(!b||b.disabled)return;const s=SHOPS[b.dataset.r];
+ S.pts-=s.c;S.log.unshift(`${today()}　兌換 ${s.n}　-${s.c}`);save();renderPts();
+ $("#mT").textContent=s.n+"："+s.d;$("#mC").textContent="DEMO-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ $("#mP").textContent="這是示意兌換碼，提案展示用，店家無法實際使用。";$("#modal").classList.add("on")};
+$("#mX").onclick=()=>$("#modal").classList.remove("on");
+$("#reset").onclick=()=>{if($("#reset").dataset.k){S={pts:0,log:[],quiz:{},red:[]};save();renderPts();renderCards();$("#reset").textContent="清除點數（重新試玩）";delete $("#reset").dataset.k;toast("已清除")}else{$("#reset").dataset.k=1;$("#reset").textContent="再按一次確認清除"}};
+
+/* ---------- 知識卡 ---------- */
+function renderCards(){$("#cards").innerHTML=CARDS.map((c,i)=>{const done=S.quiz[i];
+ return `<article class="kc"><div class="ill"><svg viewBox="0 0 100 100">${ILL[c.i]}</svg></div><h3>${c.h}</h3><p>${c.b}</p>
+ <div class="q"><b style="font-size:15px">${c.q}</b><div>${c.a.map((a,j)=>`<button data-k="${i}" data-j="${j}" class="${done!==undefined&&j===c.c?"ok":""}">${a}</button>`).join("")}</div>
+ <p class="note">${done!==undefined?"答對了，已得 5 點":"&nbsp;"}</p></div></article>`}).join("")}
+$("#cards").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const i=+b.dataset.k,j=+b.dataset.j,c=CARDS[i];
+ if(j===c.c){b.className="ok";if(S.quiz[i]===undefined){S.quiz[i]=1;addPts(5,"答對知識卡");renderCards()}}
+ else{b.className="no";toast("再想想看！")}};
+const step=d=>{const el=$("#cards"),w=el.querySelector(".kc").offsetWidth+12;el.scrollBy({left:d*w,behavior:"smooth"})};
+$("#kPrev").onclick=()=>step(-1);$("#kNext").onclick=()=>step(1);
+
+renderPts();renderCards();
+}
+</script>
+</body>
+</html>
