@@ -251,7 +251,7 @@ nav button.on svg{background:linear-gradient(#7fe6ff,#2fb6ea);color:#0b1446;box-
           <ellipse cx="182" cy="102" rx="4" ry="2.5" fill="#ff9aa8" opacity=".8"/><ellipse cx="218" cy="102" rx="4" ry="2.5" fill="#ff9aa8" opacity=".8"/>
           <path d="M195 104q5 4 10 0" fill="none" stroke="#132046" stroke-width="2" stroke-linecap="round"/>
         </g>
-        <g transform="translate(286 54)"><rect x="-52" y="-18" width="104" height="36" rx="18" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2"/><path d="M-30 18l-8 12 18-12z" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2" stroke-linejoin="round"/><path d="M-36 16.5h20" stroke="#1a2a78" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-size="15" fill="#bff6ff" style="font-family:Huninn,'Noto Sans TC',sans-serif">我是琉琉！</text></g>
+        <g transform="translate(286 54)"><rect x="-52" y="-18" width="104" height="36" rx="18" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2"/><path d="M-30 18l-8 12 18-12z" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2" stroke-linejoin="round"/><path d="M-36 16.5h20" stroke="#1a2a78" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-size="15" fill="#bff6ff" style="font-family:Huninn,'Noto Sans TC',sans-serif">我是小琉！</text></g>
       </svg>
       <div class="txt">
         <div class="stars" id="starsHero" aria-label="今日海星"></div>
@@ -260,7 +260,7 @@ nav button.on svg{background:linear-gradient(#7fe6ff,#2fb6ea);color:#0b1446;box-
         <p>拍下海景、海龜或旅伴，貼上標語，抓拍「彎腰撿拾」的剪影。拍到「只看不拿」還能集點。</p>
         <label class="big" for="file"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>拍照或選照片</label>
         <input id="file" type="file" accept="image/*" capture="environment" hidden>
-        <p class="note">照片只在你的手機裡處理，不會上傳到任何地方。</p>
+        <p class="note">照片只在你的手機裡處理，不會上傳到任何地方。小琉求你了：只看不拿！</p>
         <button class="ghost" id="demo" style="width:100%;margin-top:6px">沒有照片？用範例圖試玩</button>
       </div>
     </div>
@@ -603,7 +603,7 @@ async function analyze(){if(!base)return;
  if(bad.length){verdict="bend";
   bad.forEach(r=>{const h=(r.box.y1-r.box.y0)*1.1;items.push({type:"sil",x:(r.box.x0+r.box.x1)/2,y:(r.box.y0+r.box.y1)/2,s:Math.max(.4,h/(U()*30)),r:0,fx:r.face,caught:true})});
   sel={type:"txt",t:"抓到了！\n石頭貝殼請留下",w:1,g:"free",x:cv.width/2,y:cv.height*.14,s:1.3,r:-.06};items.push(sel);draw();beep();
-  aiMsg("抓到了！偵測到彎腰、手伸向地面",`已自動套上剪影（${bad.length} 人）。這張沒有 AI 加分，提醒同伴放回去吧。`,"bad");return}
+  aiMsg("抓到了！偵測到彎腰、手伸向地面",`已自動套上剪影（${bad.length} 人）。這張沒有 AI 加分。小琉求你了，提醒同伴放回去吧！`,"bad");return}
  if(good.length){verdict="squat";aiMsg("判定：只看不拿","偵測到蹲下觀察、雙手沒有碰地。放上計點標語，可再加 5 點。","good");return}
  verdict="none";aiMsg(res.some(r=>!r.full)?"看不到全身，無法判定":"沒有偵測到蹲下觀察的動作",res.some(r=>!r.full)?"請把旅伴的腳也拍進畫面，才能拿 AI 加分。":"沒有 AI 加分。蹲下、雙手放膝上觀察就算！")}
 loadAI();
@@ -633,7 +633,7 @@ $("#save").onclick=async()=>{
 function renderStars(){const d=new Date().toDateString(),n=S.day===d?(S.cnt||0):0;
  const h=Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?"lit":""}"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.4 1.4 6.4L12 16.6l-5.7 3.3 1.4-6.4-4.9-4.4 6.5-.6z"/></svg>`).join("");
  ["#starsHero","#starsPts"].forEach(q=>{const e=$(q);if(e)e.innerHTML=h});
- const t=$("#starsTxt");if(t)t.textContent=n>=5?"今天的 5 顆海星都收集到了，琉琉超驕傲！":`今日海星 ${n} / 5：貼上計點標語的照片，每張點亮一顆`}
+ const t=$("#starsTxt");if(t)t.textContent=n>=5?"今天的 5 顆海星都收集到了，小琉超驕傲！":`今日海星 ${n} / 5：貼上計點標語的照片，每張點亮一顆`}
 function renderPts(){renderStars();const p=S.pts;$("#ptsTop").textContent=p+" 點";$("#ptsBig").textContent=p+" 點";
  const nx=SHOPS.map(s=>s.c).filter(c=>c>p).sort((a,b)=>a-b)[0];
  $("#meter").style.width=(nx?Math.min(100,p/nx*100):100)+"%";
