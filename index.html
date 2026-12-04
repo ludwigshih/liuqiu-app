@@ -211,12 +211,26 @@ nav button.on svg{background:linear-gradient(#7fe6ff,#2fb6ea);color:#0b1446;box-
 .modal .panel{background:#18287a}
 .view.on{animation:fadeup .35s ease}
 @keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+
+/* ---- logo：球的「求」在拜託 ---- */
+.logo{display:inline-flex;align-items:baseline;white-space:nowrap}
+.qiu{display:inline-flex;width:1.06em;position:relative}
+.wang{display:inline-block;width:.42em;overflow:visible}
+.wang,.bt{transform-origin:left center}
+.wang{transform:scaleX(.52)}
+.beg{display:inline-block;width:.64em;position:relative;transform-origin:50% 90%;animation:nod 1.6s ease-in-out infinite}
+.bt{display:inline-block;transform:scaleX(.66);color:#ffe45a;text-shadow:0 0 10px rgba(255,210,70,.9),0 0 22px rgba(255,180,60,.5)}
+.pray{position:absolute;width:.5em;height:.5em;right:-.28em;top:-.36em;fill:#ffd2a8;stroke:#ff9a5c;stroke-width:.8}
+.pray .spk{fill:none;stroke:#ffe45a;stroke-width:1.6;stroke-linecap:round}
+@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(9deg) translateY(.04em)}50%{transform:rotate(0)}70%{transform:rotate(9deg) translateY(.04em)}}
+.logo-big{text-align:center;font:400 44px/1.1 Huninn,"Noto Sans TC",sans-serif;color:#fff;text-shadow:0 0 18px rgba(120,220,255,.6);margin:0 0 10px;padding-top:6px}
+header h1{line-height:1.2}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><h1>小琉球你了！</h1><span class="pts" id="ptsBox"><svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.4 1.4 6.4L12 16.6l-5.7 3.3 1.4-6.4-4.9-4.4 6.5-.6z"/></svg><b id="ptsTop">0 點</b></span></header>
+<header><h1 aria-label="小琉球你了！"><span aria-hidden="true" class="logo">小琉<span class="qiu"><span class="wang">王</span><span class="beg"><span class="bt">求</span><svg class="pray" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 21V9.5c0-1.5-.6-3-1.6-4.2L8.6 3.9c-.5-.6-1.4-.2-1.3.6l.5 3.3L5 12.6c-.6 1-.7 2.2-.2 3.3L7 21z M12.6 21V9.5c0-1.5.6-3 1.6-4.2l1.2-1.4c.5-.6 1.4-.2 1.3.6l-.5 3.3 2.8 4.8c.6 1 .7 2.2.2 3.3L17 21z"/><path class="spk" d="M3 5l1.5 1M21 5l-1.5 1M12 1v1.6" /></svg></span></span>你了！</span></h1><span class="pts" id="ptsBox"><svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.4 1.4 6.4L12 16.6l-5.7 3.3 1.4-6.4-4.9-4.4 6.5-.6z"/></svg><b id="ptsTop">0 點</b></span></header>
 <main>
 
 <!-- 相機 -->
@@ -254,6 +268,7 @@ nav button.on svg{background:linear-gradient(#7fe6ff,#2fb6ea);color:#0b1446;box-
         <g transform="translate(286 54)"><rect x="-52" y="-18" width="104" height="36" rx="18" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2"/><path d="M-30 18l-8 12 18-12z" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2" stroke-linejoin="round"/><path d="M-36 16.5h20" stroke="#1a2a78" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-size="15" fill="#bff6ff" style="font-family:Huninn,'Noto Sans TC',sans-serif">我是小琉！</text></g>
       </svg>
       <div class="txt">
+        <div class="logo-big" role="img" aria-label="小琉球你了！"><span aria-hidden="true" class="logo">小琉<span class="qiu"><span class="wang">王</span><span class="beg"><span class="bt">求</span><svg class="pray" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 21V9.5c0-1.5-.6-3-1.6-4.2L8.6 3.9c-.5-.6-1.4-.2-1.3.6l.5 3.3L5 12.6c-.6 1-.7 2.2-.2 3.3L7 21z M12.6 21V9.5c0-1.5.6-3 1.6-4.2l1.2-1.4c.5-.6 1.4-.2 1.3.6l-.5 3.3 2.8 4.8c.6 1 .7 2.2.2 3.3L17 21z"/><path class="spk" d="M3 5l1.5 1M21 5l-1.5 1M12 1v1.6" /></svg></span></span>你了！</span></div>
         <div class="stars" id="starsHero" aria-label="今日海星"></div>
         <p class="note" style="text-align:center;margin:-2px 0 12px" id="starsTxt"></p>
         <h2>這顆石頭想留在家</h2>
