@@ -380,6 +380,143 @@ html[data-skin]:not([data-skin="0"]) .bub path+path{stroke:var(--bubbg)}
 html[data-skin]:not([data-skin="0"]) .bub text{fill:var(--bubtx)}
 html[data-skin="1"]:not(#_) .bub text{font-family:Iansui,sans-serif!important;font-weight:400}
 html[data-skin]{transition:background-color .3s}
+/* ===== 圖示系統（隨畫風換樣式） ===== */
+.ic{display:inline-flex;flex:none;width:var(--is,24px);height:var(--is,24px);color:currentColor;--c:currentColor}
+.ic svg,.ic canvas{width:100%;height:100%;overflow:visible;display:block}
+.ic canvas{display:none;image-rendering:pixelated}
+.ic .o,.ic .d{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav button svg{width:100%!important;height:100%!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+nav .ic{--is:30px;width:56px;padding:3px 15px;border-radius:99px;transition:background .2s;--c:transparent}
+nav button.on .ic{background:linear-gradient(#7fe6ff,#2fb6ea);color:#0b1446;box-shadow:0 0 14px rgba(120,220,255,.6)}
+/* 0 迷因：黑粗線＋實心色＋硬陰影 */
+html[data-skin="0"] .ic .o{fill:var(--c);stroke:#05060f;stroke-width:2.3}
+html[data-skin="0"] .ic .d{stroke:#05060f;stroke-width:2.1}
+html[data-skin="0"] .ic svg{filter:drop-shadow(1.6px 1.6px 0 #05060f)}
+html[data-skin="0"] nav .ic,html[data-skin="0"] .kcat .ic,html[data-skin="0"] .ktypes .ic:not([style]){--c:#ffe45a}
+/* 1 塗鴉：抖動手繪線＋淡淡色鉛筆 */
+html[data-skin="1"]:not(#_) .ic svg{filter:url(#wobI)}
+html[data-skin="1"]:not(#_) .ic .o{fill:color-mix(in srgb,var(--c) 38%,transparent);stroke:var(--ink);stroke-width:1.8}
+html[data-skin="1"]:not(#_) .ic .d{stroke:var(--ink);stroke-width:1.7}
+html[data-skin="1"]:not(#_) nav .ic,html[data-skin="1"]:not(#_) .kcat .ic,html[data-skin="1"]:not(#_) .ktypes .ic:not([style]){--c:#ffe45a}
+/* 2 貼紙：色塊＋白邊＋陰影 */
+html[data-skin="2"]:not(#_) .ic .o{fill:var(--c);stroke:#fff;stroke-width:3.4;paint-order:stroke}
+html[data-skin="2"]:not(#_) .ic .d{stroke:#fff;stroke-width:1.9}
+html[data-skin="2"]:not(#_) .ic svg{filter:drop-shadow(0 1.5px 1.2px rgba(20,40,90,.5))}
+html[data-skin="2"]:not(#_) nav .ic,html[data-skin="2"]:not(#_) .kcat .ic,html[data-skin="2"]:not(#_) .ktypes .ic:not([style]){--c:#1a5fd0}
+html[data-skin="2"]:not(#_) nav button.on .ic{--c:#ffcd38}
+/* 3 像素：canvas 點陣 */
+html[data-skin="3"]:not(#_) .ic svg{display:none}html[data-skin="3"]:not(#_) .ic canvas{display:block}
+html[data-skin="3"]:not(#_) nav .ic,html[data-skin="3"]:not(#_) .kcat .ic,html[data-skin="3"]:not(#_) .ktypes .ic:not([style]){--c:#3ddc84}
+/* 4 幾何：純色塊＋黑直線 */
+html[data-skin="4"]:not(#_) .ic .o{fill:var(--g);stroke:none}
+html[data-skin="4"]:not(#_) .ic .d{stroke:#111;stroke-width:2.2;stroke-linecap:square;stroke-linejoin:miter}
+html[data-skin="4"]:not(#_) nav .ic,html[data-skin="4"]:not(#_) .kcat .ic,html[data-skin="4"]:not(#_) .ktypes .ic:not([style]){--g:#f5c400}
+html[data-skin="4"]:not(#_) .ic:not([style]) .o{fill:var(--g,#2550c9)}
+/* 5 萌系：粉彩填色＋細線 */
+html[data-skin="5"]:not(#_) .ic .o{fill:color-mix(in srgb,var(--c) 45%,#fff);stroke:var(--ink);stroke-width:1.6}
+html[data-skin="5"]:not(#_) .ic .d{stroke:var(--ink);stroke-width:1.6}
+html[data-skin="5"]:not(#_) nav .ic,html[data-skin="5"]:not(#_) .kcat .ic,html[data-skin="5"]:not(#_) .ktypes .ic:not([style]){--c:#ff8fb6}
+html[data-skin]:not([data-skin="0"]) nav button.on .ic{background:var(--sea2);color:var(--ink);box-shadow:none;border-radius:var(--br)}
+html[data-skin="3"]:not(#_) nav button.on .ic{background:#3ddc84;--c:#ffcd38;color:#0b0d1c}
+html[data-skin="3"]:not(#_) .kt b{font-family:"Noto Sans TC",sans-serif;font-weight:900}
+
+/* ===== 知識卡：三大類＋類型 ===== */
+.kcats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.kcat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px!important;min-height:84px;background:var(--sea2);color:var(--ink);font-size:15px}
+.kcat .ic{--is:30px}.kcat small{font-size:12px;opacity:.8;font-weight:400}
+.kcat.on{background:var(--sea);color:#fff}
+html[data-skin]:not([data-skin="0"]) .kcat{background:var(--card);color:var(--ink);box-shadow:var(--bsh);border:var(--bbd);border-radius:var(--br)}
+html[data-skin]:not([data-skin="0"]) .kcat.on{background:var(--sea);color:var(--ons)}
+html[data-skin="0"] .kcat{background:rgba(120,200,255,.12);color:#dff6ff;outline:3px solid #05060f;outline-offset:-1px}
+html[data-skin="0"] .kcat.on{background:linear-gradient(#7fe6ff,#2fb6ea);color:#0b1446}
+.ktypes button{display:inline-flex;align-items:center;gap:6px}.ktypes .ic{--is:20px}
+.kc{gap:0}
+.kh{display:flex!important;align-items:center;gap:12px;width:100%;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;min-height:0;text-align:left;color:inherit!important;text-shadow:none!important;outline:0!important}
+.kh .ic{--is:46px}
+.kt{flex:1;display:flex;flex-direction:column;gap:2px}.kt small{font-size:12px;color:var(--mute);font-weight:400}.kt b{font-size:18px;line-height:1.3;color:var(--sea)}
+html[data-skin="0"] .kt b{color:#bff0ff}
+.kst{flex:none;width:28px;height:28px;border-radius:99px;display:grid;place-items:center;font-size:15px;background:var(--sea2)}
+.kc.done .kst{background:#3ddc84;color:#0b2a14}
+.kb{margin-top:12px}.kb>p:first-child{margin-bottom:6px}
+.kc .q{padding-top:10px;border-top:1px solid var(--line);margin-top:8px}
+
+/* 版面模式 A：橫向滑卡（迷因、萌系） */
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px}
+.kc{scroll-snap-align:center;flex:none;width:86%}
+.kc .kst{display:none}
+html[data-skin="5"]:not(#_) .kc{width:78%}
+html[data-skin="5"]:not(#_) .cards{padding-inline:11%;scroll-padding-inline:11%}
+/* 版面模式 B：直式筆記（塗鴉） */
+html[data-skin="1"]:not(#_) .cards{display:grid;gap:22px;overflow:visible;padding:10px 4px 6px}
+html[data-skin="1"]:not(#_) .kc{width:auto}
+html[data-skin="1"]:not(#_) .kc:nth-child(odd){transform:rotate(-.6deg)}html[data-skin="1"]:not(#_) .kc:nth-child(even){transform:rotate(.5deg)}
+html[data-skin="1"]:not(#_) .kstep{display:none}
+html[data-skin="1"]:not(#_) .kt b{text-decoration:underline wavy rgba(201,58,34,.6) 1.5px;text-underline-offset:5px}
+/* 版面模式 C：雙欄貼紙格／幾何方塊，點開展開 */
+html[data-skin="2"]:not(#_) .cards,html[data-skin="4"]:not(#_) .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;overflow:visible;padding:8px 2px}
+html[data-skin="2"]:not(#_) .kc,html[data-skin="4"]:not(#_) .kc{width:auto;padding:14px 10px}
+html[data-skin="2"]:not(#_) .kc:not(.open) .kh,html[data-skin="4"]:not(#_) .kc:not(.open) .kh{flex-direction:column;text-align:center;gap:8px}
+html[data-skin="2"]:not(#_) .kc:not(.open) .kt b,html[data-skin="4"]:not(#_) .kc:not(.open) .kt b{font-size:15px}
+html[data-skin="2"]:not(#_) .kc:not(.open) .kh .ic,html[data-skin="4"]:not(#_) .kc:not(.open) .kh .ic{--is:54px}
+html[data-skin="2"]:not(#_) .kc .kst,html[data-skin="4"]:not(#_) .kc .kst{display:grid;position:absolute;right:8px;top:8px;width:24px;height:24px;font-size:13px}
+html[data-skin="2"]:not(#_) .kc,html[data-skin="4"]:not(#_) .kc{position:relative}
+html[data-skin="2"]:not(#_) .kc.open,html[data-skin="4"]:not(#_) .kc.open{grid-column:1/-1;padding:16px}
+html[data-skin="2"]:not(#_) .kc:not(.open) .kb,html[data-skin="4"]:not(#_) .kc:not(.open) .kb{display:none}
+html[data-skin="2"]:not(#_) .kc:nth-child(4n+1):not(.open){transform:rotate(-1.5deg)}html[data-skin="2"]:not(#_) .kc:nth-child(4n+2):not(.open){transform:rotate(1.2deg)}
+html[data-skin="4"]:not(#_) .kc{aspect-ratio:auto}html[data-skin="4"]:not(#_) .kc:not(.open){aspect-ratio:1;display:grid;place-items:center}
+html[data-skin="2"]:not(#_) .kstep,html[data-skin="4"]:not(#_) .kstep{display:none}
+/* 版面模式 D：像素任務清單（手風琴） */
+html[data-skin="3"]:not(#_) .cards{display:grid;gap:14px;overflow:visible;padding:8px 6px}
+html[data-skin="3"]:not(#_) .kc{width:auto;padding:12px}
+html[data-skin="3"]:not(#_) .kc .kst{display:grid;border-radius:0;background:#323a6e;font-family:"Press Start 2P",monospace;font-size:10px}
+html[data-skin="3"]:not(#_) .kc.done .kst{background:#3ddc84}
+html[data-skin="3"]:not(#_) .kh .ic{--is:36px}
+html[data-skin="3"]:not(#_) .kc:not(.open) .kb{display:none}
+html[data-skin="3"]:not(#_) .kt small::before{content:"▶ "}
+html[data-skin="3"]:not(#_) .kstep{display:none}
+.kc:not(.open) .kh{cursor:pointer}
+
+/* ===== 各畫風的整體排版 ===== */
+/* 塗鴉：標題置中、內容靠紙張紅線右側 */
+html[data-skin="1"]:not(#_) header{flex-direction:column;gap:4px;padding:12px 16px 10px}
+html[data-skin="1"]:not(#_) header h1{text-align:center}html[data-skin="1"]:not(#_) header h1 .logosvg{margin:0 auto}
+html[data-skin="1"]:not(#_) main{padding:22px 16px 22px 36px}
+html[data-skin="1"]:not(#_) .hero .txt{text-align:left}
+html[data-skin="1"]:not(#_) .tools{gap:24px}
+html[data-skin="1"]:not(#_) nav .ic{--is:26px;width:48px;padding:2px 11px}
+html[data-skin="1"]:not(#_) nav{border-top:2.5px dashed #24242c}
+/* 貼紙：浮動圓角導覽列、點數貼紙歪貼 */
+html[data-skin="2"]:not(#_) nav{left:10px;right:10px;bottom:10px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 0 2px rgba(28,34,69,.18),0 10px 24px rgba(20,40,90,.3)}
+html[data-skin="2"]:not(#_) nav button{border-radius:26px}
+html[data-skin="2"]:not(#_) .app{padding-bottom:104px}
+html[data-skin="2"]:not(#_) .pts{transform:rotate(-5deg)}
+html[data-skin="2"]:not(#_) .hero .txt{text-align:center}html[data-skin="2"]:not(#_) .hero .txt .row{justify-content:center}
+html[data-skin="2"]:not(#_) .tools{gap:22px}
+/* 像素：HUD 標題列、方格導覽列 */
+html[data-skin="3"]:not(#_) header{padding:10px 14px;border-bottom:4px solid #3ddc84;box-shadow:none}
+html[data-skin="3"]:not(#_) header h1::after{content:"▶ PRESS START・只看不拿";color:#ffcd38;font-family:"Press Start 2P","Noto Sans TC",monospace;font-size:8px;letter-spacing:.05em}
+html[data-skin="3"]:not(#_) nav{border-top:4px solid #f4f4f4}
+html[data-skin="3"]:not(#_) nav button+button{border-left:3px solid #0b0d1c}
+html[data-skin="3"]:not(#_) nav .ic{--is:26px;width:40px;padding:2px 7px;border-radius:0}
+html[data-skin="3"]:not(#_) .hero .txt{text-align:center}
+html[data-skin="3"]:not(#_) .tools{gap:20px}
+/* 幾何：靠左大字、區塊緊貼堆疊、方形點數 */
+html[data-skin="4"]:not(#_) .pts{border-radius:0;align-self:stretch;display:flex;align-items:center;margin:-16px -20px -16px 0;padding:0 18px;background:#f5c400;color:#111}
+html[data-skin="4"]:not(#_) .hero .txt{text-align:left}html[data-skin="4"]:not(#_) .logo-big .logosvg{margin:0}
+html[data-skin="4"]:not(#_) .logo-big{text-align:left}html[data-skin="4"]:not(#_) .hero .stars{justify-content:flex-start}
+html[data-skin="4"]:not(#_) h2{font-size:34px;line-height:1.05}
+html[data-skin="4"]:not(#_) .tools{gap:0}html[data-skin="4"]:not(#_) .tools>.panel+.panel{margin-top:-2px}
+html[data-skin="4"]:not(#_) nav button.on{background:#111;color:#fff}html[data-skin="4"]:not(#_) nav button.on .ic{background:none;--g:#f5c400}
+html[data-skin="4"]:not(#_) .kcats{gap:0}html[data-skin="4"]:not(#_) .kcat{border:2px solid #111!important;margin-left:-2px}
+/* 萌系：置中、浮動圓潤導覽列 */
+html[data-skin="5"]:not(#_) header{flex-direction:column;gap:6px;padding:12px 16px}
+html[data-skin="5"]:not(#_) header h1{text-align:center}html[data-skin="5"]:not(#_) header h1 .logosvg{margin:0 auto}
+html[data-skin="5"]:not(#_) .hero .txt,html[data-skin="5"]:not(#_) #v-know>h2,html[data-skin="5"]:not(#_) #v-know>.mute{text-align:center}
+html[data-skin="5"]:not(#_) nav{left:14px;right:14px;bottom:12px;border-radius:99px;border:2px solid #ffc2d6;box-shadow:0 6px 0 #ffd6e4,0 12px 24px rgba(204,67,115,.15)}
+html[data-skin="5"]:not(#_) nav button{border-radius:99px}
+html[data-skin="5"]:not(#_) .app{padding-bottom:106px}
+html[data-skin="5"]:not(#_) .kcat{border-radius:26px!important}
+
 html[data-skin]:not([data-skin="0"]) .stars svg{fill:var(--sea2);stroke:var(--mute);filter:none}
 html[data-skin]:not([data-skin="0"]) .stars svg.lit{fill:#ffcd38;stroke:var(--ink);stroke-width:1.6}
 html[data-skin="3"]:not(#_) :is(.chips button,.kc .q button,.tier>b span,.spot .tag,.pts,.toast,.meter){border-radius:0}
@@ -388,6 +525,7 @@ html[data-skin="3"]:not(#_) :is(.chips button,.kc .q button,.tier>b span,.spot .
 <script>try{document.documentElement.dataset.skin=+(JSON.parse(localStorage.getItem("xlq")||"{}").style||0)}catch(e){document.documentElement.dataset.skin=0}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobI"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 <div class="app">
 <header><h1 aria-label="小琉球你了！"><svg class="logosvg" viewBox="-20 -20 5640 1040" aria-hidden="true"><g fill="#fff"><path d="M359 934Q331 934 319.5 923.0Q308 912 308 890Q308 845 359 845H409Q460 845 460 796V111Q460 61 502 61Q544 61 544 111V814Q544 845 537.5 867.5Q531 890 516 905Q500 919 478.0 927.0Q456 935 425 934ZM887 767Q858 767 846 723Q816 608 779.5 504.5Q743 401 700 307Q686 276 686 263Q686 247 694.5 238.5Q703 230 724 230Q749 230 769 269Q795 320 822.5 385.5Q850 451 879 532Q937 691 937 721Q937 737 921 751Q905 767 887 767ZM104 769Q63 769 63 728Q63 720 70.5 702.0Q78 684 91 656Q161 509 195 334Q210 261 219 247Q224 240 231.5 236.0Q239 232 250 232Q287 232 287 272Q287 313 273.5 375.5Q260 438 231 524Q204 606 182.0 661.0Q160 716 146 739Q125 769 104 769Z"/><path d="M1896 500Q1875 500 1826 441L1814 428L1394 472Q1374 474 1364.0 463.0Q1354 452 1354 433Q1354 401 1390 397L1460 393H1464Q1481 360 1500.0 321.0Q1519 282 1538 236H1398Q1353 236 1353 199Q1353 163 1398 163H1588V89Q1588 55 1629 55Q1668 55 1668 89V163H1896Q1941 163 1941 200Q1941 236 1896 236H1630L1540 388Q1620 383 1675.0 379.5Q1730 376 1760 372L1727 342Q1706 324 1706 309Q1706 278 1741 278Q1761 278 1850 361Q1936 442 1936 462Q1936 500 1896 500ZM1094 845Q1054 845 1054 804Q1054 767 1128 751L1178 741V477H1111Q1065 477 1065 439Q1065 403 1111 403H1178V184H1101Q1056 184 1056 148Q1056 110 1101 110H1311Q1356 110 1356 148Q1356 184 1311 184H1252V403H1302Q1340 403 1340 439Q1340 477 1302 477H1252V719L1306 705L1321 702Q1360 702 1360 741Q1360 766 1303 787Q1274 797 1243.0 806.0Q1212 815 1179 826Q1145 836 1123.5 840.5Q1102 845 1094 845ZM1613 898Q1578 898 1578 853V543Q1578 499 1614 499Q1649 499 1649 543V853Q1649 898 1613 898ZM1321 934Q1286 934 1286 891Q1286 880 1296.0 868.0Q1306 856 1325 843Q1379 805 1400 744Q1409 718 1414.0 676.0Q1419 634 1419 575Q1419 528 1426 514Q1434 500 1454 500Q1493 500 1493 549Q1493 609 1488.0 658.5Q1483 708 1474 747Q1454 826 1403 879Q1351 934 1321 934ZM1829 920Q1747 918 1745 860V545Q1745 500 1781 500Q1816 500 1816 545V825Q1816 848 1836 850H1848Q1867 850 1873 835Q1878 823 1880 768Q1882 718 1912 718Q1946 718 1946 764Q1946 861 1924 891Q1901 921 1829 920Z"/><path d="M3526 948Q3479 948 3479 909Q3479 887 3490.5 878.0Q3502 869 3521 869H3565Q3605 869 3605 829V282H3488Q3472 326 3451.5 364.0Q3431 402 3419 419Q3395 455 3375 455Q3336 455 3336 415Q3336 408 3341.0 398.5Q3346 389 3353 376Q3388 316 3418.0 248.0Q3448 180 3470 102Q3483 56 3519 56Q3557 56 3557 90Q3557 101 3547.0 128.0Q3537 155 3514 208H3880Q3918 208 3934.5 225.5Q3951 243 3946 267Q3942 286 3933.0 310.0Q3924 334 3907 367Q3890 403 3874.5 427.0Q3859 451 3842 451Q3825 451 3812.0 436.5Q3799 422 3809 403Q3820 381 3831.5 356.0Q3843 331 3854 303Q3858 292 3853.0 287.0Q3848 282 3840 282H3686V844Q3686 869 3680.0 889.5Q3674 910 3659 923Q3634 948 3579 948ZM3221 946Q3181 946 3181 900V438Q3147 501 3122.5 528.5Q3098 556 3085 556Q3069 556 3060.0 548.5Q3051 541 3051 519Q3051 504 3082 453Q3132 371 3171.5 284.5Q3211 198 3243 104Q3260 56 3289 56Q3335 56 3335 93Q3335 101 3329.5 118.0Q3324 135 3313 164Q3302 193 3287.5 222.0Q3273 251 3259 278V900Q3259 946 3221 946ZM3374 820Q3343 820 3341 790Q3340 779 3345.5 767.5Q3351 756 3360 740Q3387 693 3410.5 639.0Q3434 585 3450 521Q3460 484 3489 484Q3527 484 3524 522Q3523 541 3512.0 579.5Q3501 618 3478 674Q3453 730 3436.0 763.5Q3419 797 3408 808Q3395 820 3374 820ZM3881 828Q3850 828 3834 772Q3814 699 3796.5 641.0Q3779 583 3768 553Q3759 530 3760 515Q3761 503 3771.0 496.0Q3781 489 3794 488Q3816 487 3829 507Q3831 509 3838.5 528.5Q3846 548 3856.5 576.0Q3867 604 3878 635Q3903 706 3913.0 739.0Q3923 772 3923 788Q3923 806 3912.0 817.0Q3901 828 3881 828Z"/><path d="M4346 932Q4292 932 4292 889Q4292 847 4346 847H4409Q4459 847 4457 799V413Q4457 393 4461.0 380.5Q4465 368 4472 361Q4483 345 4553 312Q4586 295 4620.0 279.0Q4654 263 4688 244L4730 218Q4741 211 4741 205Q4741 193 4728 193H4143Q4094 193 4094 155Q4094 117 4143 117H4832Q4902 117 4902 165Q4902 175 4875.0 197.0Q4848 219 4798 251Q4744 285 4691.0 315.5Q4638 346 4585 372Q4537 395 4537 426V824Q4546 941 4431 932Z"/><path d="M5500 700Q5462 700 5461 659L5440 159Q5440 101 5500 101Q5559 101 5559 160V178L5537 659Q5536 700 5500 700ZM5500 901Q5473 901 5453 880Q5435 862 5435 834Q5435 807 5454 788Q5474 769 5502 769Q5526 769 5547 788Q5565 806 5565 834Q5565 849 5561.0 861.0Q5557 873 5546 881Q5526 901 5500 901Z"/></g><g class="qiu" stroke-linecap="round" stroke-linejoin="round" transform="translate(2000 0)">
 <g fill="none" stroke="#fff" stroke-width="78"><path d="M90 220H320M100 470H300M205 220V720M70 790L345 650"/></g>
@@ -596,10 +734,13 @@ html[data-skin="3"]:not(#_) :is(.chips button,.kc .q button,.tier>b span,.spot .
 
 <!-- 知識卡 -->
 <section class="view" id="v-know">
-  <h2>為什麼不能撿？</h2>
-  <p class="mute">左右滑動，答對每張可得 5 點。</p>
+  <h2>小琉球知識卡</h2>
+  <p class="mute">三大類、12 種主題，答對每張可得 5 點。</p>
+  <div class="kcats" id="kcats"></div>
+  <div class="chips ktypes" id="ktypes"></div>
   <div class="cards" id="cards"></div>
-  <div class="row"><button class="ghost" id="kPrev">上一張</button><button class="ghost" id="kNext">下一張</button></div>
+  <div class="row kstep"><button class="ghost" id="kPrev">上一張</button><button class="ghost" id="kNext">下一張</button></div>
+  <p class="src">內容整理自海洋保育署、鵬管處、屏東縣政府公告及中央社、公視、報導者、鏡週刊等報導；數字以各來源發布當時為準。</p>
 </section>
 </main>
 </div>
@@ -632,13 +773,73 @@ const STK=[
  {g:"free",t:"曬黑了但很快樂"},{g:"free",t:"提醒不是公審 ♡"},{g:"free",t:"海龜好可愛"}
 ];
 const PTS={top:10,must:5,free:0};
+const CATS=[{n:"海洋生態",i:"wave"},{n:"人文生活",i:"lantern"},{n:"旅遊守則",i:"shield"}];
+const TYPES=[
+ {n:"海龜知識",cat:0,i:"turtle",c:"#3fbf7f",g:"#2550c9"},
+ {n:"珊瑚礁與海洋生態",cat:0,i:"coral",c:"#ff7a6b",g:"#cf3a1b"},
+ {n:"夜間生態",cat:0,i:"moon",c:"#7b86ff",g:"#f5c400"},
+ {n:"地質與景點故事",cat:0,i:"vase",c:"#d1a46a",g:"#2550c9"},
+ {n:"歷史與傳說",cat:1,i:"scroll",c:"#c98a4b",g:"#cf3a1b"},
+ {n:"廟宇與民俗",cat:1,i:"temple",c:"#ef5b45",g:"#f5c400"},
+ {n:"在地飲食",cat:1,i:"bowl",c:"#ffb02e",g:"#2550c9"},
+ {n:"島民生活",cat:1,i:"boat",c:"#3a9be0",g:"#cf3a1b"},
+ {n:"潮間帶與浮潛守則",cat:2,i:"shell",c:"#ff9f7a",g:"#f5c400"},
+ {n:"環保與減塑",cat:2,i:"cup",c:"#2bb3a3",g:"#2550c9"},
+ {n:"交通與騎車安全",cat:2,i:"scooter",c:"#8a7bff",g:"#cf3a1b"},
+ {n:"天氣與季節",cat:2,i:"sun",c:"#ffc93c",g:"#f5c400"}];
 const CARDS=[
- {h:"貝殼是寄居蟹的家",b:"寄居蟹長大就要換更大的殼。海邊的空貝殼被撿走，寄居蟹只能擠在小殼裡，甚至拿塑膠瓶蓋當家。",q:"空貝殼可以帶走當紀念嗎？",a:["可以，反正空的","不行，寄居蟹要用"],c:1,i:"shell"},
- {h:"礁石下是幼小生物的庇護所",b:"翻開的石頭下面躲著小螃蟹、海參和魚卵。看完一定要輕輕翻回原位，石頭被帶走，這些小生命就失去了家。",q:"翻石頭觀察後應該？",a:["放著就好","輕輕翻回原位"],c:1,i:"rock"},
- {h:"鸚哥魚是珊瑚的清潔工",b:"鸚哥魚會啃食礁石上的藻類，讓珊瑚有空間生長。少了牠們，藻類會蓋過珊瑚。",q:"鸚哥魚對珊瑚礁的幫助是？",a:["啃食藻類","吃掉珊瑚"],c:0,i:"fish"},
- {h:"看海龜，保持距離",b:"小琉球的綠蠵龜是野生動物。不觸摸、不追逐、不擋住牠上來換氣的路，讓牠自在地游，也是讓下次的遊客還看得到。",q:"在水中遇到海龜，最好的做法？",a:["保持距離慢慢看","游過去摸一下"],c:0,i:"turtle"},
- {h:"一彎腰，加起來很驚人",b:"2024 年巡守隊勸阻遊客不當行為 291 次，其中撿拾石頭貝殼 159 次、採集或騷擾生物 113 次（海洋保育署，2025）。每年近百萬人次登島，每人帶走一點，海岸就少一片。",q:"2024 年最常被勸阻的行為是？",a:["釣魚","撿拾石頭貝殼"],c:1,i:"bend"},
- {h:"潮間帶受保育規定保護",b:"小琉球周邊海域劃有水產動植物繁殖保育區。撿拾、採集海洋生物可能違反規定，巡守隊看到會上前勸導。",q:"在小琉球潮間帶撿生物？",a:["可能違規，不要撿","沒有規定"],c:0,i:"sign"}
+ /* 海龜知識 */
+ {id:3,t:0,h:"看海龜，保持距離",b:"小琉球的綠蠵龜是野生動物。鵬管處建議潛水、浮潛時與海龜保持至少 5 公尺，不餵食、不觸摸、不追逐，也別擋住牠上來換氣的路。",q:"在水中遇到海龜，最好的做法？",a:["保持距離慢慢看","游過去摸一下"],c:0,s:"TVBS 2023（鵬管處）"},
+ {id:"t1",t:0,h:"每隻海龜都有自己的臉",b:"研究人員用海龜臉頰的鱗片花紋辨識個體（Photo-ID）。2011～2017 年記錄到 432 隻；2023 年上半年空拍，沿岸平均約 511 隻次，肚仔坪一帶最密集。",q:"研究人員怎麼分辨不同的海龜？",a:["看殼的顏色","看臉頰鱗片花紋"],c:1,s:"TVBS 2023（海大程一駿、海保署）"},
+ {id:"t2",t:0,h:"海龜媽媽會回來產卵",b:"綠蠵龜產卵季在 5～10 月，高峰是 7、8 月，蛤板灣有母龜上岸紀錄。卵在沙裡約 50～60 天孵化，小海龜要 20 多年才會成熟回來。",q:"晚上走在可能有海龜產卵的沙灘，應該？",a:["關燈、放輕腳步","打手電筒找海龜"],c:0,s:"TVBS 2023"},
+ {id:"t3",t:0,h:"塑膠袋是海龜的陷阱",b:"成年綠蠵龜主要吃海藻和海草。漂在水裡的塑膠袋可能被海龜誤食，是牠們面臨的致命威脅之一。",q:"塑膠袋對海龜最大的危險是？",a:["可能被誤食","會擋住陽光"],c:0,s:"TVBS 2023"},
+ /* 珊瑚礁與海洋生態 */
+ {id:"c1",t:1,h:"整座島是珊瑚礁長出來的",b:"小琉球是珊瑚礁島，地表覆蓋著珊瑚礁石灰岩。清澈的海水和豐富的珊瑚礁，讓這裡成為海龜喜歡停留的地方。",q:"小琉球的島主要由什麼構成？",a:["火山岩","珊瑚礁石灰岩"],c:1,s:"TVBS 2023、Wikipedia"},
+ {id:2,t:1,h:"鸚哥魚是珊瑚的清潔工",b:"鸚哥魚會啃食礁石上的藻類，讓珊瑚有空間生長。少了牠們，藻類會蓋過珊瑚。",q:"鸚哥魚對珊瑚礁的幫助是？",a:["啃食藻類","吃掉珊瑚"],c:0},
+ {id:"c2",t:1,h:"珊瑚是動物，不是石頭",b:"珊瑚是會分泌石灰質骨骼的動物，靠體內的共生藻提供養分。被踩、被摸都可能讓它受傷甚至死亡，浮潛時腳不要踩底。",q:"珊瑚是？",a:["會長大的石頭","動物"],c:1},
+ /* 夜間生態 */
+ {id:"n1",t:2,h:"夜晚的潮間帶更熱鬧",b:"很多螃蟹、寄居蟹和海星白天躲在石縫裡避開烈日和天敵，入夜退潮後才出來覓食。夜間導覽常看到海星、麵包海星等生物。",q:"很多潮間帶生物為什麼晚上才出來？",a:["白天要躲烈日和天敵","晚上比較涼快好拍照"],c:0,s:"蕃薯藤旅遊"},
+ {id:"n2",t:2,h:"夜觀要用紅光",b:"杉福、漁埕尾、肚仔坪潮間帶在 6/16～11/30 可以參加夜間導覽，規定使用紅光。4/1～6/15 是繁殖期，晚上 8 點到隔天 5 點不開放。",q:"夜觀潮間帶應該用什麼燈？",a:["強光手電筒","紅光"],c:1,s:"風傳媒 2024（屏東縣政府）"},
+ {id:"n3",t:2,h:"強光會讓小海龜迷路",b:"海保署提醒，海龜產卵的沙灘可能有稚龜孵化，晚上要減少在沙灘活動、避免強光照射，也別踩到卵窩。",q:"夜裡在產卵沙灘用強光，可能會？",a:["干擾小海龜","幫小海龜照路"],c:0,s:"聯合報 2026（海保署）"},
+ /* 地質與景點故事 */
+ {id:"g1",t:3,h:"花瓶岩的瓶頸是海浪刻的",b:"花瓶岩是隆起的珊瑚礁石灰岩，底部長年被海浪侵蝕得比較細，頂上長著植物，看起來就像一只插了花的花瓶。",q:"花瓶岩細細的瓶頸是怎麼來的？",a:["人工雕刻","海浪長年侵蝕"],c:1},
+ {id:"g2",t:3,h:"紅土是鐵生鏽的顏色",b:"小琉球的土常帶紅色，是岩石風化後的氧化鐵造成的，有點像鐵生鏽的顏色。",q:"小琉球的土為什麼偏紅？",a:["含氧化鐵","被夕陽曬紅"],c:0,s:"Wikipedia"},
+ {id:"g3",t:3,h:"小小的島，陡陡的坡",b:"小琉球面積約 6.8 平方公里，南北約 4 公里、東西約 2 公里，地形像一隻靴子，島上有不少陡坡。",q:"小琉球大約多大？",a:["約 68 平方公里","約 6.8 平方公里"],c:1,s:"Wikipedia"},
+ /* 歷史與傳說 */
+ {id:"h1",t:4,h:"荷蘭人叫它拉美島",b:"17 世紀荷蘭文獻把小琉球稱為 Lamey（拉美島），也稱「金獅島」，名字來自曾在島上遇難的荷蘭船「金獅號」。",q:"荷蘭時代小琉球被稱作？",a:["拉美島","福爾摩沙"],c:0,s:"Wikipedia"},
+ {id:"h2",t:4,h:"1636 年的悲傷往事",b:"1636 年，荷蘭東印度公司為報復船員遇害而派兵登島，島上原住民躲進洞穴後遭圍困煙燻，約 300 人罹難。之後島民陸續被遷離，到 1645 年島上原住民已全數離開。",q:"了解這段歷史，最適合的態度是？",a:["當成冒險故事","記住並尊重這段歷史"],c:1,s:"Wikipedia"},
+ {id:"h3",t:4,h:"烏鬼洞的傳說與史實",b:"烏鬼洞流傳著「烏鬼（黑人）」藏身被燒的故事，但歷史研究認為這個說法缺乏根據，並推測此洞與 1636 年的事件有關。",q:"參觀烏鬼洞時應該？",a:["保持安靜、尊重","當成鬼屋大聲玩"],c:0,s:"Wikipedia"},
+ /* 廟宇與民俗 */
+ {id:"m1",t:5,h:"迎王，三年一科",b:"小琉球迎王平安祭典每三年舉辦一次，主廟是三隆宮。2024 年甲辰科在 9/3～9/9 舉行，上一科是 2021 年；下一科的日期以廟方公告為準。",q:"小琉球迎王祭典多久一次？",a:["每年","每三年"],c:1,s:"鏡週刊 2024"},
+ {id:"m2",t:5,h:"燒王船時要安靜",b:"祭典最後在中澳沙灘燒王船送王。儀式進行時轎班熄燈、息鼓，現場保持安靜。王船桅杆倒下的方向，傳說未來三年會興旺。",q:"燒王船時，觀禮的人應該？",a:["保持安靜","大聲歡呼"],c:0,s:"鏡週刊 2024"},
+ {id:"m3",t:5,h:"遇到神轎，先讓路",b:"遶境時各角頭依序出巡，家家戶戶在門口擺神桌供品。碧雲寺的粉紅神轎載著觀音二媽與土地公，據報導可連續七天不落地。",q:"遇到遶境神轎，遊客應該？",a:["擠到前面拍","讓路，不擋轎"],c:1,s:"鏡週刊 2024"},
+ /* 在地飲食 */
+ {id:"f1",t:6,h:"夏天的海味：鬼頭刀與飛魚卵",b:"鬼頭刀和飛魚卵都是夏季盛產的漁獲，島上把它們做成魚酥條、XO 醬，還有飛魚卵香腸。",q:"鬼頭刀主要在哪個季節盛產？",a:["夏季","冬季"],c:0,s:"蕃薯藤旅遊 2026"},
+ {id:"f2",t:6,h:"麻花捲是人氣伴手禮",b:"麻花捲是小琉球最常見的伴手禮之一，各家做法不同，有先炸再烤、少油的作法，也有梅子、煉乳等多種口味。",q:"買伴手禮時，對海洋最友善的做法是？",a:["每盒都多拿塑膠袋","自備購物袋"],c:1,s:"蕃薯藤旅遊 2026"},
+ {id:"f3",t:6,h:"一條不分節的香腸",b:"島上有老店的香腸中間不分節，一條可以灌到 1～2 公尺長，吃的時候再依需要剪段。",q:"這種香腸怎麼吃？",a:["依需要剪段","整條一次烤"],c:0,s:"蕃薯藤旅遊 2026"},
+ /* 島民生活 */
+ {id:"l1",t:7,h:"廟多、校長多、船長多",b:"小琉球人常笑說島上「廟多、校長多、船長多」。許多居民曾跑遠洋漁船，有人 13 歲上船、27 歲當船長，足跡遍及印尼、關島和中南美洲海域。",q:"小琉球人常說的「三多」不包括？",a:["船長多","高樓多"],c:1,s:"中央社 2018、蕃薯藤旅遊"},
+ {id:"l2",t:7,h:"一萬多人，迎接百萬旅客",b:"小琉球居民約 1.2 萬人，2004 年納入大鵬灣國家風景區後觀光快速成長，2017 年起一年遊客超過百萬人次，大約是居民的 80 倍。",q:"小琉球一年的遊客大約是居民的幾倍？",a:["差不多一樣多","80 倍以上"],c:1,s:"報導者 2022、Wikipedia"},
+ {id:"l3",t:7,h:"島上的水從海底來",b:"小琉球的自來水靠海底管線從屏東本島送來。2022 年 7 月用水量超過設計容量，曾經分區限水，所以很多旅館都加裝了水塔。",q:"住在小琉球時，用水應該？",a:["盡量節省","長時間沖澡沒關係"],c:0,s:"報導者 2022"},
+ /* 潮間帶與浮潛守則 */
+ {id:0,t:8,h:"貝殼是寄居蟹的家",b:"寄居蟹長大就要換更大的殼。海邊的空貝殼被撿走，寄居蟹只能擠在小殼裡，甚至拿塑膠瓶蓋當家。",q:"空貝殼可以帶走當紀念嗎？",a:["可以，反正空的","不行，寄居蟹要用"],c:1},
+ {id:1,t:8,h:"礁石下是幼小生物的庇護所",b:"翻開的石頭下面躲著小螃蟹、海參和魚卵。看完一定要輕輕翻回原位，石頭被帶走，這些小生命就失去了家。",q:"翻石頭觀察後應該？",a:["放著就好","輕輕翻回原位"],c:1},
+ {id:4,t:8,h:"一彎腰，加起來很驚人",b:"2024 年巡守隊勸阻遊客不當行為 291 次，其中撿拾石頭貝殼 159 次、採集或騷擾生物 113 次（海洋保育署，2025）。每年約百萬人次登島，每人帶走一點，海岸就少一片。",q:"2024 年最常被勸阻的行為是？",a:["釣魚","撿拾石頭貝殼"],c:1},
+ {id:5,t:8,h:"潮間帶受保育規定保護",b:"小琉球周邊海域劃有水產動植物繁殖保育區。撿拾、採集海洋生物可能違反規定，巡守隊看到會上前勸導。",q:"在小琉球潮間帶撿生物？",a:["可能違規，不要撿","沒有規定"],c:0},
+ {id:"r1",t:8,h:"三處潮間帶有人數上限",b:"杉福、漁埕尾、肚仔坪潮間帶自 2024 年 7 月起，每處同時最多 300 人、收海洋保育費 60 元，要跟著導覽員走規劃路線；12/1～3/31 是休養期，全面封閉。",q:"1 月想去肚仔坪潮間帶？",a:["休養期不開放","隨時都能下去"],c:0,s:"風傳媒 2024（屏東縣政府）"},
+ {id:"r2",t:8,h:"浮潛的腳不碰底",b:"浮潛時穿好救生衣、跟著教練，讓身體浮在水面。腳不要站在礁石上，因為底下可能就是珊瑚和小生物。",q:"浮潛累了想休息，應該？",a:["站在礁石上","靠救生衣漂浮"],c:1},
+ /* 環保與減塑 */
+ {id:"e1",t:9,h:"借一個杯子就好",b:"2019 年小琉球青年發起「琉行杯」環保杯共享，用手機就能在合作店家借杯買飲料，當時全鄉約一半店家參與。",q:"在小琉球買飲料，最減塑的做法是？",a:["自備或借用環保杯","多拿一根吸管"],c:0,s:"鏡週刊 2019、公視"},
+ {id:"e2",t:9,h:"帶水壺來裝水",b:"環保署和屏東縣政府推動「無塑低碳島示範計畫」，在觀光港和風景區設了 10 台飲水機，推行半年估計省下約 3 萬個寶特瓶。",q:"在小琉球想喝水，可以？",a:["只能買瓶裝水","帶水壺到飲水機裝"],c:1,s:"公視"},
+ {id:"e3",t:9,h:"海廢一年清不完",b:"2024 年世界環境日，125 位志工在小琉球淨灘，清出 252 公斤海洋廢棄物。少用一次性用品，就是少一份海廢。",q:"自己的垃圾應該？",a:["埋進沙裡","自己帶走或丟到指定地點"],c:1,s:"中央社 2024"},
+ /* 交通與騎車安全 */
+ {id:"v1",t:10,h:"30 分鐘就到海龜島",b:"從東港或鹽埔漁港搭船到小琉球，船程約 25～30 分鐘，最快的船約 15 分鐘。",q:"從東港搭船到小琉球大約要？",a:["約半小時","約三小時"],c:0,s:"Wikipedia、報導者"},
+ {id:"v2",t:10,h:"騎機車要有駕照和安全帽",b:"在小琉球租機車一樣要有有效的機車駕照，全程戴安全帽。島上坡陡彎多，假日人車又擠，慢慢騎最安全。",q:"在小琉球租機車需要？",a:["不需要駕照","有效機車駕照"],c:1},
+ {id:"v3",t:10,h:"島上的機車正在變電動",b:"小琉球自 2022 年起是空氣品質維護區，未完成排氣定檢的機車入島罰 500 元。島上約 7,200 輛機車中約 1,200 輛是電動車，交通部也補助租車業者換成電動機車。",q:"沒做排氣定檢的機車騎進小琉球會？",a:["可能被罰 500 元","沒有影響"],c:0,s:"中央社 2021、ETtoday 2025"},
+ /* 天氣與季節 */
+ {id:"w1",t:11,h:"一年四季都溫暖",b:"小琉球屬熱帶莽原氣候，年均溫約 25°C，海水平均約 27°C，4～10 月是雨季，陽光很強，記得防曬。",q:"小琉球的雨季大約在？",a:["4～10 月","12～2 月"],c:0,s:"Wikipedia"},
+ {id:"w2",t:11,h:"颱風季船可能停開",b:"小琉球是台灣離島中颱風影響相當頻繁的地方。風浪大時船班可能停駛，出發前要先看船公司和氣象公告。",q:"颱風接近時要去小琉球，應該？",a:["直接去碼頭等","先查船班和氣象公告"],c:1,s:"Wikipedia"},
+ {id:"w3",t:11,h:"冬天是大海的休息期",b:"12～3 月三處潮間帶進入休養期。2026 年初海保署還在蛤板灣記錄到冬季綠蠵龜產卵、稚龜孵化，冬天的沙灘一樣要放輕腳步。",q:"冬天去小琉球，潮間帶？",a:["休養期，不下去","人少正好下去撿"],c:0,s:"風傳媒 2024、聯合報 2026"}
 ];
 const SHOPS=[
  {n:"海景民宿（示意）",d:"續住一晚 9 折",c:30},{n:"浮潛體驗（示意）",d:"折抵 100 元",c:50},
@@ -652,6 +853,38 @@ const ILL={
  bend:'<circle cx="22" cy="50" r="9" fill="#ff5a3c"/><path d="M32 50 L64 44 L54 92 M64 44 L74 92 M38 50 L30 84" stroke="#ff5a3c" stroke-width="8" stroke-linecap="round" fill="none"/>',
  sign:'<rect x="20" y="16" width="60" height="44" rx="6" fill="#ffd25a" stroke="#0b2a2f" stroke-width="3"/><path d="M50 60 v34" stroke="#0b2a2f" stroke-width="5"/><path d="M38 30 l24 18 M62 30 l-24 18" stroke="#ff5a3c" stroke-width="5"/>'
 };
+
+
+const ICO={
+ cam:["M3 8h4l2-3h6l2 3h4v11H3z","M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z"],
+ star:["M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1L3.2 9.2l6.1-.8z",""],
+ map:["M3 5.5l6-2 6 2 6-2v15l-6 2-6-2-6 2z","M9 3.5v15M15 5.5v15"],
+ card:["M5 3h10l4 4v14H5z","M9 11h6M9 15h6M15 3v4h4"],
+ all:["M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",""],
+ wave:["M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1v9H2z","M2 8.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1"],
+ lantern:["M8 6h8c2 2 2.5 5 2.5 7s-.5 5-2.5 7H8c-2-2-2.5-5-2.5-7S6 8 8 6z","M12 2v4M12 20v2M5.5 13h13M9.5 6.5c-1 4-1 9 0 13M14.5 6.5c1 4 1 9 0 13"],
+ shield:["M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z","M8.5 12l2.5 2.5 4.5-5"],
+ turtle:["M12 7.5c3.6 0 6 2.5 6 5.8s-2.4 5.7-6 5.7-6-2.4-6-5.7 2.4-5.8 6-5.8zM12 2.5a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0-4.6z","M6.5 10.5L3 9M17.5 10.5L21 9M7 17l-3 2.5M17 17l3 2.5M12 9.5v9M8.5 13.5h7"],
+ coral:["M11 21v-5c-3 0-5-2-5-5V6.5a1.5 1.5 0 0 1 3 0V10c0 1 .8 2 2 2V4a1.5 1.5 0 0 1 3 0v9c1.2 0 2-1 2-2V8a1.5 1.5 0 0 1 3 0v3c0 3-2 5-5 5v5z","M4 21h16"],
+ moon:["M15 3a8.5 8.5 0 1 0 6 13.5A7 7 0 0 1 15 3z","M5 3.5v3M3.5 5h3"],
+ vase:["M9 21c-1-3 0-5 1-7-2-1-3.5-3-3.5-6C6.5 5 9 3 12 3s5.5 2 5.5 5c0 3-1.5 5-3.5 6 1 2 2 4 1 7z","M3 21h18M9.5 7c1-1 2-1.5 3.5-1.5"],
+ scroll:["M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6z","M6 4a2 2 0 0 0-2 2v1h2M9 9h7M9 13h7M9 17h4"],
+ temple:["M3 10l9-6 9 6zM5 10h14v10H5z","M10 20v-5h4v5"],
+ bowl:["M3 11h18c0 5-4 9-9 9s-9-4-9-9z","M8 8c0-1.5 1-1.5 1-3M12 8c0-1.5 1-1.5 1-3M16 8c0-1.5 1-1.5 1-3"],
+ boat:["M3 14h18l-3 6H6zM12 3l6 9h-6z","M12 3v11"],
+ shell:["M12 4c5 0 8.5 4 8.5 8.5L12 20l-8.5-7.5C3.5 8 7 4 12 4z","M12 20V5.5M12 20L7.5 6.5M12 20l4.5-13.5"],
+ cup:["M6 7h12l-1.5 14h-9z","M5 7h14M8 4h8l1 3M9.5 13.5l2 2 3.5-4"],
+ scooter:["M5 15.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM19 15.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM7 14h6l2-4h3l1 4H7z","M15 10l-1-5h3M7.5 18H16.5"],
+ sun:["M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z","M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"]
+};
+const icon=(k,c="",g="")=>`<span class="ic" data-i="${k}"${c?` style="--c:${c};--g:${g||c}"`:""}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="${ICO[k][0]}"/>${ICO[k][1]?`<path class="d" d="${ICO[k][1]}"/>`:""}</svg></span>`;
+function pixelize(root=document){ // 像素風：把圖示畫進 16×16 畫布再放大
+ if(document.documentElement.dataset.skin!=="3")return;
+ root.querySelectorAll(".ic").forEach(sp=>{let cv=sp.querySelector("canvas");if(!cv){cv=document.createElement("canvas");cv.width=cv.height=16;sp.appendChild(cv)}
+  const g=cv.getContext("2d"),cs=getComputedStyle(sp),col=cs.color,fill=cs.getPropertyValue("--c").trim()||"transparent",[o,d]=ICO[sp.dataset.i];
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,16,16);g.setTransform(16/24,0,0,16/24,0,0);g.lineJoin="miter";g.lineCap="square";
+  const po=new Path2D(o);if(fill!=="transparent"){g.fillStyle=fill;g.fill(po,"evenodd")}g.strokeStyle=col;g.lineWidth=2.6;g.stroke(po);if(d){g.lineWidth=2.4;g.stroke(new Path2D(d))}
+  const im=g.getImageData(0,0,16,16);for(let i=3;i<im.data.length;i+=4)im.data[i]=im.data[i]>100?255:0;g.putImageData(im,0,0)})}
 
 /* ---------- 狀態（只存在本機） ---------- */
 let S={pts:0,log:[],quiz:{},red:[]};
@@ -884,7 +1117,7 @@ $("#reset").onclick=()=>{if($("#reset").dataset.k){S={pts:0,log:[],quiz:{},red:[
  const C={K:"#10131f",G:"#8fe0a8",L:"#d9ffe0",D:"#1f8a5c",S:"#3fbf7f",W:"#fff",B:"#5cc8ff",P:"#ff9aa8"},z=6.5,x0=200-8*z,y0=122-7*z;
  $("#pix").innerHTML=PX.map((r,y)=>[...r].map((c,x)=>C[c]?`<rect x="${x0+x*z}" y="${y0+y*z}" width="${z+.3}" height="${z+.3}" fill="${C[c]}"/>`:"").join("")).join("");
  const NM=["迷因臉","塗鴉風","貼紙風","像素風","幾何風","萌系風"];
- const setStyle=k=>{document.querySelectorAll("#heroSvg .mz").forEach(g=>g.toggleAttribute("hidden",+g.dataset.k!==k));$("#styleBtn").textContent="換畫風・"+NM[k];S.style=k;save();document.documentElement.dataset.skin=k;const tc=["#0b1446","#fffdf7","#1c2245","#0b0d1c","#111111","#ffd6e4"][k];document.querySelector('meta[name=theme-color]').content=tc};
+ const setStyle=k=>{document.querySelectorAll("#heroSvg .mz").forEach(g=>g.toggleAttribute("hidden",+g.dataset.k!==k));$("#styleBtn").textContent="換畫風・"+NM[k];S.style=k;save();document.documentElement.dataset.skin=k;const tc=["#0b1446","#fffdf7","#1c2245","#0b0d1c","#111111","#ffd6e4"][k];document.querySelector('meta[name=theme-color]').content=tc;pixelize()};
  setStyle(+S.style||0);
  const next=()=>setStyle(((+S.style||0)+1)%6);
  $("#styleBtn").onclick=next;document.querySelectorAll("#heroSvg .mz").forEach(g=>g.addEventListener("click",next));}
@@ -1004,15 +1237,29 @@ new ResizeObserver(()=>{if(map.clientWidth){fitAspect();setVB()}}).observe(map);
 $("#spot").innerHTML='<p class="mute" style="margin:0">點地圖上的圖示，看景點介紹、保育須知與專屬標語。</p>';
 
 /* ---------- 知識卡 ---------- */
-function renderCards(){$("#cards").innerHTML=CARDS.map((c,i)=>{const done=S.quiz[i];
- return `<article class="kc"><div class="ill"><svg viewBox="0 0 100 100">${ILL[c.i]}</svg></div><h3>${c.h}</h3><p>${c.b}</p>
- <div class="q"><b style="font-size:15px">${c.q}</b><div>${c.a.map((a,j)=>`<button data-k="${i}" data-j="${j}" class="${done!==undefined&&j===c.c?"ok":""}">${a}</button>`).join("")}</div>
- <p class="note">${done!==undefined?"答對了，已得 5 點":"&nbsp;"}</p></div></article>`}).join("")}
-$("#cards").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const i=+b.dataset.k,j=+b.dataset.j,c=CARDS[i];
- if(j===c.c){b.className="ok";if(S.quiz[i]===undefined){S.quiz[i]=1;addPts(5,"答對知識卡");renderCards()}}
+let kcat=+S.kcat||0,ktype=-1;
+function renderCards(){
+ const ok=id=>S.quiz[id]!==undefined;
+ $("#kcats").innerHTML=CATS.map((c,i)=>{const cs=CARDS.filter(x=>TYPES[x.t].cat===i);return `<button class="kcat${i===kcat?" on":""}" data-c="${i}">${icon(c.i)}<b>${c.n}</b><small>${cs.filter(x=>ok(x.id)).length}/${cs.length}</small></button>`}).join("");
+ const ts=TYPES.map((t,i)=>[t,i]).filter(([t])=>t.cat===kcat);
+ $("#ktypes").innerHTML=`<button class="${ktype<0?"on":""}" data-t="-1">${icon("all")}全部</button>`+ts.map(([t,i])=>`<button class="${ktype===i?"on":""}" data-t="${i}">${icon(t.i,t.c,t.g)}${t.n}</button>`).join("");
+ const list=CARDS.filter(c=>TYPES[c.t].cat===kcat&&(ktype<0||c.t===ktype));
+ $("#cards").innerHTML=list.map(c=>{const T=TYPES[c.t],done=ok(c.id);
+  return `<article class="kc${done?" done":""}" data-id="${c.id}"><button class="kh" type="button">${icon(T.i,T.c,T.g)}<span class="kt"><small>${T.n}</small><b>${c.h}</b></span><span class="kst">${done?"✓":"＋"}</span></button>
+  <div class="kb"><p>${c.b}</p>${c.s?`<p class="note">資料：${c.s}</p>`:""}
+  <div class="q"><b style="font-size:15px">${c.q}</b><div>${c.a.map((a,j)=>`<button data-k="${c.id}" data-j="${j}" class="${done&&j===c.c?"ok":""}">${a}</button>`).join("")}</div>
+  <p class="note">${done?"答對了，已得 5 點":"&nbsp;"}</p></div></div></article>`}).join("");
+ pixelize($("#v-know"));
+}
+$("#kcats").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;kcat=+b.dataset.c;ktype=-1;S.kcat=kcat;save();renderCards();$("#cards").scrollLeft=0};
+$("#ktypes").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;ktype=+b.dataset.t;renderCards();$("#cards").scrollLeft=0};
+$("#cards").onclick=e=>{const h=e.target.closest(".kh");if(h){h.parentNode.classList.toggle("open");return}
+ const b=e.target.closest("[data-k]");if(!b)return;const id=isNaN(b.dataset.k)?b.dataset.k:+b.dataset.k,j=+b.dataset.j,c=CARDS.find(x=>String(x.id)===String(id));
+ if(j===c.c){b.className="ok";if(S.quiz[id]===undefined){S.quiz[id]=1;addPts(5,"答對知識卡");const op=[...document.querySelectorAll(".kc.open")].map(x=>x.dataset.id);renderCards();op.forEach(i=>{const el=document.querySelector(`.kc[data-id="${i}"]`);el&&el.classList.add("open")})}}
  else{b.className="no";toast("再想想看！")}};
-const step=d=>{const el=$("#cards"),w=el.querySelector(".kc").offsetWidth+12;el.scrollBy({left:d*w,behavior:"smooth"})};
+const step=d=>{const el=$("#cards"),k=el.querySelector(".kc");if(!k)return;el.scrollBy({left:d*(k.offsetWidth+12),behavior:"smooth"})};
 $("#kPrev").onclick=()=>step(-1);$("#kNext").onclick=()=>step(1);
+document.querySelectorAll("nav button").forEach(b=>{const k={cam:"cam",pts:"star",map:"map",know:"card"}[b.dataset.v];b.querySelector("svg").outerHTML=icon(k)});
 
 renderPts();renderCards();
 }
