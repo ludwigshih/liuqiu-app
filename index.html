@@ -476,6 +476,27 @@ html[data-skin="3"]:not(#_) .kt small::before{content:"▶ "}
 html[data-skin="3"]:not(#_) .kstep{display:none}
 .kc:not(.open) .kh{cursor:pointer}
 
+
+/* ===== 知識卡：所有畫風都改成一次只展開一張 ===== */
+.cards{display:grid!important;gap:10px;overflow:visible!important;padding:6px 2px 10px!important;scroll-padding:0}
+.kc{width:auto!important;scroll-margin-top:96px;transition:padding .2s}
+.kc:not(.open){padding:12px 14px}
+.kc:not(.open) .kb{display:none}
+.kc .kst{display:grid!important}
+.kc:not(.open) .kh .ic{--is:36px}
+.kc:not(.open) .kt b{font-size:16px}
+.kc.open .kst{background:var(--sea);color:#fff}
+.kc.done .kst{background:#3ddc84!important;color:#0b2a14!important}
+.kstep{display:none!important}
+html[data-skin="2"] .kc:not(.open),html[data-skin="4"] .kc:not(.open){padding:12px 8px}
+html[data-skin="2"] .kc:not(.open) .kh .ic,html[data-skin="4"] .kc:not(.open) .kh .ic{--is:46px}
+html[data-skin="1"] .cards{gap:14px!important}
+.srcBtn{display:block;margin:14px auto 0;min-height:36px;font-size:13px;padding:0 14px;background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:99px}
+html[data-skin]:not([data-skin="0"]) .srcBtn{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);border:0}
+.srcpanel{max-height:82vh;display:flex;flex-direction:column;text-align:left!important;max-width:440px!important}
+.srclist{overflow-y:auto;margin:0 -4px 12px;padding:0 4px;font-size:14px;line-height:1.5}
+.srclist h3{margin:12px 0 6px}.srclist ul{margin:0;padding-left:18px}.srclist li{margin-bottom:8px}
+.srclist a{word-break:break-all}
 /* ===== 各畫風的整體排版 ===== */
 /* 塗鴉：標題置中、內容靠紙張紅線右側 */
 html[data-skin="1"]:not(#_) header{flex-direction:column;gap:4px;padding:12px 16px 10px}
@@ -727,20 +748,17 @@ html[data-skin="3"]:not(#_) :is(.chips button,.kc .q button,.tier>b span,.spot .
     <h2 style="font-size:24px">讓小琉球玩得更好的建議</h2>
     <ol class="tips" id="tips" style="padding-left:20px;margin:0"></ol>
   </div>
-  <div class="panel src" style="margin-top:12px">
-    <b>資料來源</b>：景點座標取自維基百科條目（花瓶岩、美人洞、龍蝦洞）與 Mapcarta（烏鬼洞），其餘位置依維基百科「琉球嶼」及旅遊網站的方位描述示意；潮間帶管制依屏東縣政府公告（<a href="https://www.storm.mg/lifestyle/5089851">風傳媒報導</a>）；勸阻統計為海洋保育署 2025 年發布之 2024 年琉球保育巡守報告。規定可能更新，出發前請查「屏東縣潮琉生態保育網」。
-  </div>
+  <button class="srcBtn" type="button">📚 資料來源與注意事項</button>
 </section>
 
 <!-- 知識卡 -->
 <section class="view" id="v-know">
   <h2>小琉球知識卡</h2>
-  <p class="mute">三大類、12 種主題，答對每張可得 5 點。</p>
+  <p class="mute">三大類、12 種主題，點一張展開閱讀，答對每張可得 5 點。</p>
   <div class="kcats" id="kcats"></div>
   <div class="chips ktypes" id="ktypes"></div>
   <div class="cards" id="cards"></div>
-  <div class="row kstep"><button class="ghost" id="kPrev">上一張</button><button class="ghost" id="kNext">下一張</button></div>
-  <p class="src">內容整理自海洋保育署、鵬管處、屏東縣政府公告及中央社、公視、報導者、鏡週刊等報導；數字以各來源發布當時為準。</p>
+  <button class="srcBtn" type="button">📚 資料來源</button>
 </section>
 </main>
 </div>
@@ -755,6 +773,11 @@ html[data-skin="3"]:not(#_) :is(.chips button,.kc .q button,.tier>b span,.spot .
 <div class="modal" id="modal"><div class="panel">
   <h3 id="mT"></h3><div class="code" id="mC"></div><p class="mute" id="mP"></p>
   <button class="sec" id="mX" style="width:100%">好</button>
+</div></div>
+<div class="modal" id="srcModal"><div class="panel srcpanel">
+  <h3>資料來源</h3>
+  <div class="srclist"><h3>知識卡</h3><ul><li><b>海龜數量、產卵季、觀察距離</b><br>TVBS 新聞（2023），引用海大程一駿研究、海保署空拍調查、鵬管處建議<br><a href="https://news.tvbs.com.tw/life/2280925" target="_blank" rel="noopener">news.tvbs.com.tw</a></li><li><b>冬季綠蠵龜產卵、夜間減少強光</b><br>聯合報（2026），海洋保育署說明<br><a href="https://udn.com/news/story/7470/9383284" target="_blank" rel="noopener">udn.com</a></li><li><b>潮間帶人數上限、保育費、休養期、夜觀紅光</b><br>風傳媒（2024），屏東縣政府公告<br><a href="https://www.storm.mg/lifestyle/5089851" target="_blank" rel="noopener">www.storm.mg</a></li><li><b>巡守隊勸阻統計</b><br>海洋保育署 2025 年發布之 2024 年琉球保育巡守報告</li><li><b>迎王祭典、燒王船、碧雲寺神轎</b><br>鏡週刊（2024）<br><a href="https://www.mirrormedia.mg/story/20240807tour002" target="_blank" rel="noopener">www.mirrormedia.mg</a></li><li><b>拉美島、1636 年事件、烏鬼洞</b><br>Wikipedia：Lamey Island Massacre<br><a href="https://en.wikipedia.org/wiki/Lamey_Island_Massacre" target="_blank" rel="noopener">en.wikipedia.org</a></li><li><b>面積、地質、氣候、船程</b><br>Wikipedia：Xiaoliuqiu<br><a href="https://en.wikipedia.org/wiki/Xiaoliuqiu" target="_blank" rel="noopener">en.wikipedia.org</a></li><li><b>鬼頭刀、飛魚卵、麻花捲、香腸</b><br>蕃薯藤旅遊（2026）<br><a href="https://travel.yam.com/article/134775" target="_blank" rel="noopener">travel.yam.com</a></li><li><b>夜間導覽生物、「廟多校長多船長多」</b><br>蕃薯藤旅遊<br><a href="https://travel.yam.com/article/116265" target="_blank" rel="noopener">travel.yam.com</a></li><li><b>遠洋漁船船長的故事</b><br>中央社（2018）<br><a href="https://www.cna.com.tw/news/aloc/201804300225.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>遊客人數、海底管線供水與限水</b><br>報導者（2022）<br><a href="https://www.twreporter.org/a/xiao-liuqiu-total-amount-control-issue" target="_blank" rel="noopener">www.twreporter.org</a></li><li><b>琉行杯環保杯共享</b><br>鏡週刊（2019）<br><a href="https://www.mirrormedia.mg/story/20190218edi018" target="_blank" rel="noopener">www.mirrormedia.mg</a></li><li><b>無塑低碳島、飲水機</b><br>公視新聞<br><a href="https://news.pts.org.tw/article/430378" target="_blank" rel="noopener">news.pts.org.tw</a></li><li><b>世界環境日淨灘</b><br>中央社（2024）<br><a href="https://www.cna.com.tw/news/aloc/202406050236.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>入島機車排氣定檢</b><br>中央社（2021）<br><a href="https://www.cna.com.tw/news/ahel/202112310128.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>電動機車數量與補助</b><br>ETtoday（2025）<br><a href="https://www.ettoday.net/news/20251127/3074326.htm" target="_blank" rel="noopener">www.ettoday.net</a></li></ul><h3>景點地圖</h3><ul><li><b>景點座標</b><br>維基百科條目（花瓶岩、美人洞、龍蝦洞）與 Mapcarta（烏鬼洞）；其餘依維基百科「琉球嶼」及旅遊網站方位描述示意</li><li><b>潮間帶管制</b><br>屏東縣政府公告（風傳媒報導）<br><a href="https://www.storm.mg/lifestyle/5089851" target="_blank" rel="noopener">www.storm.mg</a></li></ul><p class="note">數字以各來源發布當時為準；規定可能更新，出發前請查「屏東縣潮琉生態保育網」等官方公告。優惠店家為提案示意，尚無實際合作。</p></div>
+  <button class="sec" id="srcX" style="width:100%">關閉</button>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -824,7 +847,7 @@ const CARDS=[
  /* 潮間帶與浮潛守則 */
  {id:0,t:8,h:"貝殼是寄居蟹的家",b:"寄居蟹長大就要換更大的殼。海邊的空貝殼被撿走，寄居蟹只能擠在小殼裡，甚至拿塑膠瓶蓋當家。",q:"空貝殼可以帶走當紀念嗎？",a:["可以，反正空的","不行，寄居蟹要用"],c:1},
  {id:1,t:8,h:"礁石下是幼小生物的庇護所",b:"翻開的石頭下面躲著小螃蟹、海參和魚卵。看完一定要輕輕翻回原位，石頭被帶走，這些小生命就失去了家。",q:"翻石頭觀察後應該？",a:["放著就好","輕輕翻回原位"],c:1},
- {id:4,t:8,h:"一彎腰，加起來很驚人",b:"2024 年巡守隊勸阻遊客不當行為 291 次，其中撿拾石頭貝殼 159 次、採集或騷擾生物 113 次（海洋保育署，2025）。每年約百萬人次登島，每人帶走一點，海岸就少一片。",q:"2024 年最常被勸阻的行為是？",a:["釣魚","撿拾石頭貝殼"],c:1},
+ {id:4,t:8,h:"一彎腰，加起來很驚人",b:"2024 年巡守隊勸阻遊客不當行為 291 次，其中撿拾石頭貝殼 159 次、採集或騷擾生物 113 次。每年約百萬人次登島，每人帶走一點，海岸就少一片。",q:"2024 年最常被勸阻的行為是？",a:["釣魚","撿拾石頭貝殼"],c:1},
  {id:5,t:8,h:"潮間帶受保育規定保護",b:"小琉球周邊海域劃有水產動植物繁殖保育區。撿拾、採集海洋生物可能違反規定，巡守隊看到會上前勸導。",q:"在小琉球潮間帶撿生物？",a:["可能違規，不要撿","沒有規定"],c:0},
  {id:"r1",t:8,h:"三處潮間帶有人數上限",b:"杉福、漁埕尾、肚仔坪潮間帶自 2024 年 7 月起，每處同時最多 300 人、收海洋保育費 60 元，要跟著導覽員走規劃路線；12/1～3/31 是休養期，全面封閉。",q:"1 月想去肚仔坪潮間帶？",a:["休養期不開放","隨時都能下去"],c:0,s:"風傳媒 2024（屏東縣政府）"},
  {id:"r2",t:8,h:"浮潛的腳不碰底",b:"浮潛時穿好救生衣、跟著教練，讓身體浮在水面。腳不要站在礁石上，因為底下可能就是珊瑚和小生物。",q:"浮潛累了想休息，應該？",a:["站在礁石上","靠救生衣漂浮"],c:1},
@@ -1237,30 +1260,29 @@ new ResizeObserver(()=>{if(map.clientWidth){fitAspect();setVB()}}).observe(map);
 $("#spot").innerHTML='<p class="mute" style="margin:0">點地圖上的圖示，看景點介紹、保育須知與專屬標語。</p>';
 
 /* ---------- 知識卡 ---------- */
-let kcat=+S.kcat||0,ktype=-1;
+let kcat=+S.kcat||0,ktype=-1,kopen=null;
 function renderCards(){
  const ok=id=>S.quiz[id]!==undefined;
  $("#kcats").innerHTML=CATS.map((c,i)=>{const cs=CARDS.filter(x=>TYPES[x.t].cat===i);return `<button class="kcat${i===kcat?" on":""}" data-c="${i}">${icon(c.i)}<b>${c.n}</b><small>${cs.filter(x=>ok(x.id)).length}/${cs.length}</small></button>`}).join("");
  const ts=TYPES.map((t,i)=>[t,i]).filter(([t])=>t.cat===kcat);
  $("#ktypes").innerHTML=`<button class="${ktype<0?"on":""}" data-t="-1">${icon("all")}全部</button>`+ts.map(([t,i])=>`<button class="${ktype===i?"on":""}" data-t="${i}">${icon(t.i,t.c,t.g)}${t.n}</button>`).join("");
- const list=CARDS.filter(c=>TYPES[c.t].cat===kcat&&(ktype<0||c.t===ktype));
+ const list=CARDS.filter(c=>TYPES[c.t].cat===kcat&&(ktype<0||c.t===ktype));if(kopen!==""&&!list.some(c=>String(c.id)===String(kopen)))kopen=list[0]?list[0].id:null;
  $("#cards").innerHTML=list.map(c=>{const T=TYPES[c.t],done=ok(c.id);
-  return `<article class="kc${done?" done":""}" data-id="${c.id}"><button class="kh" type="button">${icon(T.i,T.c,T.g)}<span class="kt"><small>${T.n}</small><b>${c.h}</b></span><span class="kst">${done?"✓":"＋"}</span></button>
-  <div class="kb"><p>${c.b}</p>${c.s?`<p class="note">資料：${c.s}</p>`:""}
+  const op=String(c.id)===String(kopen);return `<article class="kc${done?" done":""}${op?" open":""}" data-id="${c.id}"><button class="kh" type="button">${icon(T.i,T.c,T.g)}<span class="kt"><small>${T.n}</small><b>${c.h}</b></span><span class="kst">${done?"✓":op?"－":"＋"}</span></button>
+  <div class="kb"><p>${c.b}</p>
   <div class="q"><b style="font-size:15px">${c.q}</b><div>${c.a.map((a,j)=>`<button data-k="${c.id}" data-j="${j}" class="${done&&j===c.c?"ok":""}">${a}</button>`).join("")}</div>
   <p class="note">${done?"答對了，已得 5 點":"&nbsp;"}</p></div></div></article>`}).join("");
  pixelize($("#v-know"));
 }
-$("#kcats").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;kcat=+b.dataset.c;ktype=-1;S.kcat=kcat;save();renderCards();$("#cards").scrollLeft=0};
-$("#ktypes").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;ktype=+b.dataset.t;renderCards();$("#cards").scrollLeft=0};
-$("#cards").onclick=e=>{const h=e.target.closest(".kh");if(h){h.parentNode.classList.toggle("open");return}
+$("#kcats").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;kcat=+b.dataset.c;ktype=-1;kopen=null;S.kcat=kcat;save();renderCards();};
+$("#ktypes").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;ktype=+b.dataset.t;kopen=null;renderCards()};
+$("#cards").onclick=e=>{const h=e.target.closest(".kh");if(h){const id=h.parentNode.dataset.id;kopen=String(kopen)===id?"":id;renderCards();const el=document.querySelector(`.kc[data-id="${id}"]`);el&&el.classList.contains("open")&&el.scrollIntoView({behavior:"smooth",block:"nearest"});return}
  const b=e.target.closest("[data-k]");if(!b)return;const id=isNaN(b.dataset.k)?b.dataset.k:+b.dataset.k,j=+b.dataset.j,c=CARDS.find(x=>String(x.id)===String(id));
- if(j===c.c){b.className="ok";if(S.quiz[id]===undefined){S.quiz[id]=1;addPts(5,"答對知識卡");const op=[...document.querySelectorAll(".kc.open")].map(x=>x.dataset.id);renderCards();op.forEach(i=>{const el=document.querySelector(`.kc[data-id="${i}"]`);el&&el.classList.add("open")})}}
+ if(j===c.c){b.className="ok";if(S.quiz[id]===undefined){S.quiz[id]=1;addPts(5,"答對知識卡");renderCards()}}
  else{b.className="no";toast("再想想看！")}};
-const step=d=>{const el=$("#cards"),k=el.querySelector(".kc");if(!k)return;el.scrollBy({left:d*(k.offsetWidth+12),behavior:"smooth"})};
-$("#kPrev").onclick=()=>step(-1);$("#kNext").onclick=()=>step(1);
 document.querySelectorAll("nav button").forEach(b=>{const k={cam:"cam",pts:"star",map:"map",know:"card"}[b.dataset.v];b.querySelector("svg").outerHTML=icon(k)});
 
+document.querySelectorAll(".srcBtn").forEach(b=>b.onclick=()=>$("#srcModal").classList.add("on"));$("#srcX").onclick=()=>$("#srcModal").classList.remove("on");$("#srcModal").onclick=e=>{if(e.target.id==="srcModal")$("#srcModal").classList.remove("on")};
 renderPts();renderCards();
 }
 </script>
