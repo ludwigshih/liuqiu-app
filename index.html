@@ -581,6 +581,13 @@ html[data-skin="5"] .xl .xs,html[data-skin="5"] .xl .xk,html[data-skin="5"] .xl 
 html[data-skin="5"] .xl .xs{fill:#a8e6c8}html[data-skin="5"] .xl .xk,html[data-skin="5"] .xl .xp{fill:#e3f7ea}
 html[data-skin="5"] .kbub{background:#fff0f5;border:2px solid #ffc2d6;border-radius:22px}
 html[data-skin="5"] .kbub::before{border-left:2px solid #ffc2d6;border-bottom:2px solid #ffc2d6;left:-8px}
+
+/* ===== 不用橫向滑桿：選項自動換行成多列 ===== */
+.chips,.strip{flex-wrap:wrap!important;overflow-x:visible!important;scroll-snap-type:none!important}
+.chips button{flex:0 0 auto}
+.strip:not(.sils) button{flex:1 1 calc(50% - 8px);max-width:none!important}
+.strip.sils{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
+.strip.sils button{width:auto}
 /* ===== 各畫風的整體排版 ===== */
 /* 塗鴉：標題置中、內容靠紙張紅線右側 */
 html[data-skin="1"]:not(#_) header{flex-direction:column;gap:4px;padding:12px 16px 10px}
