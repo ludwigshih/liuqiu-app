@@ -588,6 +588,20 @@ html[data-skin="5"] .kbub::before{border-left:2px solid #ffc2d6;border-bottom:2p
 .strip:not(.sils) button{flex:1 1 calc(50% - 8px);max-width:none!important}
 .strip.sils{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
 .strip.sils button{width:auto}
+
+/* ===== 小琉球特效面板 ===== */
+.fxh{margin:14px 0 6px;font-size:15px}
+#turtleMe{margin-top:4px}
+.fxg button{font-size:12px!important;line-height:1.25}
+.fxg button img,.fxg .accsvg{width:52px!important;height:52px!important;border-radius:8px;object-fit:cover;display:block;margin:0 auto 2px}
+.fxg .accsvg{object-fit:contain;border-radius:0}
+.fxg button.on{box-shadow:0 0 0 3px var(--coral)!important}
+#ratios button.on{background:var(--sea)!important;color:#fff!important}
+html[data-skin="3"] .fxg button img{border-radius:0;image-rendering:pixelated}
+html[data-skin="4"] .fxg button img{border-radius:0}
+html[data-skin="5"] .fxg button img{border-radius:16px}
+html[data-skin="1"] .fxg button img{border:2px solid #24242c;border-radius:10px 4px 12px 5px}
+html[data-skin="0"] .fxg button img{border:2px solid #05060f}
 /* ===== 各畫風的整體排版 ===== */
 /* 塗鴉：標題置中、內容靠紙張紅線右側 */
 html[data-skin="1"]:not(#_) header{flex-direction:column;gap:4px;padding:12px 16px 10px}
@@ -754,8 +768,20 @@ html[data-skin="3"]:not(#_) :is(.chips button,.kc .q button,.tier>b span,.spot .
       <button class="ghost" data-z="-1">縮小</button><button class="ghost" data-z="1">放大</button>
       <button class="ghost" id="talk">對白</button><button class="ghost" id="flipH">左右翻</button><button class="ghost" id="flipV">上下翻</button><button class="ghost" id="rot">轉</button><button class="ghost" id="del">移除</button>
     </div>
-    <p class="note">拖曳貼圖可移動，點一下選取後可縮放。</p>
+    <p class="note">拖曳貼圖可移動，雙指可縮放、旋轉；點一下選取後也能用上面的按鈕。</p>
     <div class="tools">
+      <div class="panel fxp">
+        <h3>小琉球特效</h3>
+        <button class="big" id="turtleMe" type="button">🐢 一鍵變成海龜</button>
+        <p class="note">AI 會找出臉和身體，自動戴上海龜頭、背上龜殼、接上龜鰭，再加綠色海洋濾鏡。全部在手機上處理，照片不上傳。</p>
+        <h4 class="fxh">尺寸（發社群用）</h4>
+        <div class="chips" id="ratios"></div>
+        <h4 class="fxh">相框</h4>
+        <div class="strip sils fxg" id="frames"></div>
+        <h4 class="fxh">配件貼紙</h4>
+        <div class="strip sils fxg" id="accs"></div>
+        <label class="chip"><input type="checkbox" id="tint"> 綠色海洋濾鏡</label>
+      </div>
       <div class="panel">
         <h3>標語貼圖</h3>
         <p class="note" style="margin:0 0 8px">照片上有「上上之選」得 10 點，有「必須的」得 5 點，「你隨意」好玩但不給點。標語要放在畫面內、不能縮太小才算。</p>
@@ -1025,7 +1051,7 @@ function loadImg(src){const im=new Image();im.onload=()=>{
   const M=1600,k=Math.min(1,M/Math.max(im.width,im.height));
   cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
   base=document.createElement("canvas");base.width=cv.width;base.height=cv.height;
-  base.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  base.getContext("2d").drawImage(im,0,0,cv.width,cv.height);orig=base;cropR=null;ratio="orig";tint=false;$("#tint").checked=false;$("#turtleMe").textContent="🐢 一鍵變成海龜";document.querySelectorAll("#ratios button").forEach(b=>b.classList.toggle("on",b.dataset.r==="orig"));
   $("#blurNote").textContent="分享前請確認畫面中的臉都已打上馬賽克。";
   items=[];blurs=[];sel=null;verdict=null;awarded=false;show("edit");draw();addPending();analyze();
  };im.src=src}
@@ -1048,6 +1074,7 @@ function mosaic(x,y,r){const s=Math.max(6,Math.round(r/5));const w=Math.ceil(r*2
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function measure(it){ // 回傳貼圖寬高
  if(it.type==="sil")return{w:it.s*U()*28,h:it.s*U()*30};
+ if(it.type==="acc"){const w=it.s*U()*ACC[it.a].w;return{w,h:w*ACC[it.a].ar}}
  const fs=it.s*U()*4.2;ctx.font=`900 ${fs}px "Noto Sans TC",sans-serif`;
  const lines=it.t.split("\n");const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+fs*1.2;
  return{w,h:lines.length*fs*1.25+fs*.8,fs,lines}}
@@ -1087,8 +1114,9 @@ function drawTalk(it,m){const P=POSES[it.pose||0],k=m.w/100,fx=it.fx||1,fy=it.fy
  ctx.fillStyle="#0f2a2e";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(P.say,bx+tw/2,by+th/2);ctx.restore()}
 function draw(){if(!base)return;ctx.drawImage(base,0,0);
  blurs.forEach(b=>mosaic(b.x,b.y,b.r));
+ if(tint){ctx.save();ctx.globalCompositeOperation="soft-light";ctx.fillStyle="rgba(30,200,120,.55)";ctx.fillRect(0,0,cv.width,cv.height);ctx.globalCompositeOperation="source-over";const vg=ctx.createRadialGradient(cv.width/2,cv.height/2,Math.min(cv.width,cv.height)*.35,cv.width/2,cv.height/2,Math.hypot(cv.width,cv.height)*.6);vg.addColorStop(0,"rgba(0,90,110,0)");vg.addColorStop(1,"rgba(0,90,110,.35)");ctx.fillStyle=vg;ctx.fillRect(0,0,cv.width,cv.height);ctx.restore()}
  items.forEach(it=>{const m=measure(it);ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.r);ctx.save();if(it.type==="sil")ctx.scale(it.fx||1,it.fy||1);
-  if(it.type==="sil")drawSil(it,m);else{
+  if(it.type==="sil")drawSil(it,m);else if(it.type==="acc")drawAcc(it,m);else if(it.bub)drawBub(it,m);else{
    ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=m.fs*.4;ctx.shadowOffsetY=m.fs*.12;
    roundRect(-m.w/2,-m.h/2,m.w,m.h,m.fs*.5);ctx.fillStyle=it.w?"#ff5a3c":it.g==="top"?"#ffd25a":"#ffffff";ctx.fill();ctx.shadowColor="transparent";
    ctx.lineWidth=m.fs*.14;ctx.strokeStyle=it.w?"#ffffff":"#0098a8";ctx.stroke();
@@ -1098,7 +1126,8 @@ function draw(){if(!base)return;ctx.drawImage(base,0,0);
   if(it.type==="sil"&&it.talk!==false)drawTalk(it,m);
   if(it===sel){ctx.strokeStyle="#ffd25a";ctx.lineWidth=U()*.5;ctx.setLineDash([U()*1.5,U()]);ctx.strokeRect(-m.w/2-U(),-m.h/2-U(),m.w+U()*2,m.h+U()*2);ctx.setLineDash([])}
   ctx.restore()});
- $("#selbar").classList.toggle("on",!!sel);const f=!!sel&&sel.type==="sil";$("#flipH").hidden=!f;$("#talk").hidden=!f;$("#flipV").hidden=!f;showScore()}
+ if(frame!=="none")ctx.drawImage(frameCanvas(frame,cv.width,cv.height),0,0);
+ $("#selbar").classList.toggle("on",!!sel);const f=!!sel&&(sel.type==="sil"||sel.type==="acc");$("#flipH").hidden=!f;$("#talk").hidden=!(sel&&sel.type==="sil");$("#flipV").hidden=!f;showScore()}
 function counts(it){return it.type==="txt"&&it.s>=.7&&it.x>0&&it.y>0&&it.x<cv.width&&it.y<cv.height}
 function score(){const gs=items.filter(counts).map(i=>i.g);const t=gs.includes("top")?"top":gs.includes("must")?"must":null;
  const p=t?PTS[t]:0,bonus=p&&verdict==="squat"?5:0;return{t,p,bonus,total:p+bonus}}
@@ -1121,8 +1150,8 @@ $("#caught").onclick=()=>{if(!base)return;
 function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[880,660,990].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type="square";o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(A.destination);o.start(A.currentTime+i*.12);o.stop(A.currentTime+i*.12+.1)})}catch(e){}}
 document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{if(sel){sel.s=Math.max(.4,Math.min(4,sel.s*(b.dataset.z>0?1.2:1/1.2)));draw()}});
 $("#talk").onclick=()=>{if(sel&&sel.type==="sil"){sel.talk=sel.talk===false;draw()}};
-$("#flipH").onclick=()=>{if(sel&&sel.type==="sil"){sel.fx=-(sel.fx||1);draw()}};
-$("#flipV").onclick=()=>{if(sel&&sel.type==="sil"){sel.fy=-(sel.fy||1);draw()}};
+$("#flipH").onclick=()=>{if(sel&&(sel.type==="sil"||sel.type==="acc")){sel.fx=-(sel.fx||1);draw()}};
+$("#flipV").onclick=()=>{if(sel&&(sel.type==="sil"||sel.type==="acc")){sel.fy=-(sel.fy||1);draw()}};
 $("#addTxt").onclick=()=>{const v=$("#myTxt").value.trim();if(!v||!base){toast(base?"先輸入文字":"先拍一張照片");return}
  const t=v.split("/").map(x=>x.trim()).filter(Boolean).flatMap(l=>l.match(/.{1,10}/g)).slice(0,4).join("\n");
  sel={type:"txt",t,g:"free",x:cv.width/2,y:cv.height*.5,s:1,r:0};items.push(sel);$("#myTxt").value="";draw()};
@@ -1132,15 +1161,21 @@ $("#del").onclick=()=>{if(sel){items=items.filter(i=>i!==sel);sel=null;draw()}};
 
 /* 拖曳 */
 const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
-let drag=null;
-cv.addEventListener("pointerdown",e=>{const p=pt(e);
+let drag=null,cpinch=null;const cptrs=new Map();
+const cpInfo=()=>{const[a,b]=[...cptrs.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y),a:Math.atan2(b.y-a.y,b.x-a.x)}};
+cv.addEventListener("pointerdown",e=>{const p=pt(e);cptrs.set(e.pointerId,p);try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(cptrs.size===2&&sel){const q=cpInfo();cpinch={d:q.d,a:q.a,s:sel.s,r:sel.r};drag=null;return}
+ if(cptrs.size>1)return;
  if(tapMode){blurs.push({x:p.x,y:p.y,r:cv.width*.07});draw();return}
  sel=null;for(let i=items.length-1;i>=0;i--){const it=items[i],m=measure(it);
   const dx=p.x-it.x,dy=p.y-it.y,c=Math.cos(-it.r),s=Math.sin(-it.r),lx=dx*c-dy*s,ly=dx*s+dy*c;
   if(Math.abs(lx)<m.w/2+U()*2&&Math.abs(ly)<m.h/2+U()*2){sel=it;items.splice(i,1);items.push(it);drag={dx,dy};break}}
- draw();if(drag)cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointermove",e=>{if(!drag||!sel)return;const p=pt(e);sel.x=p.x-drag.dx;sel.y=p.y-drag.dy;draw()});
-const up=()=>drag=null;cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+ draw()});
+let raf=0;const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+cv.addEventListener("pointermove",e=>{if(!cptrs.has(e.pointerId))return;const p=pt(e);cptrs.set(e.pointerId,p);
+ if(cpinch&&sel&&cptrs.size===2){const q=cpInfo();sel.s=Math.max(.3,Math.min(8,cpinch.s*q.d/cpinch.d));sel.r=cpinch.r+q.a-cpinch.a;redraw();return}
+ if(!drag||!sel)return;sel.x=p.x-drag.dx;sel.y=p.y-drag.dy;redraw()});
+const up=e=>{cptrs.delete(e.pointerId);if(cptrs.size<2)cpinch=null;if(!cptrs.size)drag=null};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
 
 /* 人臉模糊 */
 async function faceBlur(quiet){const n=$("#blurNote");let fs=null;
@@ -1442,6 +1477,123 @@ $("#kdetail").onclick=e=>{if(e.target.closest(".kprev"))return kStep(-1);if(e.ta
 const setHH=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");setHH();addEventListener("resize",setHH);new ResizeObserver(setHH).observe(document.querySelector("header"));
 document.querySelectorAll("nav button").forEach(b=>{const k={cam:"cam",pts:"star",map:"map",know:"card"}[b.dataset.v];b.querySelector("svg").outerHTML=icon(k)});
 
+/* ---------- 小琉球特效：相框、比例、配件、變成海龜 ---------- */
+const SVGNS="http://www.w3.org/2000/svg";
+const CLS={xe:{fill:"#10131f",stroke:"none"},xm:{fill:"#10131f",stroke:"none"},xg:{fill:"#10131f",stroke:"none"},xw:{fill:"#fff"},xh:{fill:"#ff4f6d",stroke:"#b8203d",sw:1.2},xt:{stroke:"#5cc8ff",sw:2.6,fill:"none"},xf:{fill:"none"}};
+const svgCache={};
+function svgOps(mk){if(svgCache[mk])return svgCache[mk];
+ const doc=new DOMParser().parseFromString(mk.replace("<svg ",`<svg xmlns="${SVGNS}" `),"image/svg+xml"),root=doc.documentElement,vb=(root.getAttribute("viewBox")||"0 0 100 100").split(/\s+/).map(Number),ops=[];
+ const walk=(el,st)=>{for(const c of el.children){const a=n=>c.getAttribute(n);const s={...st};
+   if(a("fill"))s.fill=a("fill");if(a("stroke"))s.stroke=a("stroke");if(a("stroke-width"))s.sw=+a("stroke-width");if(a("opacity"))s.op=+a("opacity");if(a("stroke-linecap"))s.lc=a("stroke-linecap");if(a("stroke-linejoin"))s.lj=a("stroke-linejoin");if(a("stroke-dasharray"))s.dash=a("stroke-dasharray").split(/[ ,]+/).map(Number);
+   (a("class")||"").split(/\s+/).forEach(k=>CLS[k]&&Object.assign(s,CLS[k]));
+   const t=c.tagName.toLowerCase();let p=null;
+   if(t==="g"){walk(c,s);continue}
+   if(t==="path")p=new Path2D(a("d"));
+   else if(t==="circle"){p=new Path2D();p.arc(+a("cx"),+a("cy"),+a("r"),0,Math.PI*2)}
+   else if(t==="ellipse"){p=new Path2D();p.ellipse(+a("cx"),+a("cy"),+a("rx"),+a("ry"),0,0,Math.PI*2)}
+   else if(t==="rect"){p=new Path2D();const x=+a("x"),y=+a("y"),w=+a("width"),h=+a("height"),r=+(a("rx")||0);if(r&&p.roundRect)p.roundRect(x,y,w,h,r);else p.rect(x,y,w,h)}
+   if(p)ops.push({p,...s})}};
+ walk(root,{fill:"#000",stroke:"none",sw:1,op:1,lc:"butt",lj:"miter"});
+ return svgCache[mk]={vb,ops}}
+function svgDraw(g,mk,w,h){const{vb,ops}=svgOps(mk);g.save();g.scale(w/vb[2],h/vb[3]);g.translate(-vb[0],-vb[1]);
+ ops.forEach(o=>{g.globalAlpha=o.op;if(o.fill&&o.fill!=="none"){g.fillStyle=o.fill;g.fill(o.p)}
+  if(o.stroke&&o.stroke!=="none"){g.strokeStyle=o.stroke;g.lineWidth=o.sw;g.lineCap=o.lc;g.lineJoin=o.lj;g.setLineDash(o.dash||[]);g.stroke(o.p)}});
+ g.setLineDash([]);g.globalAlpha=1;g.restore()}
+const ACC={
+ head:{n:"海龜頭",w:20,svg:'<svg viewBox="0 0 100 110"><ellipse cx="50" cy="58" rx="44" ry="48" fill="#8fe0a8" stroke="#1f6b47" stroke-width="4"/><ellipse cx="32" cy="30" rx="8" ry="5" fill="#3fbf7f"/><ellipse cx="68" cy="30" rx="8" ry="5" fill="#3fbf7f"/><ellipse cx="50" cy="20" rx="7" ry="4.5" fill="#3fbf7f"/><circle cx="33" cy="54" r="12" fill="#fff" stroke="#10131f" stroke-width="3"/><circle cx="67" cy="54" r="12" fill="#fff" stroke="#10131f" stroke-width="3"/><circle cx="35" cy="56" r="6" fill="#10131f"/><circle cx="65" cy="56" r="6" fill="#10131f"/><circle cx="37" cy="53" r="2.2" fill="#fff"/><circle cx="67" cy="53" r="2.2" fill="#fff"/><circle cx="22" cy="76" r="6" fill="#ff9aa8" opacity=".75"/><circle cx="78" cy="76" r="6" fill="#ff9aa8" opacity=".75"/><path d="M45 70l5 3 5-3" fill="none" stroke="#1f6b47" stroke-width="3" stroke-linecap="round"/><path d="M36 82q14 12 28 0" fill="none" stroke="#10131f" stroke-width="4" stroke-linecap="round"/></svg>'},
+ shell:{n:"龜殼背",w:30,svg:'<svg viewBox="0 0 100 90"><ellipse cx="50" cy="45" rx="48" ry="42" fill="#2e9e68" stroke="#14583a" stroke-width="4"/><ellipse cx="50" cy="45" rx="40" ry="34" fill="#3fbf7f"/><path d="M36 30L18 20M64 30L82 20M36 52L15 62M64 52L85 62M50 60L50 82M50 22L50 8" stroke="#14583a" stroke-width="3.5" stroke-linecap="round"/><path d="M50 22L64 30L64 52L50 60L36 52L36 30Z" fill="#5ed195" stroke="#14583a" stroke-width="3.5" stroke-linejoin="round"/></svg>'},
+ hat:{n:"龜殼帽",w:24,svg:'<svg viewBox="0 0 100 70"><path d="M10 58Q50-18 90 58Z" fill="#3fbf7f" stroke="#14583a" stroke-width="4" stroke-linejoin="round"/><path d="M38 26L22 36M62 26L78 36M42 44L32 58M58 44L68 58" stroke="#14583a" stroke-width="3"/><path d="M50 12L62 26L58 44L42 44L38 26Z" fill="#5ed195" stroke="#14583a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="60" rx="46" ry="8" fill="#2e9e68" stroke="#14583a" stroke-width="4"/></svg>'},
+ fin:{n:"龜鰭手",w:10,svg:'<svg viewBox="0 0 60 100"><path d="M30 4C52 18 58 62 36 96C26 84 6 46 30 4Z" fill="#7fd49a" stroke="#1f6b47" stroke-width="4" stroke-linejoin="round"/><ellipse cx="32" cy="34" rx="6" ry="4" fill="#3fbf7f"/><ellipse cx="38" cy="56" rx="5" ry="3.5" fill="#3fbf7f"/><ellipse cx="30" cy="72" rx="4" ry="3" fill="#3fbf7f"/></svg>'},
+ mask:{n:"浮潛面鏡",w:22,svg:'<svg viewBox="0 0 100 50"><path d="M3 22H97" stroke="#ff7a3d" stroke-width="6" stroke-linecap="round"/><path d="M14 8h30q6 0 6 6v6h0q0-6 6-6h30q6 0 6 6v14q0 10-10 10h-24l-8-6l-8 6h-24q-10 0-10-10v-14q0-6 6-6z" fill="#8cdcff" opacity=".6"/><path d="M14 8h30q6 0 6 6v6h0q0-6 6-6h30q6 0 6 6v14q0 10-10 10h-24l-8-6l-8 6h-24q-10 0-10-10v-14q0-6 6-6z" fill="none" stroke="#ffcd38" stroke-width="5" stroke-linejoin="round"/><path d="M18 15h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'},
+ snork:{n:"呼吸管",w:7,svg:'<svg viewBox="0 0 40 100"><path d="M24 6V70q0 20-16 20" fill="none" stroke="#ffcd38" stroke-width="10" stroke-linecap="round"/><path d="M24 14V70q0 20-16 20" fill="none" stroke="#ff7a3d" stroke-width="3.5" stroke-dasharray="5 9"/><rect x="15" y="2" width="18" height="10" rx="3" fill="#ff7a3d"/></svg>'},
+ coral:{n:"珊瑚髮飾",w:14,svg:'<svg viewBox="0 0 100 80"><path d="M50 78V42M50 54L30 32M30 32L22 12M30 32L38 14M50 48L70 28M70 28L64 8M70 28L86 18M50 42L50 10" fill="none" stroke="#ff7a8a" stroke-width="9" stroke-linecap="round"/><circle cx="16" cy="54" r="5" fill="none" stroke="#8cdcff" stroke-width="3"/><circle cx="86" cy="50" r="4" fill="none" stroke="#8cdcff" stroke-width="3"/></svg>'},
+ xlLove:{n:"小琉愛心眼",w:18,svg:""},xlCool:{n:"小琉墨鏡",w:18,svg:""},xlCry:{n:"小琉哭哭",w:18,svg:""}
+};
+ACC.xlLove.svg=xlSvg("love");ACC.xlCool.svg=xlSvg("cool");ACC.xlCry.svg=xlSvg("cry");
+Object.values(ACC).forEach(a=>{const vb=svgOps(a.svg).vb;a.ar=vb[3]/vb[2]});
+const BUBS=["我現在是海龜","龜龜只看不拿","海龜同事報到","#小琉球你了"];
+const FRAMES=[["none","無"],["shell","海龜殼"],["coral","珊瑚礁"],["vase","花瓶岩"],["polaroid","拍立得"],["stamp","明信片郵戳"],["night","夜光海"]];
+const RATIOS=[["orig","原圖"],["1:1","1:1 貼文"],["4:5","4:5 直式"],["9:16","9:16 限動"]];
+let frame="none",ratio="orig",tint=false,orig=null,cropR=null;const fcache={};
+const seed=n=>{let s=n;return()=>(s=(s*16807)%2147483647)/2147483647};
+function frameCanvas(key,W,H){const id=key+W+"x"+H;if(fcache[id])return fcache[id];
+ const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),m=Math.min(W,H),t=m*.05,R=seed(7);
+ const txt=(s,x,y,size,fill,stroke,align="center",font="Huninn")=>{g.font=`${size}px ${font},"Noto Sans TC",sans-serif`;g.textAlign=align;g.textBaseline="middle";g.lineJoin="round";if(stroke){g.lineWidth=size*.22;g.strokeStyle=stroke;g.strokeText(s,x,y)}g.fillStyle=fill;g.fillText(s,x,y)};
+ const hole=(x,y,w,h,r)=>{g.moveTo(x+r,y);g.arcTo(x,y,x,y+h,r);g.arcTo(x,y+h,x+w,y+h,r);g.arcTo(x+w,y+h,x+w,y,r);g.arcTo(x+w,y,x,y,r);g.closePath()};
+ if(key==="shell"){const b=t*2.6;g.beginPath();g.rect(0,0,W,H);hole(t,t,W-2*t,H-t-b,t*1.2);g.fillStyle="#3fbf7f";g.fill("evenodd");
+  g.save();g.clip("evenodd");const hs=t*.9;g.strokeStyle="#1f8a5c";g.lineWidth=t*.13;
+  for(let y=0,r=0;y<H+hs*2;y+=hs*1.5,r++)for(let x=(r%2)*hs*.87;x<W+hs*2;x+=hs*1.73){g.beginPath();for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;g.lineTo(x+Math.cos(a)*hs,y+Math.sin(a)*hs)}g.closePath();g.stroke()}
+  g.restore();g.beginPath();hole(t,t,W-2*t,H-t-b,t*1.2);g.lineWidth=t*.28;g.strokeStyle="#14583a";g.stroke();
+  txt("小琉球你了！只看不拿",W/2,H-b/2,b*.42,"#fff","#14583a")}
+ if(key==="coral"){const cols=["#ff7a8a","#ffb04d","#c48bff","#ff8fb6","#ff6a4d"];
+  const br=(x,y,len,a,d,col)=>{const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;g.strokeStyle=col;g.lineWidth=Math.max(2,len*.28);g.lineCap="round";g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();if(d>0){br(x2,y2,len*.72,a-.42-R()*.2,d-1,col);br(x2,y2,len*.7,a+.38+R()*.2,d-1,col)}};
+  for(let i=0;i<9;i++){const x=W*(i+.5)/9+(R()-.5)*W*.04;br(x,H+m*.02,m*(.06+R()*.05),-Math.PI/2+(R()-.5)*.5,3,cols[i%cols.length])}
+  g.strokeStyle="rgba(255,255,255,.85)";for(let i=0;i<10;i++){g.lineWidth=m*.004+R()*m*.004;g.beginPath();g.arc(W*(.72+R()*.25),H*(.08+R()*.4),m*(.008+R()*.02),0,7);g.stroke()}
+  txt("#只看不拿",t*.8,t*1.4,m*.06,"#fff","rgba(11,42,47,.85)","left")}
+ if(key==="vase"){const y0=H*.84;g.fillStyle="rgba(18,110,190,.88)";g.beginPath();g.moveTo(0,y0);for(let x=0;x<=W;x+=W/12)g.quadraticCurveTo(x+W/24,y0-m*.025,x+W/12,y0);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+  g.strokeStyle="rgba(200,240,255,.8)";g.lineWidth=m*.008;g.beginPath();for(let x=0;x<=W;x+=W/10)g.quadraticCurveTo(x+W/20,y0+m*.02,x+W/10,y0+m*.04);g.stroke();
+  const s=m*.3,rx=W-s*.75,ry=y0+m*.03;g.save();g.translate(rx,ry);g.scale(s/24,s/24);g.translate(-12,-21);g.fillStyle="#6e5b45";g.fill(new Path2D("M9 21c-1-3 0-5 1-7-2-1-3.5-3-3.5-6C6.5 5 9 3 12 3s5.5 2 5.5 5c0 3-1.5 5-3.5 6 1 2 2 4 1 7z"));
+  g.fillStyle="#3f9f5f";[[9,4,2.6],[12,2.6,3],[15,4,2.6],[12,5,2.4]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()});g.restore();
+  txt("小琉球・花瓶岩",t,H-m*.06,m*.055,"#fff","rgba(8,50,90,.9)","left")}
+ if(key==="polaroid"){const b=t*4.2;g.beginPath();g.rect(0,0,W,H);hole(t,t,W-2*t,H-t-b,2);g.fillStyle="#fffdf6";g.fill("evenodd");
+  g.strokeStyle="rgba(0,0,0,.12)";g.lineWidth=2;g.strokeRect(t,t,W-2*t,H-t-b);
+  txt("只看不拿 ♡ 小琉球",W/2,H-b*.55,b*.3,"#3a3a3a","");const d=new Date();txt(`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`,W-t,H-b*.18,b*.14,"#ff6a4d","","right","Noto Sans TC")}
+ if(key==="stamp"){const b=t*1.5;g.beginPath();g.rect(0,0,W,H);g.rect(b,b,W-2*b,H-2*b);g.fillStyle="#fffdf6";g.fill("evenodd");
+  g.globalCompositeOperation="destination-out";const r=t*.32,sp=t*1.05;for(let x=sp/2;x<W;x+=sp){g.beginPath();g.arc(x,0,r,0,7);g.arc(x,H,r,0,7);g.fill()}for(let y=sp/2;y<H;y+=sp){g.beginPath();g.arc(0,y,r,0,7);g.arc(W,y,r,0,7);g.fill()}
+  g.globalCompositeOperation="source-over";g.strokeStyle="rgba(0,0,0,.18)";g.lineWidth=2;g.strokeRect(b,b,W-2*b,H-2*b);
+  const cx=W-b-m*.16,cy=b+m*.15,cr=m*.11;g.strokeStyle="rgba(190,40,40,.85)";g.lineWidth=m*.008;g.beginPath();g.arc(cx,cy,cr,0,7);g.stroke();g.beginPath();g.arc(cx,cy,cr*.78,0,7);g.stroke();
+  txt("琉球嶼",cx,cy-cr*.2,cr*.36,"rgba(190,40,40,.9)","","center","Noto Sans TC");txt("LIUQIU",cx,cy+cr*.3,cr*.24,"rgba(190,40,40,.9)","","center","Noto Sans TC");
+  g.beginPath();for(let i=0;i<4;i++){const yy=cy-cr*.45+i*cr*.3;g.moveTo(cx-cr*2.6,yy);for(let x=cx-cr*2.6;x<cx-cr*1.05;x+=cr*.3)g.quadraticCurveTo(x+cr*.075,yy-cr*.08,x+cr*.15,yy),g.quadraticCurveTo(x+cr*.225,yy+cr*.08,x+cr*.3,yy)}g.stroke()}
+ if(key==="night"){const gr=g.createRadialGradient(W/2,H/2,m*.3,W/2,H/2,Math.hypot(W,H)*.6);gr.addColorStop(0,"rgba(11,20,70,0)");gr.addColorStop(1,"rgba(11,20,70,.88)");g.fillStyle=gr;g.fillRect(0,0,W,H);
+  for(let i=0;i<60;i++){const x=R()*W,y=R()*H;if(Math.hypot((x-W/2)/W,(y-H/2)/H)<.36)continue;g.fillStyle=`rgba(${200+R()*55|0},240,255,${.5+R()*.5})`;g.beginPath();g.arc(x,y,m*(.002+R()*.004),0,7);g.fill()}
+  g.shadowColor="#7fe6ff";g.shadowBlur=m*.03;txt("小琉球你了！",W/2,t*1.8,m*.075,"#fff","");g.shadowBlur=0}
+ return fcache[id]=c}
+function drawAcc(it,m){ctx.save();ctx.scale(it.fx||1,it.fy||1);ctx.translate(-m.w/2,-m.h/2);svgDraw(ctx,ACC[it.a].svg,m.w,m.h);ctx.restore()}
+function drawBub(it,m){const fs=m.fs;ctx.save();ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=fs*.5;ctx.shadowOffsetY=fs*.15;
+ roundRect(-m.w/2,-m.h/2,m.w,m.h,m.h/2);ctx.fillStyle="#fff";ctx.fill();ctx.beginPath();ctx.moveTo(-m.w*.18,m.h/2-2);ctx.lineTo(-m.w*.3,m.h/2+fs*.9);ctx.lineTo(-m.w*.02,m.h/2-2);ctx.closePath();ctx.fill();ctx.shadowColor="transparent";
+ ctx.lineWidth=fs*.12;ctx.strokeStyle="#10131f";roundRect(-m.w/2,-m.h/2,m.w,m.h,m.h/2);ctx.stroke();
+ ctx.fillStyle="#10131f";ctx.textAlign="center";ctx.textBaseline="middle";m.lines.forEach((l,i)=>ctx.fillText(l,0,(i-(m.lines.length-1)/2)*fs*1.25));ctx.restore()}
+function setRatio(k){if(!orig)return;ratio=k;const ow=orig.width,oh=orig.height,R=k==="orig"?ow/oh:k==="1:1"?1:k==="4:5"?.8:9/16;
+ let nw=ow,nh=oh;if(ow/oh>R)nw=Math.round(oh*R);else nh=Math.round(ow/R);const nr={x:(ow-nw)/2,y:(oh-nh)/2,w:nw,h:nh},or=cropR||{x:0,y:0,w:ow,h:oh},oldW=cv.width;
+ const mv=o=>{o.x=o.x+or.x-nr.x;o.y=o.y+or.y-nr.y};items.forEach(it=>{mv(it);if(it.type!=="sil"||1)it.s=it.s*oldW/nw});blurs.forEach(mv);
+ cropR=nr;cv.width=nw;cv.height=nh;base=document.createElement("canvas");base.width=nw;base.height=nh;base.getContext("2d").drawImage(orig,nr.x,nr.y,nw,nh,0,0,nw,nh);
+ document.querySelectorAll("#ratios button").forEach(b=>b.classList.toggle("on",b.dataset.r===k));clampTxt();draw()}
+window.__fx=()=>items.map(i=>[i.type,i.a||"",+i.s.toFixed(2),+i.r.toFixed(2)]);
+function clampTxt(){items.forEach(it=>{if(it.type!=="txt")return;const m=measure(it),W=cv.width,H=cv.height;it.x=Math.min(Math.max(it.x,m.w/2+W*.02),W-m.w/2-W*.02);it.y=Math.min(Math.max(it.y,m.h/2+H*.02),H-m.h/2-H*.02)})}
+function turtleOn(){return items.some(i=>i.turtle)}
+function turtleMe(){if(!base){toast("先拍一張照片");return}
+ if(turtleOn()){items=items.filter(i=>!i.turtle);tint=false;$("#tint").checked=false;sel=null;draw();$("#turtleMe").textContent="🐢 一鍵變成海龜";toast("變回人類了");return}
+ const W=cv.width,H=cv.height,add=[];let faces=[],poses=[];
+ try{if(AI.face)faces=AI.face.detect(base).detections.map(d=>d.boundingBox)}catch(e){}
+ try{if(AI.pose)poses=AI.pose.detect(base).landmarks}catch(e){}
+ const sOf=(a,px)=>px/(U()*ACC[a].w);
+ poses.forEach(L=>{const P=i=>({x:L[i].x*W,y:L[i].y*H,v:L[i].visibility??1});const ls=P(11),rs=P(12),lh=P(23),rh=P(24);
+  if(ls.v>.4&&rs.v>.4){const sw=Math.hypot(ls.x-rs.x,ls.y-rs.y),hy=(lh.v>.3&&rh.v>.3)?(lh.y+rh.y)/2:(ls.y+rs.y)/2+sw*1.2,cx=(ls.x+rs.x)/2,cy=((ls.y+rs.y)/2+hy)/2;
+   add.push({type:"acc",a:"shell",x:cx,y:cy,s:sOf("shell",sw*1.6),r:Math.atan2(ls.y-rs.y,ls.x-rs.x)+(ls.x<rs.x?Math.PI:0),turtle:1})}
+  [[13,15],[14,16]].forEach(([e,w])=>{const E=P(e),Wr=P(w);if(E.v>.5&&Wr.v>.5){const dx=Wr.x-E.x,dy=Wr.y-E.y,len=Math.hypot(dx,dy);add.push({type:"acc",a:"fin",x:Wr.x+dx/len*len*.35,y:Wr.y+dy/len*len*.35,s:sOf("fin",len*.75),r:Math.atan2(dy,dx)-Math.PI/2,turtle:1})}});
+  if(!faces.length){const n=P(0),e1=P(7),e2=P(8);if(n.v>.5){const ew=Math.max(Math.hypot(e1.x-e2.x,e1.y-e2.y),sOf?20:20);faces.push({originX:n.x-ew,originY:n.y-ew*1.1,width:ew*2,height:ew*2.2,_p:1})}}});
+ faces.slice(0,6).forEach(b=>{add.push({type:"acc",a:"head",x:b.originX+b.width/2,y:b.originY+b.height*.48,s:sOf("head",b.width*1.55),r:0,turtle:1})});
+ let note;if(!add.length){add.push({type:"acc",a:"shell",x:W/2,y:H*.62,s:2.4,r:0,turtle:1},{type:"acc",a:"head",x:W/2,y:H*.3,s:1.6,r:0,turtle:1});note=AI.st==="ready"?"沒偵測到人，先放在中間，拖到身上、雙指縮放就好":"AI 還在載入，先放在中間，可以手動拖曳"}
+ else note=`變身完成！找到 ${faces.length} 張臉、${poses.length} 個身體，可拖曳或雙指微調`;
+ const hd=add.find(i=>i.a==="head");if(hd){const m0={w:hd.s*U()*ACC.head.w};add.push({type:"txt",bub:1,t:"我現在是海龜",g:"free",x:Math.min(W*.8,hd.x+m0.w*.9),y:Math.max(H*.08,hd.y-m0.w*.8),s:1,r:0,turtle:1})}
+ items.push(...add);clampTxt();tint=true;$("#tint").checked=true;sel=null;draw();$("#turtleMe").textContent="🐢 變回人類";toast(note)}
+function fxInit(){
+ $("#ratios").innerHTML=RATIOS.map(([k,n])=>`<button data-r="${k}" class="${k===ratio?"on":""}">${n}</button>`).join("");
+ $("#ratios").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;if(!base){toast("先拍一張照片");return}setRatio(b.dataset.r)};
+ const thumb=k=>{if(k==="none")return'<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4"/></svg>';
+  const c=document.createElement("canvas");c.width=c.height=96;const g=c.getContext("2d");const gr=g.createLinearGradient(0,0,0,96);gr.addColorStop(0,"#8fe3ea");gr.addColorStop(.55,"#17b0bf");gr.addColorStop(.56,"#f2d189");gr.addColorStop(1,"#e0b766");g.fillStyle=gr;g.fillRect(0,0,96,96);g.drawImage(frameCanvas(k,288,288),0,0,96,96);return`<img src="${c.toDataURL()}" alt="">`};
+ const renderFrames=()=>{$("#frames").innerHTML=FRAMES.map(([k,n])=>`<button data-f="${k}" class="${k===frame?"on":""}">${thumb(k)}${n}</button>`).join("")};
+ renderFrames();(document.fonts?document.fonts.load('40px Huninn','小琉球你了只看不拿花瓶岩'):Promise.resolve()).then(()=>{Object.keys(fcache).forEach(k=>delete fcache[k]);renderFrames();draw()}).catch(()=>{});
+ $("#frames").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;if(!base){toast("先拍一張照片");return}frame=b.dataset.f;document.querySelectorAll("#frames button").forEach(x=>x.classList.toggle("on",x===b));draw()};
+ $("#accs").innerHTML=Object.entries(ACC).map(([k,a])=>`<button data-a="${k}">${a.svg.replace("<svg ",'<svg class="accsvg" ')}${a.n}</button>`).join("")+BUBS.map((t,i)=>`<button data-b="${i}"><svg viewBox="0 0 48 48" class="accsvg"><rect x="4" y="10" width="40" height="22" rx="11" fill="#fff" stroke="#10131f" stroke-width="2.5"/><path d="M14 31l-3 8 9-7" fill="#fff" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 21h22" stroke="#10131f" stroke-width="2.5" stroke-linecap="round"/></svg>${t}</button>`).join("");
+ $("#accs").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(!base){toast("先拍一張照片");return}
+  if(b.dataset.a){const a=b.dataset.a;sel={type:"acc",a,x:cv.width/2,y:cv.height*.42,s:a==="shell"?2:1.4,r:0}}
+  else sel={type:"txt",bub:1,t:BUBS[b.dataset.b],g:"free",x:cv.width/2,y:cv.height*.25,s:1,r:0};
+  items.push(sel);draw();toast("拖曳移動，雙指可以縮放、旋轉")};
+ $("#tint").onchange=e=>{tint=e.target.checked;draw()};
+ $("#turtleMe").onclick=turtleMe}
+
+fxInit();
 document.querySelectorAll(".srcBtn").forEach(b=>b.onclick=()=>$("#srcModal").classList.add("on"));$("#srcX").onclick=()=>$("#srcModal").classList.remove("on");$("#srcModal").onclick=e=>{if(e.target.id==="srcModal")$("#srcModal").classList.remove("on")};
 renderPts();renderCards();
 }
