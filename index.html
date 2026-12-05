@@ -511,6 +511,25 @@ html[data-skin="2"] .kc:not(.open){box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(28,3
 html[data-skin="3"] .kc:not(.open){box-shadow:-2px 0 0 0 #f4f4f4,2px 0 0 0 #f4f4f4,0 -2px 0 0 #f4f4f4,0 2px 0 0 #f4f4f4,4px 4px 0 0 #000!important}
 html[data-skin="0"] .kc:not(.open){box-shadow:3px 3px 0 #05060f!important;border-width:2px!important}
 html[data-skin="5"] .kc:not(.open){border-radius:18px!important}
+
+/* ===== 知識卡：置頂說明視窗＋兩側箭頭 ===== */
+.kdetail{position:sticky;top:calc(var(--hh,70px) + 6px);z-index:4;margin:8px 0 6px;scroll-margin-top:calc(var(--hh,70px) + 8px)}
+.kdetail .kc{width:auto!important;margin:0 14px;max-height:calc(100dvh - var(--hh,70px) - 210px);overflow-y:auto;padding:14px 16px!important;transform:none!important}
+.kdetail .kc .kst:empty{display:none!important}
+.karr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;min-height:0!important;padding:0!important;border-radius:99px!important;font-size:26px;line-height:1;display:grid;place-items:center;background:var(--sea)!important;color:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.3)!important;border:2px solid #fff!important}
+.kprev{left:-4px}.knext{right:-4px}
+.karr:disabled{opacity:.3}
+.karr:active{transform:translateY(-50%) scale(.92)}
+.kcount{position:absolute;right:26px;bottom:-10px;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--ink);color:var(--bg);z-index:3}
+.klabel{font-size:12px;color:var(--mute);margin:14px 0 4px;text-align:center}
+.cards .kc.cur{outline:2.5px solid var(--coral)!important;outline-offset:1px}
+html[data-skin="0"] .karr{background:#ffe45a!important;color:#05060f!important;border:2.5px solid #05060f!important;box-shadow:2px 2px 0 #05060f!important}
+html[data-skin="1"] .karr{background:#fffdf7!important;color:#24242c!important;border:2px solid #24242c!important;box-shadow:2px 2px 0 #24242c!important;border-radius:14px 10px 16px 9px!important}
+html[data-skin="3"] .karr,html[data-skin="4"] .karr{border-radius:0!important}
+html[data-skin="3"] .karr{background:#ffcd38!important;color:#13162b!important;border:3px solid #0b0d1c!important;font-family:"Press Start 2P",monospace;font-size:16px}
+html[data-skin="4"] .karr{background:#111!important;border:0!important;box-shadow:none!important}
+html[data-skin="5"] .karr{background:#ff8fb6!important}
+html[data-skin="3"] .kcount,html[data-skin="4"] .kcount{border-radius:0}
 /* ===== 各畫風的整體排版 ===== */
 /* 塗鴉：標題置中、內容靠紙張紅線右側 */
 html[data-skin="1"]:not(#_) header{flex-direction:column;gap:4px;padding:12px 16px 10px}
@@ -768,9 +787,11 @@ html[data-skin="3"]:not(#_) :is(.chips button,.kc .q button,.tier>b span,.spot .
 <!-- 知識卡 -->
 <section class="view" id="v-know">
   <h2>小琉球知識卡</h2>
-  <p class="mute">三大類、12 種主題，點一張展開閱讀，答對每張可得 5 點。</p>
+  <p class="mute">三大類、12 種主題，答對每張可得 5 點。</p>
   <div class="kcats" id="kcats"></div>
   <div class="chips ktypes" id="ktypes"></div>
+  <div class="kdetail" id="kdetail"></div>
+  <p class="klabel">點下面的項目直接切換，或用兩側箭頭看上一則、下一則</p>
   <div class="cards" id="cards"></div>
   <button class="srcBtn" type="button">📚 資料來源</button>
 </section>
@@ -1274,26 +1295,34 @@ new ResizeObserver(()=>{if(map.clientWidth){fitAspect();setVB()}}).observe(map);
 $("#spot").innerHTML='<p class="mute" style="margin:0">點地圖上的圖示，看景點介紹、保育須知與專屬標語。</p>';
 
 /* ---------- 知識卡 ---------- */
-let kcat=+S.kcat||0,ktype=-1,kopen=null;
+let kcat=+S.kcat||0,ktype=-1,kopen=null,klist=[];
+const kok=id=>S.quiz[id]!==undefined;
+function kCard(c,open){const T=TYPES[c.t],done=kok(c.id);
+ return `<article class="kc${done?" done":""}${open?" open":""}" data-id="${c.id}"><button class="kh" type="button">${icon(T.i,T.c,T.g)}<span class="kt"><small>${T.n}</small><b>${c.h}</b></span><span class="kst">${done?"✓":open?"":"＋"}</span></button>`+
+ (open?`<div class="kb"><p>${c.b}</p><div class="q"><b style="font-size:15px">${c.q}</b><div>${c.a.map((a,j)=>`<button data-k="${c.id}" data-j="${j}" class="${done&&j===c.c?"ok":""}">${a}</button>`).join("")}</div>
+ <p class="note">${done?"答對了，已得 5 點":"&nbsp;"}</p></div></div>`:"")+`</article>`}
 function renderCards(){
- const ok=id=>S.quiz[id]!==undefined;
- $("#kcats").innerHTML=CATS.map((c,i)=>{const cs=CARDS.filter(x=>TYPES[x.t].cat===i);return `<button class="kcat${i===kcat?" on":""}" data-c="${i}">${icon(c.i)}<b>${c.n}</b><small>${cs.filter(x=>ok(x.id)).length}/${cs.length}</small></button>`}).join("");
+ $("#kcats").innerHTML=CATS.map((c,i)=>{const cs=CARDS.filter(x=>TYPES[x.t].cat===i);return `<button class="kcat${i===kcat?" on":""}" data-c="${i}">${icon(c.i)}<b>${c.n}</b><small>${cs.filter(x=>kok(x.id)).length}/${cs.length}</small></button>`}).join("");
  const ts=TYPES.map((t,i)=>[t,i]).filter(([t])=>t.cat===kcat);
  $("#ktypes").innerHTML=`<button class="${ktype<0?"on":""}" data-t="-1">${icon("all")}全部</button>`+ts.map(([t,i])=>`<button class="${ktype===i?"on":""}" data-t="${i}">${icon(t.i,t.c,t.g)}${t.n}</button>`).join("");
- const list=CARDS.filter(c=>TYPES[c.t].cat===kcat&&(ktype<0||c.t===ktype));if(kopen!==""&&!list.some(c=>String(c.id)===String(kopen)))kopen=list[0]?list[0].id:null;
- $("#cards").innerHTML=list.map(c=>{const T=TYPES[c.t],done=ok(c.id);
-  const op=String(c.id)===String(kopen);return `<article class="kc${done?" done":""}${op?" open":""}" data-id="${c.id}"><button class="kh" type="button">${icon(T.i,T.c,T.g)}<span class="kt"><small>${T.n}</small><b>${c.h}</b></span><span class="kst">${done?"✓":op?"－":"＋"}</span></button>
-  <div class="kb"><p>${c.b}</p>
-  <div class="q"><b style="font-size:15px">${c.q}</b><div>${c.a.map((a,j)=>`<button data-k="${c.id}" data-j="${j}" class="${done&&j===c.c?"ok":""}">${a}</button>`).join("")}</div>
-  <p class="note">${done?"答對了，已得 5 點":"&nbsp;"}</p></div></div></article>`}).join("");
+ klist=CARDS.filter(c=>TYPES[c.t].cat===kcat&&(ktype<0||c.t===ktype));
+ let ix=klist.findIndex(c=>String(c.id)===String(kopen));if(ix<0){ix=0;kopen=klist[0]?klist[0].id:null}
+ const cur=klist[ix];
+ $("#kdetail").innerHTML=cur?`<button class="karr kprev" type="button" aria-label="上一則"${ix===0?" disabled":""}>‹</button>${kCard(cur,true)}<button class="karr knext" type="button" aria-label="下一則"${ix===klist.length-1?" disabled":""}>›</button><span class="kcount">${ix+1} / ${klist.length}</span>`:"";
+ $("#cards").innerHTML=klist.map(c=>kCard(c,false).replace('class="kc',`class="kc${String(c.id)===String(kopen)?" cur":""}`)).join("");
  pixelize($("#v-know"));
 }
+const kGo=id=>{kopen=id;renderCards();const d=$("#kdetail");if(d.getBoundingClientRect().top<0||d.getBoundingClientRect().top>innerHeight*.5)d.scrollIntoView({behavior:"smooth",block:"start"})};
+const kStep=d=>{const ix=klist.findIndex(c=>String(c.id)===String(kopen))+d;if(ix>=0&&ix<klist.length){kopen=klist[ix].id;renderCards()}};
 $("#kcats").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;kcat=+b.dataset.c;ktype=-1;kopen=null;S.kcat=kcat;save();renderCards();};
 $("#ktypes").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;ktype=+b.dataset.t;kopen=null;renderCards()};
-$("#cards").onclick=e=>{const h=e.target.closest(".kh");if(h){const id=h.parentNode.dataset.id;kopen=String(kopen)===id?"":id;renderCards();const el=document.querySelector(`.kc[data-id="${id}"]`);el&&el.classList.contains("open")&&el.scrollIntoView({behavior:"smooth",block:"nearest"});return}
+$("#cards").onclick=e=>{const k=e.target.closest(".kc");if(k)kGo(k.dataset.id)};
+$("#kdetail").onclick=e=>{if(e.target.closest(".kprev"))return kStep(-1);if(e.target.closest(".knext"))return kStep(1);
  const b=e.target.closest("[data-k]");if(!b)return;const id=isNaN(b.dataset.k)?b.dataset.k:+b.dataset.k,j=+b.dataset.j,c=CARDS.find(x=>String(x.id)===String(id));
  if(j===c.c){b.className="ok";if(S.quiz[id]===undefined){S.quiz[id]=1;addPts(5,"答對知識卡");renderCards()}}
  else{b.className="no";toast("再想想看！")}};
+{let x0=null;const d=$("#kdetail");d.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)kStep(dx<0?1:-1)})}
+const setHH=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");setHH();addEventListener("resize",setHH);new ResizeObserver(setHH).observe(document.querySelector("header"));
 document.querySelectorAll("nav button").forEach(b=>{const k={cam:"cam",pts:"star",map:"map",know:"card"}[b.dataset.v];b.querySelector("svg").outerHTML=icon(k)});
 
 document.querySelectorAll(".srcBtn").forEach(b=>b.onclick=()=>$("#srcModal").classList.add("on"));$("#srcX").onclick=()=>$("#srcModal").classList.remove("on");$("#srcModal").onclick=e=>{if(e.target.id==="srcModal")$("#srcModal").classList.remove("on")};
