@@ -530,6 +530,57 @@ html[data-skin="3"] .karr{background:#ffcd38!important;color:#13162b!important;b
 html[data-skin="4"] .karr{background:#111!important;border:0!important;box-shadow:none!important}
 html[data-skin="5"] .karr{background:#ff8fb6!important}
 html[data-skin="3"] .kcount,html[data-skin="4"] .kcount{border-radius:0}
+
+/* ===== 知識卡哏圖 ===== */
+.kdetail .kb>p:first-child{font-size:15px;line-height:1.5;margin-bottom:4px}
+.kdetail .kc .q{padding-top:8px;margin-top:4px}.kdetail .kc .q .note{margin:4px 0 0}.kdetail .kc .q button{min-height:38px;margin-top:4px}
+.kdetail .kh .ic{--is:38px}.kdetail .kt b{font-size:17px}
+
+.kdetail .kc{display:flex!important;flex-direction:column}.kdetail .kc>*{flex-shrink:0}
+.kdetail .kb{flex:1 0 auto;display:flex;flex-direction:column}
+.kmeme{margin:auto 0 0;padding-top:8px;display:flex;align-items:flex-end;gap:6px}
+.kxl{flex:none;width:58px;height:58px}.kxl svg,.kxl canvas{width:100%;height:100%;display:block;overflow:visible}.kxl canvas{display:none;image-rendering:pixelated}
+.xl .xf,.xl .xt{fill:none}.xl .xe,.xl .xm{fill:#10131f;stroke:none}.xl .xw{fill:#fff}.xl .xg{fill:#10131f}.xl .xh{fill:#ff4f6d;stroke:#b8203d;stroke-width:1.2}.xl .xt{stroke:#5cc8ff;stroke-width:2.6}
+.xl .xb{display:none}
+.kbub{position:relative;flex:1;margin:0 0 6px;padding:7px 36px 7px 11px;border-radius:16px;background:var(--sea2);display:flex;flex-direction:column;gap:1px;line-height:1.3}
+.kbub::before{content:"";position:absolute;left:-7px;bottom:12px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.kbub small{font-size:11.5px;color:var(--mute)}.kbub b{font-size:14px;color:var(--ink)}
+.kbub .ic{position:absolute;right:7px;top:50%;margin-top:-12px;--is:24px}
+.kmeme{animation:mpop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes mpop{from{transform:scale(.85);opacity:0}}
+/* 迷因：粗黑線＋白底漫畫框 */
+html[data-skin="0"] .xl .xs,html[data-skin="0"] .xl .xk,html[data-skin="0"] .xl .xp{stroke:#05060f;stroke-width:3.2}
+html[data-skin="0"] .xl .xs2{stroke:#05060f}
+html[data-skin="0"] .xl{filter:drop-shadow(2px 2px 0 #05060f)}
+html[data-skin="0"] .kbub{background:#fff;border:2.5px solid #05060f;box-shadow:3px 3px 0 #05060f}
+html[data-skin="0"] .kbub::before{border-left:2.5px solid #05060f;border-bottom:2.5px solid #05060f;left:-9px;background:#fff}
+html[data-skin="0"] .kbub small{color:#444}html[data-skin="0"] .kbub b{color:#05060f;font-weight:900}
+/* 塗鴉：抖線＋紙片 */
+html[data-skin="1"] .xl{filter:url(#wobI)}
+html[data-skin="1"] .xl .xs,html[data-skin="1"] .xl .xk,html[data-skin="1"] .xl .xp,html[data-skin="1"] .xl .xs2{stroke:#24242c;stroke-width:1.8}
+html[data-skin="1"] .xl .xs{fill:#bfe8cf}html[data-skin="1"] .xl .xk,html[data-skin="1"] .xl .xp{fill:#e6f7ea}
+html[data-skin="1"] .kbub{background:#fff09a;border:2px solid #24242c;border-radius:14px 6px 16px 8px/8px 14px 6px 16px;transform:rotate(-1deg)}
+html[data-skin="1"] .kbub::before{border-left:2px solid #24242c;border-bottom:2px solid #24242c;left:-8px}
+/* 貼紙：白邊＋陰影 */
+html[data-skin="2"] .xl .xs,html[data-skin="2"] .xl .xk,html[data-skin="2"] .xl .xp{stroke:#fff;stroke-width:5;paint-order:stroke}
+html[data-skin="2"] .xl .xs2{stroke:#fff}
+html[data-skin="2"] .xl{filter:drop-shadow(0 3px 3px rgba(20,40,90,.45))}
+html[data-skin="2"] .kbub{background:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(28,34,69,.15),0 6px 12px rgba(20,40,90,.25);border-radius:22px}
+/* 像素：點陣小琉＋方框 */
+html[data-skin="3"] .kxl svg{display:none}html[data-skin="3"] .kxl canvas{display:block}
+html[data-skin="3"] .kbub{border-radius:0;background:#0b0d1c;box-shadow:-3px 0 0 #f4f4f4,3px 0 0 #f4f4f4,0 -3px 0 #f4f4f4,0 3px 0 #f4f4f4}
+html[data-skin="3"] .kbub::before{border-radius:0;background:#f4f4f4;width:8px;height:8px;left:-9px;transform:none}
+html[data-skin="3"] .kbub b{color:#ffcd38}html[data-skin="3"] .kbub small{color:#bfc4e0}
+/* 幾何：純色塊、無外框 */
+html[data-skin="4"] .xl .xs,html[data-skin="4"] .xl .xk,html[data-skin="4"] .xl .xp{stroke:none}
+html[data-skin="4"] .xl .xs{fill:#2550c9}html[data-skin="4"] .xl .xs2{stroke:#f5c400;stroke-width:3}html[data-skin="4"] .xl .xk,html[data-skin="4"] .xl .xp{fill:#f5c400}
+html[data-skin="4"] .kbub{border-radius:0;background:#111;}html[data-skin="4"] .kbub b{color:#fff}html[data-skin="4"] .kbub small{color:#f5c400}
+html[data-skin="4"] .kbub::before{border-radius:0}
+/* 萌系：粉彩＋腮紅 */
+html[data-skin="5"] .xl .xb{display:block}
+html[data-skin="5"] .xl .xs,html[data-skin="5"] .xl .xk,html[data-skin="5"] .xl .xp,html[data-skin="5"] .xl .xs2{stroke:#4a2b3b;stroke-width:1.6}
+html[data-skin="5"] .xl .xs{fill:#a8e6c8}html[data-skin="5"] .xl .xk,html[data-skin="5"] .xl .xp{fill:#e3f7ea}
+html[data-skin="5"] .kbub{background:#fff0f5;border:2px solid #ffc2d6;border-radius:22px}
+html[data-skin="5"] .kbub::before{border-left:2px solid #ffc2d6;border-bottom:2px solid #ffc2d6;left:-8px}
 /* ===== 各畫風的整體排版 ===== */
 /* 塗鴉：標題置中、內容靠紙張紅線右側 */
 html[data-skin="1"]:not(#_) header{flex-direction:column;gap:4px;padding:12px 16px 10px}
@@ -856,7 +907,7 @@ const CARDS=[
  {id:2,t:1,h:"鸚哥魚是珊瑚的清潔工",b:"鸚哥魚會啃食礁石上的藻類，讓珊瑚有空間生長。少了牠們，藻類會蓋過珊瑚。",q:"鸚哥魚對珊瑚礁的幫助是？",a:["啃食藻類","吃掉珊瑚"],c:0},
  {id:"c2",t:1,h:"珊瑚是動物，不是石頭",b:"珊瑚是會分泌石灰質骨骼的動物，靠體內的共生藻提供養分。被踩、被摸都可能讓它受傷甚至死亡，浮潛時腳不要踩底。",q:"珊瑚是？",a:["會長大的石頭","動物"],c:1},
  /* 夜間生態 */
- {id:"n1",t:2,h:"夜晚的潮間帶更熱鬧",b:"很多螃蟹、寄居蟹和海星白天躲在石縫裡避開烈日和天敵，入夜退潮後才出來覓食。夜間導覽常看到海星、麵包海星等生物。",q:"很多潮間帶生物為什麼晚上才出來？",a:["白天要躲烈日和天敵","晚上比較涼快好拍照"],c:0,s:"蕃薯藤旅遊"},
+ {id:"n1",t:2,h:"夜晚的潮間帶更熱鬧",b:"螃蟹、寄居蟹、海星白天躲在石縫避開烈日和天敵，晚上退潮才出來覓食，夜間導覽常見海星、麵包海星。",q:"很多潮間帶生物為什麼晚上才出來？",a:["白天要躲烈日和天敵","晚上比較涼快好拍照"],c:0,s:"蕃薯藤旅遊"},
  {id:"n2",t:2,h:"夜觀要用紅光",b:"杉福、漁埕尾、肚仔坪潮間帶在 6/16～11/30 可以參加夜間導覽，規定使用紅光。4/1～6/15 是繁殖期，晚上 8 點到隔天 5 點不開放。",q:"夜觀潮間帶應該用什麼燈？",a:["強光手電筒","紅光"],c:1,s:"風傳媒 2024（屏東縣政府）"},
  {id:"n3",t:2,h:"強光會讓小海龜迷路",b:"海保署提醒，海龜產卵的沙灘可能有稚龜孵化，晚上要減少在沙灘活動、避免強光照射，也別踩到卵窩。",q:"夜裡在產卵沙灘用強光，可能會？",a:["干擾小海龜","幫小海龜照路"],c:0,s:"聯合報 2026（海保署）"},
  /* 地質與景點故事 */
@@ -865,7 +916,7 @@ const CARDS=[
  {id:"g3",t:3,h:"小小的島，陡陡的坡",b:"小琉球面積約 6.8 平方公里，南北約 4 公里、東西約 2 公里，地形像一隻靴子，島上有不少陡坡。",q:"小琉球大約多大？",a:["約 68 平方公里","約 6.8 平方公里"],c:1,s:"Wikipedia"},
  /* 歷史與傳說 */
  {id:"h1",t:4,h:"荷蘭人叫它拉美島",b:"17 世紀荷蘭文獻把小琉球稱為 Lamey（拉美島），也稱「金獅島」，名字來自曾在島上遇難的荷蘭船「金獅號」。",q:"荷蘭時代小琉球被稱作？",a:["拉美島","福爾摩沙"],c:0,s:"Wikipedia"},
- {id:"h2",t:4,h:"1636 年的悲傷往事",b:"1636 年，荷蘭東印度公司為報復船員遇害而派兵登島，島上原住民躲進洞穴後遭圍困煙燻，約 300 人罹難。之後島民陸續被遷離，到 1645 年島上原住民已全數離開。",q:"了解這段歷史，最適合的態度是？",a:["當成冒險故事","記住並尊重這段歷史"],c:1,s:"Wikipedia"},
+ {id:"h2",t:4,h:"1636 年的悲傷往事",b:"1636 年，荷蘭東印度公司為報復船員遇害派兵登島，原住民躲進洞穴遭圍困煙燻，約 300 人罹難；到 1645 年，島上原住民已全數被遷離。",q:"了解這段歷史，最適合的態度是？",a:["當成冒險故事","記住並尊重這段歷史"],c:1,s:"Wikipedia"},
  {id:"h3",t:4,h:"烏鬼洞的傳說與史實",b:"烏鬼洞流傳著「烏鬼（黑人）」藏身被燒的故事，但歷史研究認為這個說法缺乏根據，並推測此洞與 1636 年的事件有關。",q:"參觀烏鬼洞時應該？",a:["保持安靜、尊重","當成鬼屋大聲玩"],c:0,s:"Wikipedia"},
  /* 廟宇與民俗 */
  {id:"m1",t:5,h:"迎王，三年一科",b:"小琉球迎王平安祭典每三年舉辦一次，主廟是三隆宮。2024 年甲辰科在 9/3～9/9 舉行，上一科是 2021 年；下一科的日期以廟方公告為準。",q:"小琉球迎王祭典多久一次？",a:["每年","每三年"],c:1,s:"鏡週刊 2024"},
@@ -880,7 +931,7 @@ const CARDS=[
  {id:"l2",t:7,h:"一萬多人，迎接百萬旅客",b:"小琉球居民約 1.2 萬人，2004 年納入大鵬灣國家風景區後觀光快速成長，2017 年起一年遊客超過百萬人次，大約是居民的 80 倍。",q:"小琉球一年的遊客大約是居民的幾倍？",a:["差不多一樣多","80 倍以上"],c:1,s:"報導者 2022、Wikipedia"},
  {id:"l3",t:7,h:"島上的水從海底來",b:"小琉球的自來水靠海底管線從屏東本島送來。2022 年 7 月用水量超過設計容量，曾經分區限水，所以很多旅館都加裝了水塔。",q:"住在小琉球時，用水應該？",a:["盡量節省","長時間沖澡沒關係"],c:0,s:"報導者 2022"},
  /* 潮間帶與浮潛守則 */
- {id:0,t:8,h:"貝殼是寄居蟹的家",b:"寄居蟹長大就要換更大的殼。海邊的空貝殼被撿走，寄居蟹只能擠在小殼裡，甚至拿塑膠瓶蓋當家。",q:"空貝殼可以帶走當紀念嗎？",a:["可以，反正空的","不行，寄居蟹要用"],c:1},
+ {id:0,t:8,h:"貝殼是寄居蟹的家",b:"寄居蟹長大要換更大的殼。空貝殼被撿走，牠只能擠在小殼裡，甚至拿塑膠瓶蓋當家。",q:"空貝殼可以帶走當紀念嗎？",a:["可以，反正空的","不行，寄居蟹要用"],c:1},
  {id:1,t:8,h:"礁石下是幼小生物的庇護所",b:"翻開的石頭下面躲著小螃蟹、海參和魚卵。看完一定要輕輕翻回原位，石頭被帶走，這些小生命就失去了家。",q:"翻石頭觀察後應該？",a:["放著就好","輕輕翻回原位"],c:1},
  {id:4,t:8,h:"一彎腰，加起來很驚人",b:"2024 年巡守隊勸阻遊客不當行為 291 次，其中撿拾石頭貝殼 159 次、採集或騷擾生物 113 次。每年約百萬人次登島，每人帶走一點，海岸就少一片。",q:"2024 年最常被勸阻的行為是？",a:["釣魚","撿拾石頭貝殼"],c:1},
  {id:5,t:8,h:"潮間帶受保育規定保護",b:"小琉球周邊海域劃有水產動植物繁殖保育區。撿拾、採集海洋生物可能違反規定，巡守隊看到會上前勸導。",q:"在小琉球潮間帶撿生物？",a:["可能違規，不要撿","沒有規定"],c:0},
@@ -889,14 +940,14 @@ const CARDS=[
  /* 環保與減塑 */
  {id:"e1",t:9,h:"借一個杯子就好",b:"2019 年小琉球青年發起「琉行杯」環保杯共享，用手機就能在合作店家借杯買飲料，當時全鄉約一半店家參與。",q:"在小琉球買飲料，最減塑的做法是？",a:["自備或借用環保杯","多拿一根吸管"],c:0,s:"鏡週刊 2019、公視"},
  {id:"e2",t:9,h:"帶水壺來裝水",b:"環保署和屏東縣政府推動「無塑低碳島示範計畫」，在觀光港和風景區設了 10 台飲水機，推行半年估計省下約 3 萬個寶特瓶。",q:"在小琉球想喝水，可以？",a:["只能買瓶裝水","帶水壺到飲水機裝"],c:1,s:"公視"},
- {id:"e3",t:9,h:"海廢一年清不完",b:"2024 年世界環境日，125 位志工在小琉球淨灘，清出 252 公斤海洋廢棄物。少用一次性用品，就是少一份海廢。",q:"自己的垃圾應該？",a:["埋進沙裡","自己帶走或丟到指定地點"],c:1,s:"中央社 2024"},
+ {id:"e3",t:9,h:"海廢一年清不完",b:"2024 年世界環境日，125 位志工在小琉球淨灘，清出 252 公斤海廢。少用一次性用品，就少一份海廢。",q:"自己的垃圾應該？",a:["埋進沙裡","自己帶走或丟到指定地點"],c:1,s:"中央社 2024"},
  /* 交通與騎車安全 */
  {id:"v1",t:10,h:"30 分鐘就到海龜島",b:"從東港或鹽埔漁港搭船到小琉球，船程約 25～30 分鐘，最快的船約 15 分鐘。",q:"從東港搭船到小琉球大約要？",a:["約半小時","約三小時"],c:0,s:"Wikipedia、報導者"},
  {id:"v2",t:10,h:"騎機車要有駕照和安全帽",b:"在小琉球租機車一樣要有有效的機車駕照，全程戴安全帽。島上坡陡彎多，假日人車又擠，慢慢騎最安全。",q:"在小琉球租機車需要？",a:["不需要駕照","有效機車駕照"],c:1},
- {id:"v3",t:10,h:"島上的機車正在變電動",b:"小琉球自 2022 年起是空氣品質維護區，未完成排氣定檢的機車入島罰 500 元。島上約 7,200 輛機車中約 1,200 輛是電動車，交通部也補助租車業者換成電動機車。",q:"沒做排氣定檢的機車騎進小琉球會？",a:["可能被罰 500 元","沒有影響"],c:0,s:"中央社 2021、ETtoday 2025"},
+ {id:"v3",t:10,h:"島上的機車正在變電動",b:"小琉球自 2022 年起是空品維護區，沒做排氣定檢的機車入島罰 500 元。島上約 7,200 輛機車中約 1,200 輛是電動車，交通部也補助租車業者換電動。",q:"沒做排氣定檢的機車騎進小琉球會？",a:["可能被罰 500 元","沒有影響"],c:0,s:"中央社 2021、ETtoday 2025"},
  /* 天氣與季節 */
  {id:"w1",t:11,h:"一年四季都溫暖",b:"小琉球屬熱帶莽原氣候，年均溫約 25°C，海水平均約 27°C，4～10 月是雨季，陽光很強，記得防曬。",q:"小琉球的雨季大約在？",a:["4～10 月","12～2 月"],c:0,s:"Wikipedia"},
- {id:"w2",t:11,h:"颱風季船可能停開",b:"小琉球是台灣離島中颱風影響相當頻繁的地方。風浪大時船班可能停駛，出發前要先看船公司和氣象公告。",q:"颱風接近時要去小琉球，應該？",a:["直接去碼頭等","先查船班和氣象公告"],c:1,s:"Wikipedia"},
+ {id:"w2",t:11,h:"颱風季船可能停開",b:"小琉球常受颱風影響，風浪大時船班可能停駛，出發前先看船公司和氣象公告。",q:"颱風接近時要去小琉球，應該？",a:["直接去碼頭等","先查船班和氣象公告"],c:1,s:"Wikipedia"},
  {id:"w3",t:11,h:"冬天是大海的休息期",b:"12～3 月三處潮間帶進入休養期。2026 年初海保署還在蛤板灣記錄到冬季綠蠵龜產卵、稚龜孵化，冬天的沙灘一樣要放輕腳步。",q:"冬天去小琉球，潮間帶？",a:["休養期，不下去","人少正好下去撿"],c:0,s:"風傳媒 2024、聯合報 2026"}
 ];
 const SHOPS=[
@@ -1175,7 +1226,7 @@ $("#reset").onclick=()=>{if($("#reset").dataset.k){S={pts:0,log:[],quiz:{},red:[
  const C={K:"#10131f",G:"#8fe0a8",L:"#d9ffe0",D:"#1f8a5c",S:"#3fbf7f",W:"#fff",B:"#5cc8ff",P:"#ff9aa8"},z=6.5,x0=200-8*z,y0=122-7*z;
  $("#pix").innerHTML=PX.map((r,y)=>[...r].map((c,x)=>C[c]?`<rect x="${x0+x*z}" y="${y0+y*z}" width="${z+.3}" height="${z+.3}" fill="${C[c]}"/>`:"").join("")).join("");
  const NM=["迷因臉","塗鴉風","貼紙風","像素風","幾何風","萌系風"];
- const setStyle=k=>{document.querySelectorAll("#heroSvg .mz").forEach(g=>g.toggleAttribute("hidden",+g.dataset.k!==k));$("#styleBtn").textContent="換畫風・"+NM[k];S.style=k;save();document.documentElement.dataset.skin=k;const tc=["#0b1446","#fffdf7","#1c2245","#0b0d1c","#111111","#ffd6e4"][k];document.querySelector('meta[name=theme-color]').content=tc;pixelize()};
+ const setStyle=k=>{document.querySelectorAll("#heroSvg .mz").forEach(g=>g.toggleAttribute("hidden",+g.dataset.k!==k));$("#styleBtn").textContent="換畫風・"+NM[k];S.style=k;save();document.documentElement.dataset.skin=k;const tc=["#0b1446","#fffdf7","#1c2245","#0b0d1c","#111111","#ffd6e4"][k];document.querySelector('meta[name=theme-color]').content=tc;pixelize();document.querySelectorAll('.kxl canvas').forEach(c=>c.remove());pixelMeme(document)};
  setStyle(+S.style||0);
  const next=()=>setStyle(((+S.style||0)+1)%6);
  $("#styleBtn").onclick=next;document.querySelectorAll("#heroSvg .mz").forEach(g=>g.addEventListener("click",next));}
@@ -1295,12 +1346,71 @@ new ResizeObserver(()=>{if(map.clientWidth){fitAspect();setVB()}}).observe(map);
 $("#spot").innerHTML='<p class="mute" style="margin:0">點地圖上的圖示，看景點介紹、保育須知與專屬標語。</p>';
 
 /* ---------- 知識卡 ---------- */
+const MEME={
+ 3:["cool","遊客：可以摸一下嗎？","5 公尺社交距離，謝謝 🙅"],
+ t1:["smug","研究員：我認得你的臉","海龜：這是我的身分證"],
+ t2:["shock","手電筒一亮","海龜媽媽：我先回海裡了…"],
+ t3:["cry","這不是水母","是塑膠袋！別再丟了"],
+ c1:["shock","你腳下踩的","是長了好久的珊瑚礁"],
+ 2:["love","鸚哥魚","珊瑚界的掃地機器人"],
+ c2:["cry","珊瑚：我不是石頭","我會痛，拜託別踩"],
+ n1:["smug","白天：一隻都沒有","晚上：螃蟹夜市開張"],
+ n2:["cool","強光手電筒？","退退退！紅光才可以"],
+ n3:["shock","小海龜：大海在哪？","你的手電筒：這裡！（錯）"],
+ g1:["love","海浪","最有耐心的雕刻家"],
+ g2:["smug","小琉球的土","其實是在生鏽"],
+ g3:["cry","面積 6.8 平方公里","腿痠程度：100 平方公里"],
+ h1:["smug","荷蘭人：Lamey","小琉：叫我小琉就好"],
+ h2:["calm","有些故事","值得安靜聽完"],
+ h3:["calm","烏鬼洞不是鬼屋","放低音量，尊重歷史"],
+ m1:["love","迎王三年一科","比奧運還難等"],
+ m2:["calm","燒王船時","噓——連鑼鼓都休息"],
+ m3:["cool","神轎來了","讓路是基本禮貌"],
+ f1:["cool","鬼頭刀","我只在夏天出道"],
+ f2:["smug","麻花捲買十盒","塑膠袋拿零個 ✌"],
+ f3:["love","老闆：要幾公分？","我：剪一段就好"],
+ l1:["smug","廟多、校長多、船長多","高樓？沒有"],
+ l2:["shock","1 個居民","對上 80 個遊客"],
+ l3:["cry","沖澡 30 分鐘","水塔：救命"],
+ 0:["cry","你帶走一個貝殼","寄居蟹：那我住哪？"],
+ 1:["calm","翻開石頭看完","記得幫螃蟹關門"],
+ 4:["shock","一人撿一顆","海岸就禿了"],
+ 5:["shock","撿海星帶回家？","巡守隊：同學你過來"],
+ r1:["cool","潮間帶客滿","請排隊，生物要休息"],
+ r2:["shock","累了想站一下","腳下是珊瑚的頭"],
+ e1:["love","借一個杯子","海龜為你按讚"],
+ e2:["smug","寶特瓶","在小琉球失業了"],
+ e3:["cry","252 公斤海廢","大海：這些不是我的"],
+ v1:["calm","船程 30 分鐘","暈船也只暈一下"],
+ v2:["smug","沒駕照想租機車","老闆：先去考"],
+ v3:["cool","燃油機車：噗噗噗","電動車：安靜到海龜沒發現"],
+ w1:["cool","年均溫 25°C","防曬乳別忘了"],
+ w2:["shock","颱風天還想出海","船長：今天休假"],
+ w3:["calm","冬天的潮間帶","正在敷面膜休息"]};
+const FACE={
+ calm:'<path class="xf" d="M31 28q3-3 6 0M43 28q3-3 6 0"/><path class="xf" d="M35 36q5 4 10 0"/>',
+ cool:'<path class="xg" d="M27 25h11v6q-5 3-11 0zM42 25h11v6q-5 3-11 0z"/><path class="xf" d="M38 27h4"/><path class="xf" d="M35 37q6 3 11-1"/>',
+ smug:'<path class="xf" d="M30 27h8M42 27h8"/><circle class="xe" cx="35" cy="29.5" r="2"/><circle class="xe" cx="47" cy="29.5" r="2"/><path class="xf" d="M35 37q6 1 11-3"/>',
+ shock:'<circle class="xw" cx="34" cy="28" r="5"/><circle class="xw" cx="46" cy="28" r="5"/><circle class="xe" cx="34" cy="28" r="2"/><circle class="xe" cx="46" cy="28" r="2"/><ellipse class="xm" cx="40" cy="39" rx="3" ry="4"/>',
+ cry:'<path class="xf" d="M30 29q4-3 8 0M42 29q4-3 8 0"/><path class="xt" d="M32 31q-1 6 1 9M48 31q1 6-1 9"/><path class="xf" d="M35 39q5-4 10 0"/>',
+ love:'<path class="xh" d="M34 31l-4-4a2.3 2.3 0 0 1 4-2.5a2.3 2.3 0 0 1 4 2.5zM46 31l-4-4a2.3 2.3 0 0 1 4-2.5a2.3 2.3 0 0 1 4 2.5z"/><path class="xf" d="M35 36q5 5 10 0"/>'};
+const xlSvg=f=>`<svg class="xl" viewBox="0 0 80 80" aria-hidden="true"><ellipse class="xs" cx="40" cy="64" rx="27" ry="14" fill="#3fbf7f" stroke="#1f6b47" stroke-width="2.5"/><path class="xs2" d="M28 60q12-8 24 0M40 52v22" fill="none" stroke="#1f6b47" stroke-width="2"/><circle class="xk" cx="40" cy="31" r="19" fill="#8fe0a8" stroke="#1f6b47" stroke-width="2.5"/><g fill="none" stroke="#10131f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${FACE[f]}</g><circle class="xb" cx="29" cy="36" r="3" fill="#ff9aa8" opacity=".7"/><circle class="xb" cx="51" cy="36" r="3" fill="#ff9aa8" opacity=".7"/><path class="xp" d="M33 50q7-6 14 0l-3 7h-8z" fill="#8fe0a8" stroke="#1f6b47" stroke-width="2.2"/></svg>`;
+function memeHtml(c){const m=MEME[c.id];if(!m)return"";const T=TYPES[c.t];
+ return `<figure class="kmeme"><div class="kxl">${xlSvg(m[0])}</div><figcaption class="kbub"><small>${m[1]}</small><b>${m[2]}</b>${icon(T.i,T.c,T.g)}</figcaption></figure>`}
+function pixelMeme(root){if(document.documentElement.dataset.skin!=="3")return;
+ root.querySelectorAll(".kxl").forEach(w=>{const sv=w.querySelector("svg");if(!sv||w.querySelector("canvas"))return;
+  const im=new Image(),cv=document.createElement("canvas");cv.width=cv.height=26;w.appendChild(cv);
+  im.onload=()=>{const g=cv.getContext("2d");g.imageSmoothingEnabled=false;g.drawImage(im,0,0,26,26);const d=g.getImageData(0,0,26,26);for(let i=3;i<d.data.length;i+=4)d.data[i]=d.data[i]>110?255:0;g.putImageData(d,0,0)};
+  const x=sv.cloneNode(true);x.setAttribute("xmlns","http://www.w3.org/2000/svg");x.setAttribute("width","80");x.setAttribute("height","80");
+  x.querySelectorAll(".xf,.xt").forEach(e=>{e.setAttribute("stroke-width","4")});x.querySelectorAll(".xe,.xm,.xg").forEach(e=>e.setAttribute("fill","#10131f"));x.querySelectorAll(".xw").forEach(e=>e.setAttribute("fill","#fff"));x.querySelectorAll(".xh").forEach(e=>e.setAttribute("fill","#ff4f6d"));x.querySelectorAll(".xt").forEach(e=>e.setAttribute("stroke","#5cc8ff"));
+  im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(x.outerHTML)})}
+
 let kcat=+S.kcat||0,ktype=-1,kopen=null,klist=[];
 const kok=id=>S.quiz[id]!==undefined;
 function kCard(c,open){const T=TYPES[c.t],done=kok(c.id);
  return `<article class="kc${done?" done":""}${open?" open":""}" data-id="${c.id}"><button class="kh" type="button">${icon(T.i,T.c,T.g)}<span class="kt"><small>${T.n}</small><b>${c.h}</b></span><span class="kst">${done?"✓":open?"":"＋"}</span></button>`+
  (open?`<div class="kb"><p>${c.b}</p><div class="q"><b style="font-size:15px">${c.q}</b><div>${c.a.map((a,j)=>`<button data-k="${c.id}" data-j="${j}" class="${done&&j===c.c?"ok":""}">${a}</button>`).join("")}</div>
- <p class="note">${done?"答對了，已得 5 點":"&nbsp;"}</p></div></div>`:"")+`</article>`}
+ ${done?`<p class="note">答對了，已得 5 點</p>`:""}</div>${memeHtml(c)}</div>`:"")+`</article>`}
 function renderCards(){
  $("#kcats").innerHTML=CATS.map((c,i)=>{const cs=CARDS.filter(x=>TYPES[x.t].cat===i);return `<button class="kcat${i===kcat?" on":""}" data-c="${i}">${icon(c.i)}<b>${c.n}</b><small>${cs.filter(x=>kok(x.id)).length}/${cs.length}</small></button>`}).join("");
  const ts=TYPES.map((t,i)=>[t,i]).filter(([t])=>t.cat===kcat);
@@ -1310,7 +1420,7 @@ function renderCards(){
  const cur=klist[ix];
  $("#kdetail").innerHTML=cur?`<button class="karr kprev" type="button" aria-label="上一則"${ix===0?" disabled":""}>‹</button>${kCard(cur,true)}<button class="karr knext" type="button" aria-label="下一則"${ix===klist.length-1?" disabled":""}>›</button><span class="kcount">${ix+1} / ${klist.length}</span>`:"";
  $("#cards").innerHTML=klist.map(c=>kCard(c,false).replace('class="kc',`class="kc${String(c.id)===String(kopen)?" cur":""}`)).join("");
- pixelize($("#v-know"));
+ pixelize($("#v-know"));pixelMeme($("#v-know"));
 }
 const kGo=id=>{kopen=id;renderCards();const d=$("#kdetail");if(d.getBoundingClientRect().top<0||d.getBoundingClientRect().top>innerHeight*.5)d.scrollIntoView({behavior:"smooth",block:"start"})};
 const kStep=d=>{const ix=klist.findIndex(c=>String(c.id)===String(kopen))+d;if(ix>=0&&ix<klist.length){kopen=klist[ix].id;renderCards()}};
