@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1446">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://countapi.mileshilliard.com https://fonts.googleapis.com https://fonts.gstatic.com">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -876,6 +877,47 @@ html[data-skin="3"] .glg img,html[data-skin="3"] .gno img{image-rendering:pixela
 .gcard .row{margin-top:8px}.gcard .row>button{width:100%}
 html[data-skin="3"] .gsc b,html[data-skin="3"] .gsc0{font-family:"Press Start 2P",monospace}
 @media (prefers-reduced-motion:reduce){#gPray{transition:opacity .2s}#gPray,#gPray.on{transform:translate(-50%,0)}}
+
+/* v1.3.0 彎腰抓拍 */
+.hero .bigsec svg{width:22px;height:22px;display:inline-block;flex:none}
+.hero .bigsec{width:100%;min-height:50px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;font-weight:800;font-size:16px;cursor:pointer;background:var(--sea2);color:var(--ink);border:1.5px solid var(--line)}
+.privline{display:flex;gap:6px;align-items:flex-start;justify-content:center;font-size:13px;color:var(--mute);margin:10px 0 0;text-align:left}
+.judgeln{display:block;margin:6px auto 0}
+#snap{background:#000;color:#fff;overflow:hidden}
+#snap .snv{position:absolute;inset:0}
+#snV,#snO,#snD{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#snV.mir{transform:scaleX(-1)}
+#snap[data-m=demo] #snV,#snap[data-m=demo] #snO{display:none}#snap:not([data-m=demo]) #snD{display:none}
+#snD{touch-action:none;cursor:pointer}
+.snTop{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.snTop h2{flex:1;margin:0;font-size:20px!important;color:#fff!important;-webkit-text-stroke:0!important;text-shadow:0 1px 3px #000!important}
+.snTop .iconbtn{background:rgba(255,255,255,.2)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+.snPriv{position:absolute;left:12px;right:12px;top:calc(62px + env(safe-area-inset-top));z-index:2;font-size:12.5px;font-weight:700;background:rgba(10,60,40,.78);border-radius:12px;padding:6px 10px;line-height:1.4}
+.snMeter{position:absolute;left:12px;right:12px;top:calc(104px + env(safe-area-inset-top));z-index:2;height:8px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}.snMeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe45a,#ff5a3c);transition:width .15s}
+.snBot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.7) 30%)}
+.snBot p{margin:0 0 8px;font-weight:700;font-size:15px;text-shadow:0 1px 3px #000;line-height:1.45}.snBot p.bad{color:#ffc2b5}
+.snBot .row>*{flex:1 1 40%}.snBot .ghost{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important;border:0!important}
+#snBar{margin:0 0 8px}#snBar[hidden],#snAI[hidden],#snShot[hidden],#snFlip[hidden]{display:none}
+.snCnt{font-size:12px!important;opacity:.85;margin:8px 0 0!important}
+#snap.flash::after{content:"";position:absolute;inset:0;z-index:5;background:#fff;pointer-events:none;animation:snf .45s ease-out forwards}@keyframes snf{from{opacity:.95}to{opacity:0}}
+#snRes{z-index:6;background:rgba(0,0,0,.55)}#snRes .panel{color:var(--ink)}
+.snImg{width:100%;max-height:34vh;object-fit:contain;border-radius:12px;background:#000;display:block}
+.snPv{font-size:13px;font-weight:700;color:var(--sea);margin:8px 0}
+.fact{text-align:left;background:var(--sea2);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.55;color:var(--ink)}.fact b{font-size:13px;color:var(--sea)}.fact p{margin:2px 0 4px}.fact small{color:var(--mute);font-size:12px}
+#stkFact[hidden]{display:none}
+.kbadge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--sea);border:1.5px solid currentColor;border-radius:99px;padding:1px 9px;margin:8px 6px 0 0}
+.sbadge{display:inline-block;font-size:11px;font-weight:800;background:#3ddc84;color:#06331c;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.strip button.kid{background:#d9f7c8;color:#24451a}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.qr{width:150px;height:150px;flex:none;background:#fff;border-radius:12px;padding:6px}.qr svg{width:100%;height:100%;display:block}.qrbox p{margin:0;flex:1;min-width:180px}.qrbox a{word-break:break-all}
+.steps{padding-left:22px}.steps li{margin-bottom:8px}
+.btnlink{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;font-weight:800;text-decoration:none;color:var(--ink)}
+.warnp{border:2px dashed var(--coral)!important}
+.hb{display:flex;flex-direction:column;gap:6px;margin:6px 0}.hbr{display:grid;grid-template-columns:7.5em 1fr 3.6em;align-items:center;gap:8px;font-size:14px}
+.hbr i{display:block;height:14px;width:var(--w);min-width:4px;background:var(--sea);border-radius:0 4px 4px 0}.hbr b{text-align:right;font-variant-numeric:tabular-nums}
+.kpi b{font-size:40px;color:var(--sea);font-variant-numeric:tabular-nums}
+.kidg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.kidg figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}
+.kidst{background:#d9f7c8;color:#24451a;border:3px solid #24451a;border-radius:18px;padding:12px 6px;font-weight:900;font-size:15px;line-height:1.35;transform:rotate(-2deg);font-family:Huninn,"Noto Sans TC",sans-serif;margin-bottom:4px}
+.bandopt{margin-top:10px}
 </style>
 <script>(function(){var d=document.documentElement,s={},o;try{s=JSON.parse(localStorage.getItem("xlq")||"{}")||{}}catch(e){}o=s.set||{};if(o.mo==="on"||o.mo==="off")d.dataset.motion=o.mo;window.__RM={get matches(){var m=d.dataset.motion;return m==="off"?true:m==="on"?false:matchMedia("(prefers-reduced-motion: reduce)").matches}};
 d.dataset.skin=+(s.style||0);var sk=+d.dataset.skin,ap=o.ap||"auto",dm=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
@@ -991,11 +1033,14 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
         <div class="stars" id="starsHero" aria-label="今日海星"></div>
         <p class="note" style="text-align:center;margin:-2px 0 12px" id="starsTxt"></p>
         <h2>這顆石頭想留在家</h2>
-        <p>拍下海景、海龜或旅伴，貼上標語，抓拍「彎腰撿拾」的剪影。拍到「只看不拿」還能集點。</p>
-        <label class="big" for="file"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>拍照或選照片</label>
+        <p>把旅伴的「彎腰撿拾」變成遊戲：對準剪影，AI 一判定吻合就「抓到了！」再做成貼圖分享，背後附上為什麼不能撿。</p>
+        <button class="big" id="snapGo" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>開始「彎腰抓拍」</button>
+        <label class="bigsec" for="file"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>拍照或選照片做貼圖</label>
         <input id="file" type="file" accept="image/*" capture="environment" hidden>
-        <p class="note">照片只在你的手機裡處理，不會上傳到任何地方。小琉求你了：只看不拿！</p>
-        <button class="linkbtn" id="demo" type="button">沒有照片？用範例圖試玩</button>
+        <p class="privline"><span aria-hidden="true">🔒</span><span>鏡頭畫面與照片只在你的手機裡處理，不錄影、不上傳；分享前自動模糊人臉。</span></p>
+        <button class="linkbtn" id="snapDemo" type="button">沒有相機或在電腦上？免相機示範模式（離線可玩）</button>
+        <button class="linkbtn" id="demo" type="button">沒有照片？用範例圖試玩貼圖</button>
+        <button class="linkbtn judgeln" type="button" data-page="judge">評審快速體驗：QR Code 與 3 分鐘說明</button>
       </div>
     </div>
   </div>
@@ -1025,7 +1070,11 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
         <p class="note" style="margin:0 0 8px">照片上有「上上之選」得 10 點，有「必須的」得 5 點，「你隨意」好玩但不給點。標語要放在畫面內、不能縮太小才算。</p>
         <div class="tier"><b>上上之選 <span>10 點</span></b><div class="strip" id="stk-top"></div></div>
         <div class="tier"><b>必須的 <span>5 點</span></b><div class="strip" id="stk-must"></div></div>
+        <div class="tier"><b>在地共創（示範） <span>5 點</span></b><div class="strip" id="stk-kid"></div></div>
         <div class="tier"><b>你隨意 <span>不給點</span></b><div class="strip" id="stk-free"></div></div>
+        <div id="stkFact" hidden></div>
+        <label class="chip bandopt"><input type="checkbox" id="band" checked> 完成圖下方附上生態小知識</label>
+        <p class="note"><span class="kbadge">🛡 巡守隊審訂（示範標章）</span>標語與知識未來由琉球保育巡守隊審訂，目前為示範。</p>
         <div class="in"><input id="myTxt" maxlength="24" placeholder="自己寫一句，例如：阿嬤說貝殼要留給螃蟹" aria-label="自訂字卡文字"><button class="sec" id="addTxt">加上</button></div>
         <p class="note">自己寫的字卡算「你隨意」。換行請輸入「/」，最多 24 字。</p>
         <div class="ai" id="scoreBox" style="margin-top:12px" aria-live="polite"><div><b id="scT">這張目前 0 點</b><span id="scP" class="mute"></span></div></div>
@@ -1040,6 +1089,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
       </div>
       <div class="panel">
         <h3>拍行為，不拍人</h3>
+        <p class="note" style="margin:0 0 8px">AI 載入後會自動在手機上模糊人臉；照片不會上傳，App 的網路權限也被限制成無法上傳圖片。</p>
         <div class="row">
           <button class="sec" id="autoBlur">重新偵測人臉</button>
           <button class="ghost" id="tapBlur">手動點臉模糊</button>
@@ -1079,7 +1129,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
   </div>
   <div class="panel" style="margin-top:12px">
     <h3>只看不拿友善店家</h3>
-    <p class="note" style="margin-top:0">以下店家與優惠皆為示意，供提案展示，尚無實際合作。</p>
+    <p class="note" style="margin-top:0">以下店家與優惠皆為示意，供提案展示，尚無實際合作。加入兌換的民宿、浮潛、潛水與餐飲業者可取得「只看不拿友善店家」標章。</p>
     <div id="coupons"></div>
   </div>
   <div class="panel" style="margin-top:12px">
@@ -1130,6 +1180,13 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
     <div class="setrow"><b id="lblFz">字級</b><div class="seg" data-set="fz" role="group" aria-labelledby="lblFz"><button type="button" data-val="1">標準</button><button type="button" data-val="1.15">大</button><button type="button" data-val="1.3">特大</button></div></div>
     <div class="setrow"><b id="lblMo">動畫</b><div class="seg" data-set="mo" role="group" aria-labelledby="lblMo"><button type="button" data-val="auto">跟隨系統</button><button type="button" data-val="on">開</button><button type="button" data-val="off">關</button></div><p class="note" id="moNote">iPhone 開啟「減少動態」時，小琉只會輕輕游；想看完整動畫請選「開」。</p></div>
     <label class="setrow chip"><input type="checkbox" id="statOpt"><span>提供匿名使用統計<br><small class="mute">只計算次數，不含照片、位置或任何個人資料</small></span></label>
+  </div>
+  <div class="panel mlist">
+    <button type="button" data-snap><span class="ic" data-x="target"></span><span>彎腰抓拍<br><small class="mute">AI 即時判定，人臉自動模糊</small></span><span class="chev" aria-hidden="true">›</span></button>
+    <button type="button" data-snap="demo"><span class="ic" data-x="play"></span><span>免相機示範模式<br><small class="mute">電腦也能玩，離線可用</small></span><span class="chev" aria-hidden="true">›</span></button>
+    <button type="button" data-act="judge"><span class="ic" data-x="qr"></span><span>評審快速體驗<br><small class="mute">QR Code、3 分鐘操作說明</small></span><span class="chev" aria-hidden="true">›</span></button>
+    <button type="button" data-act="stats"><span class="ic" data-x="chart"></span><span>巡守隊匿名統計（示範）<br><small class="mute">抓拍次數、熱門地點與時段</small></span><span class="chev" aria-hidden="true">›</span></button>
+    <button type="button" data-act="kids"><span class="ic" data-x="pen"></span><span>學生貼圖專區（示範）<br><small class="mute">琉球國中小共創貼圖</small></span><span class="chev" aria-hidden="true">›</span></button>
   </div>
   <div class="panel mlist">
     <button type="button" data-act="onb"><span class="ic" data-x="play"></span>重看使用說明<span class="chev" aria-hidden="true">›</span></button>
@@ -1188,6 +1245,16 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
   <div class="gcard" id="gIntro"><div class="panel"><h2 id="gTitle">不要碰我！</h2><div id="gHow"></div><p class="gBest" id="gBest"></p>
     <div class="row"><button class="big" type="button" id="gStart" data-focus>開始</button></div></div></div>
   <div class="gcard" id="gEnd" hidden></div>
+</div>
+<div class="layer" id="snap" role="dialog" aria-modal="true" aria-labelledby="snT" data-m="cam">
+  <div class="snv"><video id="snV" playsinline muted autoplay></video><canvas id="snO" aria-hidden="true"></canvas><canvas id="snD" aria-label="示範模式：海邊遊客動畫，點正在彎腰撿東西的人"></canvas></div>
+  <div class="snTop"><button class="iconbtn" id="snX" type="button" aria-label="離開"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h2 id="snT">彎腰抓拍</h2><button class="iconbtn" id="snFlip" type="button" aria-label="切換前後鏡頭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 13a3 3 0 0 1 5-2l1 1M15 13a3 3 0 0 1-5 2l-1-1"/></svg></button></div>
+  <div class="snPriv">🔒 畫面只在手機上辨識，不錄影、不上傳；抓到時自動模糊人臉。結果只是遊戲，不作為違規證據。</div>
+  <div class="snMeter" aria-hidden="true"><i id="snM"></i></div>
+  <div class="snBot"><p id="snS" aria-live="polite"></p><div class="aibar" id="snBar" hidden><i></i></div>
+    <div class="row"><button class="sec" type="button" id="snAI" hidden>下載 AI（約 20 MB）</button></div>
+    <div class="row"><button class="ghost" type="button" id="snMode">免相機示範</button><button class="big" type="button" id="snShot">手動抓拍</button></div><p class="snCnt" id="snC"></p></div>
+  <div class="gcard" id="snRes" hidden></div>
 </div>
 <div class="layer" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sheet-h"><button class="iconbtn" id="shX" type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="shT"></h2></div><div class="sheet-b" id="shB"></div></div>
 
@@ -1258,7 +1325,42 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 "拖曳移動，雙指可以縮放、旋轉":"Drag to move, pinch to resize or rotate","沒有存成功，請長按圖片儲存":"Couldn't save. Long-press the image instead.","請長按圖片儲存":"Long-press the image to save",
 "這裡無法直接分享，請長按圖片儲存後再分享":"Sharing isn't available here. Long-press to save, then share.","點畫面上的臉，就會打上馬賽克":"Tap a face to blur it",
 "換畫風":"Change style","畫風":"Style","隨時都能換，正在編輯的照片不會不見。":"Switch any time; the photo you are editing stays.","迷因臉":"Meme","塗鴉風":"Doodle","貼紙風":"Sticker","像素風":"Pixel","幾何風":"Geometric","萌系風":"Cute",
-"求你…石頭放下啦":"Leave it, please!","今天的 5 顆海星都收集到了，小琉超驕傲！":"All 5 starfish collected today. Liu is so proud!"
+"求你…石頭放下啦":"Leave it, please!","開始「彎腰抓拍」":"Start bend-catch",
+"拍照或選照片做貼圖":"Take or pick a photo for stickers",
+"鏡頭畫面與照片只在你的手機裡處理，不錄影、不上傳；分享前自動模糊人臉。":"Camera frames and photos stay on your phone: never recorded or uploaded, and faces are blurred before sharing.",
+"沒有相機或在電腦上？免相機示範模式（離線可玩）":"No camera or on a computer? Demo mode (works offline)",
+"沒有照片？用範例圖試玩貼圖":"No photo? Try stickers on a sample",
+"評審快速體驗：QR Code 與 3 分鐘說明":"For judges: QR code and 3-minute guide",
+"把旅伴的「彎腰撿拾」變成遊戲：對準剪影，AI 一判定吻合就「抓到了！」再做成貼圖分享，背後附上為什麼不能撿。":"Turn a friend's bend-to-pick into a game: match the outline and AI shouts \"Caught!\". Then share it as a sticker photo with the reason not to take.",
+"在地共創（示範）":"Local co-created (demo)",
+"5 點":"5 pts",
+"完成圖下方附上生態小知識":"Add an ecology fact under the finished photo",
+"🛡 巡守隊審訂（示範標章）":"🛡 Patrol-reviewed (demo badge)",
+"標語與知識未來由琉球保育巡守隊審訂，目前為示範。":"Slogans and facts will be reviewed by the Liuqiu conservation patrol; this badge is a demo for now.",
+"AI 載入後會自動在手機上模糊人臉；照片不會上傳，App 的網路權限也被限制成無法上傳圖片。":"Once AI loads, faces are blurred automatically on your phone. Photos are never uploaded, and the app's network access is locked so it can't upload images.",
+"彎腰抓拍":"Bend-catch",
+"AI 即時判定，人臉自動模糊":"Live AI check, faces auto-blurred",
+"免相機示範模式":"Demo mode (no camera)",
+"電腦也能玩，離線可用":"Works on computers and offline",
+"評審快速體驗":"Quick tour for judges",
+"QR Code、3 分鐘操作說明":"QR code, 3-minute guide",
+"巡守隊匿名統計（示範）":"Patrol dashboard (demo)",
+"抓拍次數、熱門地點與時段":"Catches, top places and hours",
+"學生貼圖專區（示範）":"Student stickers (demo)",
+"琉球國中小共創貼圖":"Stickers co-created with local schools",
+"以下店家與優惠皆為示意，供提案展示，尚無實際合作。加入兌換的民宿、浮潛、潛水與餐飲業者可取得「只看不拿友善店家」標章。":"These shops and offers are mock-ups for the proposal, with no real partnership yet. B&Bs, snorkel, dive and food businesses that join get a Look-Don't-Take Friendly badge.",
+"🔒 畫面只在手機上辨識，不錄影、不上傳；抓到時自動模糊人臉。結果只是遊戲，不作為違規證據。":"🔒 Frames are analyzed on your phone only, never recorded or uploaded; faces are blurred on catch. It's a game, not evidence of wrongdoing.",
+"下載 AI（約 20 MB）":"Download AI (~20 MB)",
+"免相機示範":"Demo (no camera)",
+"手動抓拍":"Catch by hand",
+"離開":"Close",
+"切換前後鏡頭":"Switch camera",
+"示範模式：海邊遊客動畫，點正在彎腰撿東西的人":"Demo: animated beach visitors. Tap the ones bending to pick things up",
+"潛水中心（示意）":"Dive center (mock)",
+"體驗潛水送水中照片":"Free underwater photo with a try-dive",
+"海產餐廳（示意）":"Seafood restaurant (mock)",
+"自備餐具折 30 元":"NT$30 off with your own utensils",
+"今天的 5 顆海星都收集到了，小琉超驕傲！":"All 5 starfish collected today. Liu is so proud!"
 };
 window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: $1 pts"],[/^再 (\d+) 點可以兌換下一個優惠$/,"$1 more points to the next reward"],
 [/^今日海星 (\d) \/ 5：貼上計點標語的照片，每張點亮一顆$/,"Starfish today $1/5: each slogan photo lights one"],[/^換畫風・(.+)$/,m=>"Style · "+(window.__EN[m.slice(4)]||m.slice(4))],
@@ -1269,18 +1371,21 @@ window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: 
 <script>
 {
 const $=s=>document.querySelector(s);
-const APP={ver:"1.2.3",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const H0=location.hash.slice(1);
+const APP={ver:"1.3.0",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
- {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？"},
- {g:"top",t:"你帶走的不是貝殼\n是螃蟹的整個人生"},{g:"top",t:"礁石下面是托兒所\n翻開記得翻回去"},
- {g:"top",t:"鸚哥魚在幫珊瑚打掃\n請勿打擾，謝謝"},{g:"top",t:"海龜不是寵物\n是小琉球的同事"},
- {g:"top",t:"放回去！\n它在等漲潮",w:1},{g:"top",t:"貪小利，賠大益\n生態是小琉球的飯碗",w:1},
- {g:"must",t:"這顆石頭想留在家"},{g:"must",t:"只看不拿\n海龜會記得你"},{g:"must",t:"拍照帶走，貝殼留下"},
- {g:"must",t:"手放口袋\n眼睛負責看就好"},{g:"must",t:"一顆也不行\n真的，一顆也不行"},{g:"must",t:"石頭：我不想搬家"},
- {g:"must",t:"不撿、不拿、不騷擾"},{g:"must",t:"蹲下看，不伸手"},
- {g:"free",t:"小琉球你了！"},{g:"free",t:"⚠ 警告：偵測到彎腰",w:1},{g:"free",t:"今日抓拍隊長"},{g:"free",t:"我負責拍\n你負責不撿"},
- {g:"free",t:"曬黑了但很快樂"},{g:"free",t:"提醒不是公審 ♡"},{g:"free",t:"海龜好可愛"}
+ {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家",k:0},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？",k:0},
+ {g:"top",t:"你帶走的不是貝殼\n是螃蟹的整個人生",k:4},{g:"top",t:"礁石下面是托兒所\n翻開記得翻回去",k:1},
+ {g:"top",t:"鸚哥魚在幫珊瑚打掃\n請勿打擾，謝謝",k:2},{g:"top",t:"海龜不是寵物\n是小琉球的同事",k:3},
+ {g:"top",t:"放回去！\n它在等漲潮",w:1,k:4},{g:"top",t:"貪小利，賠大益\n生態是小琉球的飯碗",w:1,k:"econ"},
+ {g:"must",t:"這顆石頭想留在家",k:1},{g:"must",t:"只看不拿\n海龜會記得你",k:3},{g:"must",t:"拍照帶走，貝殼留下",k:0},
+ {g:"must",t:"手放口袋\n眼睛負責看就好",k:4},{g:"must",t:"一顆也不行\n真的，一顆也不行",k:4},{g:"must",t:"石頭：我不想搬家",k:1},
+ {g:"must",t:"不撿、不拿、不騷擾",k:5},{g:"must",t:"蹲下看，不伸手",k:"hand"},
+ {g:"free",t:"小琉球你了！",k:4},{g:"free",t:"⚠ 警告：偵測到彎腰",w:1,k:4},{g:"free",t:"今日抓拍隊長",k:"hand"},{g:"free",t:"我負責拍\n你負責不撿",k:4},
+ {g:"must",kid:1,t:"寄居蟹說：\n我家不出租",k:0},{g:"must",kid:1,t:"阿嬤說：\n石頭有住人",k:1},{g:"must",kid:1,t:"我是抓拍隊長\n爸爸不准撿！",k:"hand"},
+ {g:"must",kid:1,t:"海龜是我同學\n不要摸他",k:3},{g:"must",kid:1,t:"貝殼留給\n下一個小朋友",k:0},
+ {g:"free",t:"曬黑了但很快樂",k:"peak"},{g:"free",t:"提醒不是公審 ♡",k:"hand"},{g:"free",t:"海龜好可愛",k:3}
 ];
 const PTS={top:10,must:5,free:0};
 const CATS=[{n:"海洋生態",i:"wave"},{n:"人文生活",i:"lantern"},{n:"旅遊守則",i:"shield"}];
@@ -1305,14 +1410,14 @@ const CARDS=[
  {id:"t3",t:0,h:"塑膠袋是海龜的陷阱",b:"成年綠蠵龜主要吃海藻和海草。漂在水裡的塑膠袋可能被海龜誤食，是牠們面臨的致命威脅之一。",q:"塑膠袋對海龜最大的危險是？",a:["可能被誤食","會擋住陽光"],c:0,s:"TVBS 2023"},
  /* 珊瑚礁與海洋生態 */
  {id:"c1",t:1,h:"整座島是珊瑚礁長出來的",b:"小琉球是珊瑚礁島，地表覆蓋著珊瑚礁石灰岩。清澈的海水和豐富的珊瑚礁，讓這裡成為海龜喜歡停留的地方。",q:"小琉球的島主要由什麼構成？",a:["火山岩","珊瑚礁石灰岩"],c:1,s:"TVBS 2023、Wikipedia"},
- {id:2,t:1,h:"鸚哥魚是珊瑚的清潔工",b:"鸚哥魚會啃食礁石上的藻類，讓珊瑚有空間生長。少了牠們，藻類會蓋過珊瑚。",q:"鸚哥魚對珊瑚礁的幫助是？",a:["啃食藻類","吃掉珊瑚"],c:0},
- {id:"c2",t:1,h:"珊瑚是動物，不是石頭",b:"珊瑚是會分泌石灰質骨骼的動物，靠體內的共生藻提供養分。被踩、被摸都可能讓它受傷甚至死亡，浮潛時腳不要踩底。",q:"珊瑚是？",a:["會長大的石頭","動物"],c:1},
+ {id:2,t:1,h:"鸚哥魚是珊瑚的清潔工",b:"鸚哥魚會啃食礁石上的藻類，讓珊瑚有空間生長。少了牠們，藻類會蓋過珊瑚。",q:"鸚哥魚對珊瑚礁的幫助是？",a:["啃食藻類","吃掉珊瑚"],c:0,s:"海洋保育署 珊瑚礁生態教育資料（整理）"},
+ {id:"c2",t:1,h:"珊瑚是動物，不是石頭",b:"珊瑚是會分泌石灰質骨骼的動物，靠體內的共生藻提供養分。被踩、被摸都可能讓它受傷甚至死亡，浮潛時腳不要踩底。",q:"珊瑚是？",a:["會長大的石頭","動物"],c:1,s:"海洋保育署 珊瑚礁生態教育資料（整理）"},
  /* 夜間生態 */
  {id:"n1",t:2,h:"夜晚的潮間帶更熱鬧",b:"螃蟹、寄居蟹、海星白天躲在石縫避開烈日和天敵，晚上退潮才出來覓食，夜間導覽常見海星、麵包海星。",q:"很多潮間帶生物為什麼晚上才出來？",a:["白天要躲烈日和天敵","晚上比較涼快好拍照"],c:0,s:"蕃薯藤旅遊"},
  {id:"n2",t:2,h:"夜觀要用紅光",b:"杉福、漁埕尾、肚仔坪潮間帶在 6/16～11/30 可以參加夜間導覽，規定使用紅光。4/1～6/15 是繁殖期，晚上 8 點到隔天 5 點不開放。",q:"夜觀潮間帶應該用什麼燈？",a:["強光手電筒","紅光"],c:1,s:"風傳媒 2024（屏東縣政府）"},
  {id:"n3",t:2,h:"強光會讓小海龜迷路",b:"海保署提醒，海龜產卵的沙灘可能有稚龜孵化，晚上要減少在沙灘活動、避免強光照射，也別踩到卵窩。",q:"夜裡在產卵沙灘用強光，可能會？",a:["干擾小海龜","幫小海龜照路"],c:0,s:"聯合報 2026（海保署）"},
  /* 地質與景點故事 */
- {id:"g1",t:3,h:"花瓶岩的瓶頸是海浪刻的",b:"花瓶岩是隆起的珊瑚礁石灰岩，底部長年被海浪侵蝕得比較細，頂上長著植物，看起來就像一只插了花的花瓶。",q:"花瓶岩細細的瓶頸是怎麼來的？",a:["人工雕刻","海浪長年侵蝕"],c:1},
+ {id:"g1",t:3,h:"花瓶岩的瓶頸是海浪刻的",b:"花瓶岩是隆起的珊瑚礁石灰岩，底部長年被海浪侵蝕得比較細，頂上長著植物，看起來就像一只插了花的花瓶。",q:"花瓶岩細細的瓶頸是怎麼來的？",a:["人工雕刻","海浪長年侵蝕"],c:1,s:"大鵬灣國家風景區管理處 景點介紹（整理）"},
  {id:"g2",t:3,h:"紅土是鐵生鏽的顏色",b:"小琉球的土常帶紅色，是岩石風化後的氧化鐵造成的，有點像鐵生鏽的顏色。",q:"小琉球的土為什麼偏紅？",a:["含氧化鐵","被夕陽曬紅"],c:0,s:"Wikipedia"},
  {id:"g3",t:3,h:"小小的島，陡陡的坡",b:"小琉球面積約 6.8 平方公里，南北約 4 公里、東西約 2 公里，地形像一隻靴子，島上有不少陡坡。",q:"小琉球大約多大？",a:["約 68 平方公里","約 6.8 平方公里"],c:1,s:"Wikipedia"},
  /* 歷史與傳說 */
@@ -1332,28 +1437,84 @@ const CARDS=[
  {id:"l2",t:7,h:"一萬多人，迎接百萬旅客",b:"小琉球居民約 1.2 萬人，2004 年納入大鵬灣國家風景區後觀光快速成長，2017 年起一年遊客超過百萬人次，大約是居民的 80 倍。",q:"小琉球一年的遊客大約是居民的幾倍？",a:["差不多一樣多","80 倍以上"],c:1,s:"報導者 2022、Wikipedia"},
  {id:"l3",t:7,h:"島上的水從海底來",b:"小琉球的自來水靠海底管線從屏東本島送來。2022 年 7 月用水量超過設計容量，曾經分區限水，所以很多旅館都加裝了水塔。",q:"住在小琉球時，用水應該？",a:["盡量節省","長時間沖澡沒關係"],c:0,s:"報導者 2022"},
  /* 潮間帶與浮潛守則 */
- {id:0,t:8,h:"貝殼是寄居蟹的家",b:"寄居蟹長大要換更大的殼。空貝殼被撿走，牠只能擠在小殼裡，甚至拿塑膠瓶蓋當家。",q:"空貝殼可以帶走當紀念嗎？",a:["可以，反正空的","不行，寄居蟹要用"],c:1},
- {id:1,t:8,h:"礁石下是幼小生物的庇護所",b:"翻開的石頭下面躲著小螃蟹、海參和魚卵。看完一定要輕輕翻回原位，石頭被帶走，這些小生命就失去了家。",q:"翻石頭觀察後應該？",a:["放著就好","輕輕翻回原位"],c:1},
- {id:4,t:8,h:"一彎腰，加起來很驚人",b:"2024 年巡守隊勸阻遊客不當行為 291 次，其中撿拾石頭貝殼 159 次、採集或騷擾生物 113 次。每年約百萬人次登島，每人帶走一點，海岸就少一片。",q:"2024 年最常被勸阻的行為是？",a:["釣魚","撿拾石頭貝殼"],c:1},
- {id:5,t:8,h:"潮間帶受保育規定保護",b:"小琉球周邊海域劃有水產動植物繁殖保育區。撿拾、採集海洋生物可能違反規定，巡守隊看到會上前勸導。",q:"在小琉球潮間帶撿生物？",a:["可能違規，不要撿","沒有規定"],c:0},
+ {id:0,t:8,h:"貝殼是寄居蟹的家",b:"寄居蟹長大要換更大的殼。空貝殼被撿走，牠只能擠在小殼裡，甚至拿塑膠瓶蓋當家。",q:"空貝殼可以帶走當紀念嗎？",a:["可以，反正空的","不行，寄居蟹要用"],c:1,s:"海洋保育署 潮間帶友善守則（整理）"},
+ {id:1,t:8,h:"礁石下是幼小生物的庇護所",b:"翻開的石頭下面躲著小螃蟹、海參和魚卵。看完一定要輕輕翻回原位，石頭被帶走，這些小生命就失去了家。",q:"翻石頭觀察後應該？",a:["放著就好","輕輕翻回原位"],c:1,s:"海洋保育署 潮間帶友善守則（整理）"},
+ {id:4,t:8,h:"一彎腰，加起來很驚人",b:"2024 年巡守隊勸阻遊客不當行為 291 次，其中撿拾石頭貝殼 159 次、採集或騷擾生物 113 次。每年約百萬人次登島，每人帶走一點，海岸就少一片。",q:"2024 年最常被勸阻的行為是？",a:["釣魚","撿拾石頭貝殼"],c:1,s:"海洋保育署 2025（巡守隊勸阻統計）"},
+ {id:5,t:8,h:"潮間帶受保育規定保護",b:"小琉球周邊海域劃有水產動植物繁殖保育區。撿拾、採集海洋生物可能違反規定，巡守隊看到會上前勸導。",q:"在小琉球潮間帶撿生物？",a:["可能違規，不要撿","沒有規定"],c:0,s:"屏東縣政府 琉球水產動植物繁殖保育區公告"},
  {id:"r1",t:8,h:"三處潮間帶有人數上限",b:"杉福、漁埕尾、肚仔坪潮間帶自 2024 年 7 月起，每處同時最多 300 人、收海洋保育費 60 元，要跟著導覽員走規劃路線；12/1～3/31 是休養期，全面封閉。",q:"1 月想去肚仔坪潮間帶？",a:["休養期不開放","隨時都能下去"],c:0,s:"風傳媒 2024（屏東縣政府）"},
- {id:"r2",t:8,h:"浮潛的腳不碰底",b:"浮潛時穿好救生衣、跟著教練，讓身體浮在水面。腳不要站在礁石上，因為底下可能就是珊瑚和小生物。",q:"浮潛累了想休息，應該？",a:["站在礁石上","靠救生衣漂浮"],c:1},
+ {id:"r2",t:8,h:"浮潛的腳不碰底",b:"浮潛時穿好救生衣、跟著教練，讓身體浮在水面。腳不要站在礁石上，因為底下可能就是珊瑚和小生物。",q:"浮潛累了想休息，應該？",a:["站在礁石上","靠救生衣漂浮"],c:1,s:"大鵬灣國家風景區管理處 浮潛安全須知（整理）"},
  /* 環保與減塑 */
  {id:"e1",t:9,h:"借一個杯子就好",b:"2019 年小琉球青年發起「琉行杯」環保杯共享，用手機就能在合作店家借杯買飲料，當時全鄉約一半店家參與。",q:"在小琉球買飲料，最減塑的做法是？",a:["自備或借用環保杯","多拿一根吸管"],c:0,s:"鏡週刊 2019、公視"},
  {id:"e2",t:9,h:"帶水壺來裝水",b:"環保署和屏東縣政府推動「無塑低碳島示範計畫」，在觀光港和風景區設了 10 台飲水機，推行半年估計省下約 3 萬個寶特瓶。",q:"在小琉球想喝水，可以？",a:["只能買瓶裝水","帶水壺到飲水機裝"],c:1,s:"公視"},
  {id:"e3",t:9,h:"海廢一年清不完",b:"2024 年世界環境日，125 位志工在小琉球淨灘，清出 252 公斤海廢。少用一次性用品，就少一份海廢。",q:"自己的垃圾應該？",a:["埋進沙裡","自己帶走或丟到指定地點"],c:1,s:"中央社 2024"},
  /* 交通與騎車安全 */
  {id:"v1",t:10,h:"30 分鐘就到海龜島",b:"從東港或鹽埔漁港搭船到小琉球，船程約 25～30 分鐘，最快的船約 15 分鐘。",q:"從東港搭船到小琉球大約要？",a:["約半小時","約三小時"],c:0,s:"Wikipedia、報導者"},
- {id:"v2",t:10,h:"騎機車要有駕照和安全帽",b:"在小琉球租機車一樣要有有效的機車駕照，全程戴安全帽。島上坡陡彎多，假日人車又擠，慢慢騎最安全。",q:"在小琉球租機車需要？",a:["不需要駕照","有效機車駕照"],c:1},
+ {id:"v2",t:10,h:"騎機車要有駕照和安全帽",b:"在小琉球租機車一樣要有有效的機車駕照，全程戴安全帽。島上坡陡彎多，假日人車又擠，慢慢騎最安全。",q:"在小琉球租機車需要？",a:["不需要駕照","有效機車駕照"],c:1,s:"道路交通管理處罰條例（駕照、安全帽）"},
  {id:"v3",t:10,h:"島上的機車正在變電動",b:"小琉球自 2022 年起是空品維護區，沒做排氣定檢的機車入島罰 500 元。島上約 7,200 輛機車中約 1,200 輛是電動車，交通部也補助租車業者換電動。",q:"沒做排氣定檢的機車騎進小琉球會？",a:["可能被罰 500 元","沒有影響"],c:0,s:"中央社 2021、ETtoday 2025"},
  /* 天氣與季節 */
  {id:"w1",t:11,h:"一年四季都溫暖",b:"小琉球屬熱帶莽原氣候，年均溫約 25°C，海水平均約 27°C，4～10 月是雨季，陽光很強，記得防曬。",q:"小琉球的雨季大約在？",a:["4～10 月","12～2 月"],c:0,s:"Wikipedia"},
  {id:"w2",t:11,h:"颱風季船可能停開",b:"小琉球常受颱風影響，風浪大時船班可能停駛，出發前先看船公司和氣象公告。",q:"颱風接近時要去小琉球，應該？",a:["直接去碼頭等","先查船班和氣象公告"],c:1,s:"Wikipedia"},
  {id:"w3",t:11,h:"冬天是大海的休息期",b:"12～3 月三處潮間帶進入休養期。2026 年初海保署還在蛤板灣記錄到冬季綠蠵龜產卵、稚龜孵化，冬天的沙灘一樣要放輕腳步。",q:"冬天去小琉球，潮間帶？",a:["休養期，不下去","人少正好下去撿"],c:0,s:"風傳媒 2024、聯合報 2026"}
 ];
+const CARDS_EN={
+ 3:["Keep your distance from turtles","Liuqiu's green turtles are wild animals. The Dapeng Bay scenic area office advises staying at least 5 m away when diving or snorkeling: no feeding, touching or chasing, and never block their way up to breathe.","You meet a turtle in the water. Best move?",["Keep your distance and watch","Swim over and touch it"],["Tourist: can I touch it?","5 m social distance, thanks 🙅"]],
+ t1:["Every turtle has its own face","Researchers identify turtles by the scale pattern on their cheeks (Photo-ID). 432 turtles were recorded in 2011–2017; aerial surveys in early 2023 counted about 511 sightings on average along the coast, densest around Duzaiping.","How do researchers tell turtles apart?",["Shell color","Cheek scale pattern"],["Researcher: I know your face","Turtle: it's my ID card"]],
+ t2:["Turtle mums come back to nest","Green turtles nest from May to October, peaking in July and August; mothers have come ashore at Geban Bay. Eggs hatch after about 50–60 days, and hatchlings take over 20 years to mature.","Walking at night on a beach where turtles may nest, you should…",["Lights off, tread softly","Use a flashlight to find turtles"],["A flashlight flicks on","Turtle mum: I'm heading back…"]],
+ t3:["Plastic bags are turtle traps","Adult green turtles mainly eat seaweed and seagrass. A floating plastic bag can be swallowed by mistake, one of the deadliest threats they face.","The biggest danger of plastic bags to turtles?",["They may be swallowed","They block sunlight"],["That's not a jellyfish","It's a plastic bag! Stop dumping them"]],
+ c1:["The whole island grew from coral reef","Xiaoliuqiu is a coral island covered in reef limestone. Clear water and rich reefs make it a place turtles love to stay.","What is Xiaoliuqiu mainly made of?",["Volcanic rock","Coral reef limestone"],["Under your feet","is reef that took ages to grow"]],
+ 2:["Parrotfish clean the coral","Parrotfish graze algae off the reef, giving coral room to grow. Without them, algae would smother the coral.","How do parrotfish help coral reefs?",["They eat algae","They eat coral"],["Parrotfish","the reef's robot vacuum"]],
+ c2:["Coral is an animal, not a rock","Coral is an animal that builds a limestone skeleton and gets food from algae living inside it. Stepping on or touching it can injure or kill it, so keep your feet off the bottom when snorkeling.","Coral is…",["A rock that grows","An animal"],["Coral: I'm not a rock","It hurts. Please don't step on me"]],
+ n1:["Tide pools come alive at night","Crabs, hermit crabs and sea stars hide in cracks by day to avoid the sun and predators, then feed at night low tide. Night tours often spot sea stars and cushion stars.","Why do many tide-pool animals come out only at night?",["To avoid sun and predators by day","It's cooler and better for photos"],["Daytime: nobody here","Night: crab night market opens"]],
+ n2:["Use red light at night","Night tours at Shanfu, Yuchengwei and Duzaiping tide pools run 16 Jun–30 Nov and require red light. 1 Apr–15 Jun is breeding season: closed from 8 pm to 5 am.","What light should you use for night tide-pooling?",["A strong flashlight","Red light"],["Strong flashlight?","Back off! Red light only"]],
+ n3:["Bright lights make hatchlings lose their way","The Ocean Conservation Administration warns that hatchlings may emerge on nesting beaches. At night, limit beach activity, avoid bright lights and don't step on nests.","Shining bright lights on a nesting beach at night may…",["Disturb hatchlings","Light the way for hatchlings"],["Hatchling: where's the sea?","Your flashlight: over here! (wrong)"]],
+ g1:["The sea carved Vase Rock's neck","Vase Rock is uplifted reef limestone. Waves have worn its base thinner over the years, and with plants on top it looks like a vase of flowers.","How did Vase Rock get its thin neck?",["Carved by people","Years of wave erosion"],["Waves","the most patient sculptor"]],
+ g2:["Red soil is the color of rust","Liuqiu's soil is often red because weathered rock releases iron oxide, a bit like rusting iron.","Why is the soil reddish?",["It contains iron oxide","Sunsets tinted it"],["Liuqiu's soil","is actually rusting"]],
+ g3:["A small island with steep slopes","Xiaoliuqiu covers about 6.8 km², about 4 km north–south and 2 km east–west, shaped like a boot, with many steep slopes.","About how big is Xiaoliuqiu?",["About 68 km²","About 6.8 km²"],["Area: 6.8 km²","Leg burn: 100 km²"]],
+ h1:["The Dutch called it Lamey","17th-century Dutch records called the island Lamey, also Golden Lion Island, after the Dutch ship Golden Lion wrecked there.","In Dutch times the island was called…",["Lamey","Formosa"],["Dutch: Lamey","Liu: just call me Liu"]],
+ h2:["A sad story from 1636","In 1636 the Dutch East India Company sent troops to avenge killed sailors. Islanders hid in a cave and were trapped and smoked out; about 300 died. By 1645 all indigenous residents had been removed.","The best attitude toward this history?",["Treat it as an adventure tale","Remember and respect it"],["Some stories","deserve a quiet listen"]],
+ h3:["Black Devil Cave: legend and fact","A legend says 'black devils' hid and were burned in this cave, but historians find no basis for it and link the cave to the 1636 events.","When visiting Black Devil Cave you should…",["Stay quiet and respectful","Play haunted house loudly"],["It's not a haunted house","Lower your voice, respect history"]],
+ m1:["The Lords' festival, every three years","Liuqiu's Welcoming the Lords festival is held every three years at Sanlong Temple. The 2024 edition ran 3–9 Sep; the previous was 2021. Check the temple for the next dates.","How often is the festival held?",["Every year","Every three years"],["Once every three years","harder to wait for than the Olympics"]],
+ m2:["Silence for the boat burning","The festival ends by burning the royal boat on Zhongao Beach. Lights and drums go quiet during the rite. Legend says the direction the mast falls will prosper for three years.","During the boat burning, spectators should…",["Stay quiet","Cheer loudly"],["During the burning","shh, even the drums rest"]],
+ m3:["Give way to the palanquins","During the procession each district parades in turn and families set offering tables outside. Biyun Temple's pink palanquin reportedly doesn't touch the ground for seven days.","When a palanquin comes by, visitors should…",["Push in front for photos","Step aside and don't block it"],["Palanquin coming","giving way is basic manners"]],
+ f1:["Summer flavors: mahi-mahi and flying-fish roe","Mahi-mahi and flying-fish roe are summer catches, made into fish crisps, XO sauce and flying-fish-roe sausage.","Mahi-mahi is in season in…",["Summer","Winter"],["Mahi-mahi","only debuts in summer"]],
+ f2:["Twisted crullers, the top souvenir","Mahua twisted crullers are among the most popular souvenirs, made many ways: fried then baked, low-oil, plum or condensed-milk flavors.","The most ocean-friendly way to buy souvenirs?",["Take extra plastic bags","Bring your own bag"],["Ten boxes of crullers","zero plastic bags ✌"]],
+ f3:["A sausage with no links","Some old shops make sausage without links, up to 1–2 m long, cut to order.","How is this sausage eaten?",["Cut to the length you want","Grilled whole at once"],["Owner: how many cm?","Me: just one piece"]],
+ l1:["Many temples, principals and captains","Locals joke the island has 'many temples, many principals, many captains'. Many residents sailed on ocean fishing boats; some went aboard at 13 and were captains at 27, sailing to Indonesia, Guam and Latin America.","Which is NOT one of the island's 'three manys'?",["Many captains","Many tall buildings"],["Temples, principals, captains","Skyscrapers? None"]],
+ l2:["12,000 residents, a million visitors","About 12,000 people live here. Tourism boomed after the island joined the Dapeng Bay National Scenic Area in 2004; since 2017 there have been over a million visitors a year, about 80 times the population.","Yearly visitors are about how many times the residents?",["About the same","Over 80 times"],["1 resident","vs 80 visitors"]],
+ l3:["Water comes under the sea","Tap water arrives by undersea pipeline from Pingtung. In July 2022 demand exceeded capacity and water was rationed, so many hotels added water tanks.","When staying on the island, water use should be…",["As sparing as possible","Long showers are fine"],["30-minute shower","Water tank: help!"]],
+ 0:["Shells are hermit crabs' homes","Hermit crabs need bigger shells as they grow. When empty shells are taken, they squeeze into small ones or even live in bottle caps.","Can you take an empty shell as a souvenir?",["Yes, it's empty","No, hermit crabs need it"],["You take one shell","Hermit crab: where do I live?"]],
+ 1:["Under the rocks is a nursery","Small crabs, sea cucumbers and fish eggs hide under rocks. Gently turn rocks back after looking; take a rock away and these little lives lose their home.","After turning a rock to look, you should…",["Leave it as it is","Gently turn it back"],["Done looking under the rock?","Close the crab's door"]],
+ 4:["One bend adds up","In 2024 the patrol team stopped visitors 291 times, including 159 for picking up rocks and shells and 113 for collecting or harassing animals. With about a million visitors a year, a little each means a lot of coast lost.","The most common behavior stopped in 2024?",["Fishing","Picking up rocks and shells"],["Everyone takes one","and the coast goes bald"]],
+ 5:["Tide pools are protected","The waters around Xiaoliuqiu are an aquatic conservation area. Picking or collecting marine life may break the rules, and patrol members will step in.","Collecting animals in the tide pools is…",["Possibly illegal, don't","Not regulated"],["Taking a sea star home?","Patrol: come here, please"]],
+ r1:["Visitor caps at three tide pools","Since July 2024 Shanfu, Yuchengwei and Duzaiping each allow up to 300 people at once, charge a NT$60 conservation fee and require a guide on set routes; closed 1 Dec–31 Mar for recovery.","Want to visit Duzaiping tide pool in January?",["Closed for recovery","Open any time"],["Tide pool is full","queue up, the animals need rest"]],
+ r2:["Snorkelers: feet off the bottom","Wear a life vest, follow your guide and float at the surface. Don't stand on rocks: coral and small creatures may be right underneath.","Tired while snorkeling, you should…",["Stand on the reef","Float on your life vest"],["Just want to stand a sec","you're on a coral's head"]],
+ e1:["Just borrow a cup","In 2019 local youth launched a shared reusable-cup scheme: borrow a cup at partner shops with your phone. About half the island's shops joined.","The lowest-plastic way to buy a drink?",["Bring or borrow a reusable cup","Take an extra straw"],["Borrow a cup","the turtles like that"]],
+ e2:["Bring a bottle to refill","The environment agency and Pingtung County set up 10 water fountains at harbors and attractions, saving about 30,000 plastic bottles in six months.","Want water on the island? You can…",["Only buy bottled water","Refill your bottle at a fountain"],["Plastic bottles","are out of work here"]],
+ e3:["Endless marine litter","On World Environment Day 2024, 125 volunteers cleared 252 kg of marine litter. Less single-use stuff means less litter.","Your own trash should be…",["Buried in the sand","Taken with you or binned properly"],["252 kg of marine litter","Sea: none of this is mine"]],
+ v1:["Turtle island in 30 minutes","Boats from Donggang or Yanpu take about 25–30 minutes; the fastest about 15.","Donggang to Xiaoliuqiu by boat takes about…",["Half an hour","Three hours"],["30-minute boat ride","seasick only briefly"]],
+ v2:["Scooters need a license and helmet","Renting a scooter requires a valid scooter license and a helmet the whole time. Slopes are steep, bends tight and weekends busy, so ride slowly.","Renting a scooter needs…",["No license","A valid scooter license"],["No license, want a scooter?","Owner: pass the test first"]],
+ v3:["Scooters are going electric","Since 2022 the island is an air-quality zone; scooters without emissions checks are fined NT$500. About 1,200 of 7,200 scooters are electric, and rental shops get subsidies to switch.","Riding an unchecked scooter onto the island may…",["Get a NT$500 fine","Have no effect"],["Gas scooter: put-put-put","E-scooter: turtles don't even notice"]],
+ w1:["Warm all year","Tropical savanna climate: about 25 °C average air and 27 °C sea. April–October is the rainy season and the sun is strong, so use sunscreen.","The rainy season is roughly…",["April–October","December–February"],["25 °C average","don't forget sunscreen"]],
+ w2:["Boats may stop in typhoons","Typhoons often affect the island and boats may be cancelled in rough seas. Check boat and weather notices before you go.","A typhoon is coming and you plan to visit…",["Just go and wait at the pier","Check boat and weather notices first"],["Going to sea in a typhoon?","Captain: day off today"]],
+ w3:["Winter is the sea's rest","December–March the three tide pools rest. In early 2026 the agency even recorded winter green-turtle nesting and hatching at Geban Bay, so tread softly on winter beaches too.","Tide pools in winter?",["Resting, stay out","Quiet, great for collecting"],["Winter tide pools","are having a spa day"]]};
+/* 貼圖與遊戲結算用的生態知識（附數字與出處） */
+const FACTS={
+ 0:["寄居蟹長大要換殼，空貝殼被撿走，牠只能拿瓶蓋當家。2024 年巡守隊勸阻撿拾石頭貝殼 159 次。","Hermit crabs need empty shells to grow. In 2024 patrols stopped shell and rock picking 159 times."],
+ 1:["礁石下躲著小螃蟹、海參和魚卵。撿拾石頭貝殼是 2024 年最多的違規：159 次。","Crabs, sea cucumbers and fish eggs hide under rocks. Picking rocks and shells was the top issue in 2024: 159 times."],
+ 2:["鸚哥魚啃藻類讓珊瑚生長。花瓶岩每 50×50 公分魚類從 2010 年 2 隻以上降到 0.64 隻（TVBS 2023）。","Parrotfish keep coral clean. Fish per 50×50 cm at Vase Rock fell from over 2 (2010) to 0.64 (TVBS 2023)."],
+ 3:["看海龜保持 5 公尺。2023 上半年空拍，沿岸平均約 511 隻次綠蠵龜（海保署）。","Stay 5 m from turtles. Early-2023 aerial surveys counted about 511 green-turtle sightings along the coast."],
+ 4:["2024 年巡守隊勸阻 291 次：撿拾石頭貝殼 159、採集騷擾生物 113、釣魚 14、破壞棲地 5（海保署 2025）。","2024 patrols stopped visitors 291 times: 159 rocks/shells, 113 collecting or harassing animals, 14 fishing, 5 habitat damage."],
+ 5:["小琉球周邊劃有水產動植物繁殖保育區；2024 年勸阻採集或騷擾生物 113 次。","Liuqiu's waters are a conservation area. In 2024 patrols stopped collecting or harassing animals 113 times."],
+ econ:["百萬人次遊客 × 每人 2,323 元：生態撐起每年約 23 億元觀光消費。","A million visitors × NT$2,323 each: the ecosystem supports about NT$2.3 billion of tourism a year."],
+ peak:["3～6 月旺季勸阻 153 次、4 月單月 52 次：旺季更要只看不拿。","Peak season (Mar–Jun) saw 153 interventions, 52 in April alone."],
+ hand:["勸阻有效：多數遊客被提醒後願意放回。2024 年通報 0 次，都靠勸導解決。","Reminders work: most visitors put things back when asked. In 2024 all 291 cases were solved by talking, none reported."]};
+const FSRC=["海洋保育署 2025","Ocean Conservation Administration 2025"];
+
+const CHECKED="2026-12-10";
 const SHOPS=[
  {n:"海景民宿（示意）",d:"續住一晚 9 折",c:30},{n:"浮潛體驗（示意）",d:"折抵 100 元",c:50},
- {n:"在地冰店（示意）",d:"招牌剉冰加料免費",c:20},{n:"半潛艇（示意）",d:"親子票折 50 元",c:40}
+ {n:"潛水中心（示意）",d:"體驗潛水送水中照片",c:60},{n:"在地冰店（示意）",d:"招牌剉冰加料免費",c:20},
+ {n:"海產餐廳（示意）",d:"自備餐具折 30 元",c:25},{n:"半潛艇（示意）",d:"親子票折 50 元",c:40}
 ];
 const ILL={
  shell:'<path d="M20 70 q30-60 60 0z" fill="#ffd9a8" stroke="#c98a4b" stroke-width="3"/><path d="M50 70 v-40 M35 70 l12-34 M65 70 l-12-34" stroke="#c98a4b" stroke-width="3"/><circle cx="72" cy="78" r="5" fill="#ff7a5c"/><path d="M68 82 l-8 6 M76 82 l8 6" stroke="#ff7a5c" stroke-width="3"/>',
@@ -1431,7 +1592,7 @@ function loadImg(src){const im=new Image();im.onload=()=>{
   cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
   base=document.createElement("canvas");base.width=cv.width;base.height=cv.height;
   base.getContext("2d").drawImage(im,0,0,cv.width,cv.height);orig=base;cropR=null;ratio="orig";tint=false;$("#tint").checked=false;$("#turtleMe").textContent="🐢 一鍵變成海龜";document.querySelectorAll("#ratios button").forEach(b=>b.classList.toggle("on",b.dataset.r==="orig"));
-  $("#blurNote").textContent="分享前請確認畫面中的臉都已打上馬賽克。";
+  $("#blurNote").textContent="分享前請確認畫面中的臉都已打上馬賽克。";$("#stkFact").hidden=true;
   items=[];blurs=[];sel=null;verdict=null;awarded=false;show("edit");draw();addPending();analyze();
  };im.onerror=()=>toast(L("這張照片讀不到，請換一張 JPG 或 PNG 照片","Couldn't read this photo. Please try a JPG or PNG."));im.src=src}
 $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);loadImg(u);e.target.value=""};
@@ -1497,7 +1658,7 @@ function draw(){if(!base)return;ctx.drawImage(base,0,0);
  items.forEach(it=>{const m=measure(it);ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.r);ctx.save();if(it.type==="sil")ctx.scale(it.fx||1,it.fy||1);
   if(it.type==="sil")drawSil(it,m);else if(it.type==="acc")drawAcc(it,m);else if(it.bub)drawBub(it,m);else{
    ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=m.fs*.4;ctx.shadowOffsetY=m.fs*.12;
-   roundRect(-m.w/2,-m.h/2,m.w,m.h,m.fs*.5);ctx.fillStyle=it.w?"#ff5a3c":it.g==="top"?"#ffd25a":"#ffffff";ctx.fill();ctx.shadowColor="transparent";
+   roundRect(-m.w/2,-m.h/2,m.w,m.h,m.fs*.5);ctx.fillStyle=it.w?"#ff5a3c":it.kid?"#d9f7c8":it.g==="top"?"#ffd25a":"#ffffff";ctx.fill();ctx.shadowColor="transparent";
    ctx.lineWidth=m.fs*.14;ctx.strokeStyle=it.w?"#ffffff":"#0098a8";ctx.stroke();
    ctx.fillStyle=it.w?"#fff":"#0b2a2f";ctx.textAlign="center";ctx.textBaseline="middle";
    m.lines.forEach((l,i)=>ctx.fillText(l,0,(i-(m.lines.length-1)/2)*m.fs*1.25))}
@@ -1516,16 +1677,16 @@ function showScore(){const r=score(),box=$("#scoreBox");if(!box)return;
   :items.some(i=>i.type==="txt"&&(i.g==="top"||i.g==="must"))?"標語縮太小或拖出畫面了，放大一點才算":"放上「上上之選」或「必須的」標語才會得點";
  box.className="ai "+(r.total?"good":"")}
 
-["top","must","free"].forEach(g=>{const el=$("#stk-"+g);
- el.innerHTML=STK.map((s,i)=>s.g!==g?"":`<button class="${s.w?"warn":g}" data-i="${i}">${s.t.replace("\n"," ")}</button>`).join("");
+["top","must","kid","free"].forEach(g=>{const el=$("#stk-"+g);
+ el.innerHTML=STK.map((s,i)=>(g==="kid"?!s.kid:(s.g!==g||s.kid))?"":`<button class="${s.w?"warn":s.kid?"kid":g}" data-i="${i}">${s.t.replace("\n"," ")}</button>`).join("");
  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(!base){toast("先拍一張照片");return}const s=STK[b.dataset.i];
- sel={type:"txt",t:s.t,w:s.w,g:s.g,x:cv.width/2,y:cv.height*(.2+Math.random()*.15),s:1,r:(Math.random()-.5)*.15};items.push(sel);draw()}});
+ sel={type:"txt",t:s.t,w:s.w,g:s.g,kid:s.kid,k:s.k,x:cv.width/2,y:cv.height*(.2+Math.random()*.15),s:1,r:(Math.random()-.5)*.15};items.push(sel);draw();stkFact(s.k)}});
 $("#sils").innerHTML=POSES.map((P,i)=>`<button data-p="${i}"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${P.L.map(l=>`<polyline points="${l.join(" ")}"/>`).join("")}</g><circle cx="${P.h[0]}" cy="${P.h[1]}" r="9" fill="currentColor"/></svg>${P.n}</button>`).join("");
 $("#sils").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(!base){toast("先拍一張照片");return}
  sel={type:"sil",pose:+b.dataset.p,x:cv.width/2,y:cv.height*.62,s:1.2,r:0};items.push(sel);draw();toast("把剪影拖到要抓拍的位置")};
 $("#caught").onclick=()=>{if(!base)return;
  let s=sel&&sel.type==="sil"?sel:items.filter(i=>i.type==="sil").pop();if(s)s.caught=true;
- sel={type:"txt",t:"抓到了！\n石頭貝殼請留下",w:1,g:"free",x:cv.width/2,y:cv.height*.18,s:1.3,r:-.06};items.push(sel);draw();beep()};
+ sel={type:"txt",t:"抓到了！\n石頭貝殼請留下",w:1,g:"free",k:4,x:cv.width/2,y:cv.height*.18,s:1.3,r:-.06};items.push(sel);draw();beep();stkFact(4)};
 function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[880,660,990].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type="square";o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(A.destination);o.start(A.currentTime+i*.12);o.stop(A.currentTime+i*.12+.1)})}catch(e){}}
 document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{if(sel){sel.s=Math.max(.4,Math.min(4,sel.s*(b.dataset.z>0?1.2:1/1.2)));draw()}});
 $("#talk").onclick=()=>{if(sel&&sel.type==="sil"){sel.talk=sel.talk===false;draw()}};
@@ -1576,7 +1737,7 @@ async function fetchP(url,size,onp){const r=await fetch(url,{signal:aiAbort.sign
  if(!r.body||!r.body.getReader){const b=new Uint8Array(await r.arrayBuffer());onp(b.length);return b}
  const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp(got)}
  const out=new Uint8Array(got);let o=0;ch.forEach(c=>{out.set(c,o);o+=c.length});return out}
-function aiProgress(f,bytes){const b=$("#aiBar"),pc=Math.round(f*100);b.hidden=false;b.setAttribute("aria-valuenow",pc);b.querySelector("i").style.width=pc+"%";
+function aiProgress(f,bytes){const b=$("#aiBar"),pc=Math.round(f*100);window.__snapProg&&window.__snapProg(pc,(bytes/1048576).toFixed(1));b.hidden=false;b.setAttribute("aria-valuenow",pc);b.querySelector("i").style.width=pc+"%";
  $("#aiP").textContent=L(`下載 AI 模型 ${pc}%（${(bytes/1048576).toFixed(1)} / 20 MB），完成後可離線使用`,`Downloading AI model ${pc}% (${(bytes/1048576).toFixed(1)} / 20 MB). Works offline afterwards.`);
  aiActs([[L("取消，改用手動","Cancel, go manual"),()=>aiAbort&&aiAbort.abort(),"ghost"]])}
 function aiActs(list){const a=$("#aiAct");a.innerHTML="";a.hidden=!list.length;list.forEach(([t,fn,c])=>{const b=document.createElement("button");b.type="button";b.className=c||"sec";b.textContent=t;b.onclick=fn;a.appendChild(b)})}
@@ -1617,15 +1778,23 @@ async function analyze(){if(!base)return;
  const bad=res.filter(r=>r.kind==="bend"),good=res.filter(r=>r.kind==="squat");
  if(bad.length){verdict="bend";
   bad.forEach(r=>{const h=(r.box.y1-r.box.y0)*1.1;items.push({type:"sil",x:(r.box.x0+r.box.x1)/2,y:(r.box.y0+r.box.y1)/2,s:Math.max(.4,h/(U()*30)),r:0,fx:r.face,caught:true})});
-  sel={type:"txt",t:"抓到了！\n石頭貝殼請留下",w:1,g:"free",x:cv.width/2,y:cv.height*.14,s:1.3,r:-.06};items.push(sel);draw();beep();
+  sel={type:"txt",t:"抓到了！\n石頭貝殼請留下",w:1,g:"free",k:4,x:cv.width/2,y:cv.height*.14,s:1.3,r:-.06};items.push(sel);draw();beep();stkFact(4);
   aiMsg("抓到了！偵測到彎腰、手伸向地面",`已自動套上剪影（${bad.length} 人）。這張沒有 AI 加分。小琉求你了，提醒同伴放回去吧！`,"bad");return}
  if(good.length){verdict="squat";aiMsg("判定：只看不拿","偵測到蹲下觀察、雙手沒有碰地。放上計點標語，可再加 5 點。","good");return}
  verdict="none";aiMsg(res.some(r=>!r.full)?"看不到全身，無法判定":"沒有偵測到蹲下觀察的動作",res.some(r=>!r.full)?"請把旅伴的腳也拍進畫面，才能拿 AI 加分。":"沒有 AI 加分。蹲下、雙手放膝上觀察就算！")}
 
 /* 完成、分享、儲存 */
 let blob=null,awarded=false;
-$("#done").onclick=()=>{setTap(false);sel=null;draw();
- cv.toBlob(b=>{blob=b;$("#outImg").src=URL.createObjectURL(b);show("out");scrollTo(0,0);
+let outCv=cv;
+function withBand(){if(!$("#band").checked)return cv;const k=(items.filter(i=>i.type==="txt"&&i.k!=null).pop()||{}).k??4,f=factOf(k);
+ const W=cv.width,fs=Math.max(16,Math.round(W*.028)),pad=fs*.9,c=document.createElement("canvas"),g=c.getContext("2d");g.font=`700 ${fs}px "Noto Sans TC",sans-serif`;
+ const lines=[];let ln="";for(const ch of f.t){if(g.measureText(ln+ch).width>W-pad*2){lines.push(ln);ln=ch}else ln+=ch}if(ln)lines.push(ln);
+ const bh=Math.round(pad*2+fs*1.4*(lines.length+1));c.width=W;c.height=cv.height+bh;g.drawImage(cv,0,0);g.fillStyle="#0b3c44";g.fillRect(0,cv.height,W,bh);
+ g.fillStyle="#ffe45a";g.font=`900 ${fs}px "Noto Sans TC",sans-serif`;g.textBaseline="top";g.fillText(L("🐢 為什麼不能撿？","🐢 Why not take it?"),pad,cv.height+pad);
+ g.fillStyle="#fff";g.font=`700 ${fs}px "Noto Sans TC",sans-serif`;lines.forEach((l,i)=>g.fillText(l,pad,cv.height+pad+fs*1.4*(i+1)));
+ g.fillStyle="rgba(255,255,255,.7)";g.font=`700 ${Math.round(fs*.7)}px "Noto Sans TC",sans-serif`;g.textAlign="right";g.fillText(L("出處：","Source: ")+f.s+"・#小琉球你了",W-pad,cv.height+bh-pad*.4-fs*.7);return c}
+$("#done").onclick=()=>{setTap(false);sel=null;draw();outCv=withBand();
+ outCv.toBlob(b=>{blob=b;$("#outImg").src=URL.createObjectURL(b);show("out");scrollTo(0,0);
   const r=score();if(r.total&&!awarded){awarded=true;const d=new Date().toDateString();if(S.day!==d){S.day=d;S.cnt=0}
    if(S.cnt>=5){toast("今天的照片點數已達 5 張上限")}else{S.cnt++;addPts(r.total,(r.t==="top"?"上上之選標語":"必須的標語")+(r.bonus?"＋蹲下觀察":""))}}},"image/jpeg",.9)};
 $("#back").onclick=()=>show("edit");
@@ -1633,7 +1802,7 @@ $("#again").onclick=$("#redo").onclick=()=>show("start");
 $("#share").onclick=async()=>{const f=new File([blob],"xiaoliuqiu.jpg",{type:"image/jpeg"});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:"小琉球你了！只看不拿，海龜會記得你 #小琉球你了"});return}throw 0}
  catch(e){if(e&&e.name==="AbortError")return;
-  try{const png=new Promise(r=>cv.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
+  try{const png=new Promise(r=>outCv.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
    toast("圖片已複製，可以直接貼到 LINE、FB 或 IG 限動");return}catch(e2){}
   if(dl){try{await dl.save({filename:"xiaoliuqiu.jpg",data:blob});toast("已存圖，請從相簿分享出去");return}catch(e3){}}
   toast("這裡無法直接分享，請長按圖片儲存後再分享")}};
@@ -1883,8 +2052,8 @@ const FACE={
  cry:'<path class="xf" d="M30 29q4-3 8 0M42 29q4-3 8 0"/><path class="xt" d="M32 31q-1 6 1 9M48 31q1 6-1 9"/><path class="xf" d="M35 39q5-4 10 0"/>',
  love:'<path class="xh" d="M34 31l-4-4a2.3 2.3 0 0 1 4-2.5a2.3 2.3 0 0 1 4 2.5zM46 31l-4-4a2.3 2.3 0 0 1 4-2.5a2.3 2.3 0 0 1 4 2.5z"/><path class="xf" d="M35 36q5 5 10 0"/>'};
 const xlSvg=f=>`<svg class="xl" viewBox="0 0 80 80" aria-hidden="true"><ellipse class="xs" cx="40" cy="64" rx="27" ry="14" fill="#3fbf7f" stroke="#1f6b47" stroke-width="2.5"/><path class="xs2" d="M28 60q12-8 24 0M40 52v22" fill="none" stroke="#1f6b47" stroke-width="2"/><circle class="xk" cx="40" cy="31" r="19" fill="#8fe0a8" stroke="#1f6b47" stroke-width="2.5"/><g fill="none" stroke="#10131f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${FACE[f]}</g><circle class="xb" cx="29" cy="36" r="3" fill="#ff9aa8" opacity=".7"/><circle class="xb" cx="51" cy="36" r="3" fill="#ff9aa8" opacity=".7"/><path class="xp" d="M33 50q7-6 14 0l-3 7h-8z" fill="#8fe0a8" stroke="#1f6b47" stroke-width="2.2"/></svg>`;
-function memeHtml(c){const m=MEME[c.id];if(!m)return"";const T=TYPES[c.t];
- return `<figure class="kmeme"><div class="kxl">${xlSvg(m[0])}</div><figcaption class="kbub"><small>${m[1]}</small><b>${m[2]}</b>${icon(T.i,T.c,T.g)}</figcaption></figure>`}
+function memeHtml(c){const m=MEME[c.id];if(!m)return"";const T=TYPES[c.t],E=window.__lang==="en"&&CARDS_EN[c.id];
+ return `<figure class="kmeme"><div class="kxl">${xlSvg(m[0])}</div><figcaption class="kbub"><small>${E?E[4][0]:m[1]}</small><b>${E?E[4][1]:m[2]}</b>${icon(T.i,T.c,T.g)}</figcaption></figure>`}
 function pixelMeme(root){if(document.documentElement.dataset.skin!=="3")return;
  root.querySelectorAll(".kxl").forEach(w=>{const sv=w.querySelector("svg");if(!sv||w.querySelector("canvas"))return;
   const im=new Image(),cv=document.createElement("canvas");cv.width=cv.height=26;w.appendChild(cv);
@@ -1895,10 +2064,10 @@ function pixelMeme(root){if(document.documentElement.dataset.skin!=="3")return;
 
 let kcat=+S.kcat||0,ktype=-1,kopen=null,klist=[];
 const kok=id=>S.quiz[id]!==undefined;
-function kCard(c,open){const T=TYPES[c.t],done=kok(c.id);
+function kCard(c0,open){const T=TYPES[c0.t],done=kok(c0.id),E=window.__lang==="en"&&CARDS_EN[c0.id],c=E?{...c0,h:E[0],b:E[1],q:E[2],a:E[3]}:c0;
  return `<article class="kc${done?" done":""}${open?" open":""}" data-id="${c.id}"><button class="kh" type="button">${icon(T.i,T.c,T.g)}<span class="kt"><small>${T.n}</small><b>${c.h}</b></span><span class="kst">${done?"✓":open?"":"＋"}</span></button>`+
  (open?`<div class="kb"><p>${c.b}</p><div class="q"><b style="font-size:15px">${c.q}</b><div>${c.a.map((a,j)=>`<button data-k="${c.id}" data-j="${j}" class="${done&&j===c.c?"ok":""}">${a}</button>`).join("")}</div>
- ${done?`<p class="note">答對了，已得 5 點</p>`:""}</div>${memeHtml(c)}<p class="ksrc">出處：${c.s||"本 App 整理自公開資料"}・資料整理 ${APP.updated.slice(0,7)}</p></div>`:"")+`</article>`}
+ ${done?`<p class="note">答對了，已得 5 點</p>`:""}</div>${memeHtml(c0)}<p class="ksrc">${L("出處：","Source: ")}${c.s}・${L("最後核對","Checked")} ${CHECKED}<br><span class="kbadge">🛡 ${L("巡守隊審訂（示範標章）","Patrol-reviewed (demo badge)")}</span></p></div>`:"")+`</article>`}
 function renderCards(){
  $("#kcats").innerHTML=CATS.map((c,i)=>{const cs=CARDS.filter(x=>TYPES[x.t].cat===i);return `<button class="kcat${i===kcat?" on":""}" data-c="${i}">${icon(c.i)}<b>${c.n}</b><small>${cs.filter(x=>kok(x.id)).length}/${cs.length}</small></button>`}).join("");
  const ts=TYPES.map((t,i)=>[t,i]).filter(([t])=>t.cat===kcat);
@@ -2099,7 +2268,7 @@ document.querySelectorAll(".srcBtn").forEach(b=>b.onclick=()=>openLayer("srcModa
 
 /* --- 「更多」頁內容 --- */
 const XI={play:"M8 5v14l11-7z",share:"M12 3v12M7 8l5-5 5 5M5 13v7h14v-7",chat:"M4 5h16v11H9l-5 4z",lock:"M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
- info:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 11v6M12 7.5v.5",book:"M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9",code:"M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",trash:"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"};
+ info:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 11v6M12 7.5v.5",book:"M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9",code:"M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",trash:"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",target:"M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 1v3M12 20v3M1 12h3M20 12h3",qr:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2",chart:"M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8",pen:"M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"};
 document.querySelectorAll(".ic[data-x]").forEach(s=>s.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="${XI[s.dataset.x]}"/></svg>`);
 const PAGES={
  privacy:{t:["隱私權政策","Privacy policy"],zh:`<p class="mute">最後更新：${APP.updated}</p>
@@ -2108,7 +2277,7 @@ const PAGES={
 <h3>存在你手機裡的資料</h3><ul><li>點數、集點紀錄、答題紀錄、畫風與設定，存在瀏覽器的本機儲存空間（localStorage），不會上傳</li><li>App 檔案與 AI 模型會存在瀏覽器快取，方便下次快速開啟與離線使用</li><li>隨時可在「更多 → 清除所有本機資料」刪除</li></ul>
 <h3>匿名使用統計</h3><p>為了知道 App 有沒有人在用，我們只把「事件名稱」的次數加一（例如：開啟 App、完成一張照片、答一題知識卡），送到公開計數服務 countapi.mileshilliard.com。內容不含照片、帳號、裝置識別碼或 cookie。該服務和一般網站一樣會收到連線請求；我們拿到的只有總次數。瀏覽器開啟「不要追蹤」時自動停用，也可以在「更多」裡關閉。</p>
 <h3>會連到的外部服務</h3><ul><li>GitHub Pages：提供這個網頁的主機</li><li>Google Fonts：載入中文字型</li><li>Google 地圖：只在你按「導航」時開啟</li><li>GitHub：只在你送出意見回饋時開啟</li></ul>
-<h3>相機與分享</h3><p>App 只在你按「拍照或選照片」時使用相機或相簿。照片只有在你按「分享」時，才會交給你選擇的 App。</p>
+<h3>相機與分享</h3><p>App 只在你按「彎腰抓拍」或「拍照或選照片」時使用相機或相簿。彎腰抓拍的即時畫面只在手機記憶體裡給 AI 判斷，不錄影、不存檔、不上傳；抓到時先在手機上模糊人臉才顯示。照片只有在你按「分享」時，才會交給你選擇的 App。</p><h3>技術上也上傳不了</h3><p>網頁設定了內容安全政策（CSP），只允許連線到本站、Google 字型與匿名計數服務，瀏覽器會擋下任何把圖片送到其他地方的請求。</p>
 <h3>兒童</h3><p>本 App 適合全齡使用，不蒐集任何人的個人資料，包括兒童。</p>
 <h3>聯絡與更新</h3><p>有問題請用「更多 → 意見回饋」。政策若有修改，會更新本頁日期。</p>`,
  en:`<p class="mute">Last updated: ${APP.updated}</p>
@@ -2117,7 +2286,7 @@ const PAGES={
 <h3>What stays on your phone</h3><ul><li>Points, history, quiz answers, style and settings are kept in your browser's local storage and never uploaded</li><li>App files and the AI model are cached by the browser for faster, offline use</li><li>Delete everything any time in More → Clear all local data</li></ul>
 <h3>Anonymous usage counts</h3><p>To know whether the app is used, we add one to a counter for an event name (e.g. app opened, photo finished, quiz answered) at the public counter service countapi.mileshilliard.com. No photos, accounts, device IDs or cookies are sent. Like any website, that service receives the network request; we only see totals. It is off when your browser sends Do Not Track, and you can turn it off in More.</p>
 <h3>External services</h3><ul><li>GitHub Pages hosts this site</li><li>Google Fonts loads the fonts</li><li>Google Maps opens only when you tap Navigate</li><li>GitHub opens only when you send feedback</li></ul>
-<h3>Camera and sharing</h3><p>The camera or photo library is used only when you tap "Take or pick a photo". A photo is handed to another app only when you tap Share.</p>
+<h3>Camera and sharing</h3><p>The camera or photo library is used only when you tap Bend-catch or "Take or pick a photo". Live bend-catch frames stay in memory for the AI only: never recorded, saved or uploaded, and faces are blurred on the phone before a catch is shown. A photo is handed to another app only when you tap Share.</p><h3>Uploads are technically blocked</h3><p>The page sets a Content Security Policy that allows connections only to this site, Google Fonts and the anonymous counter, so the browser blocks any request that would send images elsewhere.</p>
 <h3>Children</h3><p>Suitable for all ages. We collect no personal data from anyone, including children.</p>
 <h3>Contact</h3><p>Use More → Feedback. Changes to this policy update the date above.</p>`},
  about:{t:["關於這個 App","About"],zh:`<div style="text-align:center;margin:8px 0 16px"><img src="icon-192.png" alt="小琉球你了！App 圖示" width="96" height="96" style="border-radius:24px"><p style="margin:10px 0 0"><b>小琉球你了！</b><br><span class="mute">版本 ${APP.ver}・內容更新 ${APP.updated}</span></p></div>
@@ -2128,7 +2297,7 @@ const PAGES={
  en:`<div style="text-align:center;margin:8px 0 16px"><img src="icon-192.png" alt="App icon" width="96" height="96" style="border-radius:24px"><p style="margin:10px 0 0"><b>Liuqiu, Please!</b><br><span class="mute">Version ${APP.ver} · Content updated ${APP.updated}</span></p></div>
 <p>A demo app made for the Xiaoliuqiu Marine Protected Area management idea competition. It turns "look, don't take" into a fun habit for visitors: every shell taken is one less home for a hermit crab.</p>
 <h3>What it does</h3><ul><li>Sticker camera: slogans, one-tap turtle costume, frames and social sizes</li><li>AI capture: detects bending-to-pick vs. squatting-to-watch, and blurs passers-by</li><li>Points & rewards, island map with conservation tips, ocean and culture cards</li></ul>
-<h3>Please note</h3><ul><li>Partner shops and rewards are mock-ups for the proposal; codes can't be redeemed</li><li>The map is illustrative, not for navigation. Official rules from Pingtung County and the Ocean Affairs Council prevail</li><li>Card and map content is in Chinese for now and cites public sources</li></ul>
+<h3>Please note</h3><ul><li>Partner shops and rewards are mock-ups for the proposal; codes can't be redeemed</li><li>The map is illustrative, not for navigation. Official rules from Pingtung County and the Ocean Affairs Council prevail</li><li>Cards are in Chinese and English; map content is in Chinese for now. All cite public sources</li></ul>
 <h3>Website</h3><p><a href="${APP.url}" target="_blank" rel="noopener">${APP.url.replace("https://","")}</a></p>`},
  lic:{t:["開放原始碼授權","Open-source licenses"],zh:`<p>本 App 使用以下開放原始碼元件與字型，感謝作者們：</p>
 <ul><li><b>MediaPipe Tasks Vision</b>（含 Pose Landmarker、BlazeFace 模型）・Google・Apache License 2.0<br><a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener">github.com/google-ai-edge/mediapipe</a></li>
@@ -2178,7 +2347,7 @@ renderSet();
 /* --- 離線提示、Service Worker 與更新提示 --- */
 const netUpd=()=>$("#offBar").classList.toggle("on",!navigator.onLine);addEventListener("online",netUpd);addEventListener("offline",netUpd);netUpd();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
- let reloading=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloading)return;reloading=true;location.reload()});
+ let reloading=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloading||!hadCtl)return;reloading=true;location.reload()});
  navigator.serviceWorker.register("sw.js").then(reg=>{const ask=w=>{$("#updBar").classList.add("on");$("#updBtn").onclick=()=>w.postMessage("skip")};
   if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
   reg.addEventListener("updatefound",()=>{const w=reg.installing;w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)ask(w)})});
@@ -2328,7 +2497,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
    <p class="gsay2">${lost?L("小琉合十拜託：只看不拿、不碰海龜！","Liu begs you: look, don't take, and never touch turtles!"):L("謝謝你只看不碰，海龜很安心！","Thanks for looking, not touching!")}</p>
    <p class="gsc"><b>${score}</b> ${L("分","pts")}${rec?`<span class="grec">${L("新紀錄！","New best!")}</span>`:""}</p>
    <p class="mute">${L("最高分","Best")} ${s.best}・${pts}</p>
-   <div class="gtip"><b>${L("保育小知識","Did you know?")}</b><br>${L(...tip)}</div>
+   <div class="gtip"><b>${L("保育小知識","Did you know?")}</b><br>${L(...tip)}</div>${factHtml(lost?5:[4,3,"econ","peak"][score%4])}
    <div class="row"><button class="big" type="button" id="gAgain">${L("再玩一局","Play again")}</button></div>
    <div class="row"><button class="ghost" type="button" id="gQuit">${L("回到 App","Back to app")}</button></div></div>`;
   $("#gEnd").hidden=false;$("#gAgain").onclick=start;$("#gQuit").onclick=closeTop;setTimeout(()=>$("#gAgain")&&$("#gAgain").focus({preventScroll:true}),50);track("game_end")}
@@ -2339,8 +2508,194 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
  window.__game=()=>openLayer("game");
  document.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>window.__game()))}
 
+/* ===================== v1.3.0 評審強化：彎腰抓拍、示範模式、統計、在地連結 ===================== */
+const FSRCS={2:["TVBS 2023","TVBS 2023"],3:["TVBS 2023（海保署空拍）","TVBS 2023 (aerial survey)"],econ:["提案估算：觀光署、國人旅遊狀況調查","Proposal estimate: Tourism Administration data"]};
+const factOf=k=>{const f=FACTS[k]||FACTS[4],s=FSRCS[k]||FSRC;return{t:L(...f),s:L(...s)}};
+const factHtml=k=>{const f=factOf(k);return`<div class="fact"><b>${L("生態小知識","Did you know?")}</b><p>${f.t}</p><small>${L("出處：","Source: ")}${f.s}</small></div>`};
+const SNAPF=[4,0,1,5,"peak","econ","hand"];
+/* 貼圖下方的知識條 */
+function stkFact(k){const el=$("#stkFact");if(!el)return;el.hidden=false;el.innerHTML=factHtml(k)}
+/* 本機的抓拍紀錄（只存在手機） */
+const SN0=()=>S.snap||(S.snap={n:0,c:0,d:0,dc:0,best:0,day:""});
+function pixBox(c,x,y,w,h){const g=c.getContext("2d"),s=Math.max(6,Math.round(Math.max(w,h)/7));x=Math.max(0,x|0);y=Math.max(0,y|0);w=Math.min(c.width-x,w|0);h=Math.min(c.height-y,h|0);if(w<2||h<2)return;
+ const t=document.createElement("canvas");t.width=Math.max(1,Math.ceil(w/s));t.height=Math.max(1,Math.ceil(h/s));const tg=t.getContext("2d");tg.drawImage(c,x,y,w,h,0,0,t.width,t.height);
+ g.save();g.imageSmoothingEnabled=false;g.drawImage(t,0,0,t.width,t.height,x,y,w,h);g.restore()}
+
+/* ---------- 彎腰抓拍（即時相機＋AI 姿態辨識；或免相機示範模式） ---------- */
+{const SN=$("#snap"),V=$("#snV"),O=$("#snO"),og=O.getContext("2d"),D=$("#snD"),dg=D.getContext("2d"),TAU=Math.PI*2;
+ let stream=null,facing="environment",mode="idle",raf=0,lastDet=0,hit=0,lastPoses=[],cap=null,fz=false,small=document.createElement("canvas");
+ const say=(t,c)=>{const s=$("#snS");s.textContent=t;s.className=c||""};
+ const cnt=()=>{const s=SN0();$("#snC").textContent=mode==="demo"?"":L(`本次抓到 ${hit0} 次・累計 ${s.c} 次（只記在你的手機）`,`Caught ${hit0} this time · ${s.c} total (kept on your phone)`)};
+ let hit0=0;
+ function size(){const r=SN.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);[O,D].forEach(c=>{c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)})}
+ function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}V.srcObject=null}
+ function stopAll(){cancelAnimationFrame(raf);raf=0;stopCam();dStop();mode="idle"}
+ function ui(m){mode=m;SN.dataset.m=m;$("#snRes").hidden=true;fz=false;$("#snMode").textContent=m==="demo"?L("改用相機","Use camera"):L("免相機示範","Demo (no camera)");$("#snShot").hidden=m==="demo";$("#snFlip").hidden=m==="demo";
+  $("#snT").textContent=m==="demo"?L("彎腰抓拍・示範模式","Bend-catch · demo"):L("彎腰抓拍","Bend-catch")}
+ /* 相機 */
+ async function cam(){stopAll();ui("cam");hit0=0;cnt();size();drawGuide();
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||!isSecureContext){demo(L("這個瀏覽器無法開相機，先用示範模式玩","Camera isn't available here. Here's the demo mode."));return}
+  say(L("正在開啟相機…（只在手機上辨識，不錄影、不上傳）","Opening the camera… (processed on your phone, never recorded or uploaded)"));
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false})}
+  catch(e){demo(L("沒有拿到相機（沒有鏡頭或未允許），先用示範模式玩","No camera (none found or not allowed). Here's the demo mode."));return}
+  if(mode!=="cam"||!SN.classList.contains("on")){stopCam();return}
+  V.srcObject=stream;V.classList.toggle("mir",facing==="user");try{await V.play()}catch(e){}
+  track("snap_cam");SN0().n++;save();
+  if(AI.st!=="ready"){
+   if(!aiAllowed()){say(L("省流量模式：AI 約 20 MB，按「下載 AI」才會自動抓拍；也可以手動抓拍。","Data Saver is on. Tap Download AI (~20 MB) for auto-catch, or catch by hand."));aiBtn(true)}
+   else{say(L("載入 AI 中…第一次約 20 MB，之後可離線使用","Loading AI… about 20 MB the first time, offline afterwards"));await loadAI();
+    if(mode!=="cam")return;
+    if(AI.st!=="ready")say(L("AI 沒有載入成功：還是可以按「手動抓拍」，或改用示範模式。","AI didn't load. You can still catch by hand, or try the demo."),"bad")}}
+  if(AI.st==="ready")say(L("讓旅伴對著剪影「彎腰撿東西」，AI 會自動抓拍！","Ask a friend to bend down like the outline. AI will catch it!"));
+  loop()}
+ function aiBtn(on){const b=$("#snAI");b.hidden=!on;b.onclick=async()=>{S.aiOK=1;save();b.hidden=true;say(L("載入 AI 中…","Loading AI…"));await loadAI();if(AI.st==="ready")say(L("讓旅伴對著剪影「彎腰撿東西」，AI 會自動抓拍！","Ask a friend to bend down like the outline. AI will catch it!"))}}
+ window.__snapProg=(pc,mb)=>{if(mode==="cam"){const b=$("#snBar");b.hidden=pc>=100;b.querySelector("i").style.width=pc+"%";say(L(`下載 AI 模型 ${pc}%（${mb} / 20 MB），完成後可離線使用`,`Downloading AI ${pc}% (${mb} / 20 MB). Works offline afterwards.`))}};
+ /* 目標剪影：彎腰撿貝殼 */
+ function guideSil(g,w,h,col,lw){const P=POSES[0],k=Math.min(w*.62,h*.5)/100,ox=w/2-50*k,oy=h*.56-55*k;g.save();g.translate(ox,oy);g.scale(k,k);
+  g.lineCap=g.lineJoin="round";g.setLineDash([7,6]);g.strokeStyle=col;g.lineWidth=lw/k;g.beginPath();P.L.forEach(l=>{g.moveTo(...l[0]);l.slice(1).forEach(q=>g.lineTo(...q))});g.stroke();
+  g.beginPath();g.arc(P.h[0],P.h[1],9,0,TAU);g.stroke();g.setLineDash([]);g.restore()}
+ function drawGuide(m){const w=O.width,h=O.height;og.clearRect(0,0,w,h);if(mode!=="cam")return;
+  const p=Math.min(1,m||0);guideSil(og,w,h,p>0?`rgba(255,${Math.round(220-160*p)},60,.95)`:"rgba(255,255,255,.85)",Math.max(4,w*.012));
+  /* 偵測到的骨架 */
+  const k=O.width/Math.max(1,O.clientWidth);lastPoses.forEach(L0=>{const pt=i=>{const vw=V.videoWidth||1,vh=V.videoHeight||1,s=Math.max(w/vw,h/vh),x=(L0[i].x*vw-vw/2)*s,y=(L0[i].y*vh-vh/2)*s;return[(facing==="user"?-x:x)+w/2,y+h/2]};
+   og.strokeStyle="rgba(127,230,255,.9)";og.lineWidth=4*k;og.lineCap="round";og.beginPath();[[11,12],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[11,13],[13,15],[12,14],[14,16]].forEach(([a,b])=>{og.moveTo(...pt(a));og.lineTo(...pt(b))});og.stroke()})}
+ function loop(){raf=requestAnimationFrame(loop);if(mode!=="cam"||fz)return;const now=performance.now();
+  if(AI.st==="ready"&&V.readyState>=2&&now-lastDet>130){lastDet=now;const vw=V.videoWidth,vh=V.videoHeight,sw=320,sh=Math.round(sw*vh/vw);small.width=sw;small.height=sh;
+   small.getContext("2d").drawImage(V,0,0,sw,sh);let r=[];try{r=AI.pose.detect(small).landmarks||[]}catch(e){r=[]}lastPoses=r;
+   const bend=r.some(L0=>classify(L0,sw,sh).kind==="bend");hit=bend?hit+1:Math.max(0,hit-1);
+   $("#snM").style.width=Math.min(100,hit/3*100)+"%";
+   if(r.length&&!bend)say(L("有看到人了，彎腰、手伸向地面試試看","Person found. Bend down and reach for the ground"));else if(!r.length)say(L("讓旅伴整個人入鏡（包含腳）","Get your friend's whole body in view, feet included"));
+   if(hit>=3){hit=0;catchIt(true)}}
+  drawGuide(hit/3)}
+ /* 抓到了：凍結畫面、自動模糊人臉、附上知識 */
+ function grab(){const vw=V.videoWidth,vh=V.videoHeight;if(!vw)return null;const k=Math.min(1,1600/Math.max(vw,vh)),c=document.createElement("canvas");c.width=Math.round(vw*k);c.height=Math.round(vh*k);
+  const g=c.getContext("2d");if(facing==="user"){g.translate(c.width,0);g.scale(-1,1)}g.drawImage(V,0,0,c.width,c.height);return c}
+ function blurAll(c){let n=0,ok=false;try{if(AI.face){ok=true;AI.face.detect(c).detections.forEach(d=>{const b=d.boundingBox,p=b.width*.35;pixBox(c,b.originX-p,b.originY-p*1.4,b.width+p*2,b.height+p*2.4);n++})}}catch(e){ok=false}return{n,ok}}
+ function catchIt(auto){const c=grab();if(!c){toast(L("相機還沒準備好","Camera isn't ready yet"));return}fz=true;
+  const bl=blurAll(c);cap=c;beep();SN.classList.remove("flash");void SN.offsetWidth;SN.classList.add("flash");try{navigator.vibrate&&navigator.vibrate([30,30,60])}catch(e){}
+  const s=SN0();if(auto){s.c++;hit0++;track("snap_catch")}save();cnt();
+  const k=SNAPF[(s.c+hit0)%SNAPF.length];
+  $("#snRes").innerHTML=`<div class="panel"><h2>${auto?L("抓到了！","Caught!"):L("拍好了","Got it")}</h2>
+   <p class="mute" style="margin:0 0 8px">${auto?L("AI 偵測到「彎腰、手伸向地面」。小琉求你了，石頭貝殼請留下！","AI saw bending with a hand to the ground. Please leave rocks and shells!"):L("手動抓拍。下一步可以貼標語、放剪影。","Manual shot. Next, add slogans and silhouettes.")}</p>
+   <img class="snImg" alt="${L("抓拍畫面（人臉已模糊）","Captured frame (faces blurred)")}" src="${c.toDataURL("image/jpeg",.85)}">
+   <p class="snPv">🔒 ${bl.ok?L(`已在手機上自動模糊 ${bl.n} 張臉，畫面沒有上傳`,`Blurred ${bl.n} face(s) on your phone. Nothing was uploaded.`):L("這個瀏覽器無法自動偵測人臉，下一步可手動點臉模糊；畫面沒有上傳","Auto face blur isn't available here; tap faces to blur next. Nothing was uploaded.")}</p>
+   ${factHtml(k)}
+   <div class="row"><button class="big" type="button" id="snEdit">${L("做成貼圖分享","Make a sticker photo")}</button></div>
+   <div class="row"><button class="ghost" type="button" id="snMore">${L("繼續抓拍","Keep catching")}</button></div></div>`;
+  $("#snRes").hidden=false;$("#snEdit").onclick=()=>{const u=cap.toDataURL("image/jpeg",.92);closeTop();setTimeout(()=>{setTab("cam");loadImg(u)},60)};
+  $("#snMore").onclick=()=>{$("#snRes").hidden=true;fz=false;lastPoses=[];hit=0};setTimeout(()=>$("#snEdit").focus({preventScroll:true}),50)}
+ $("#snShot").onclick=()=>catchIt(false);
+ $("#snFlip").onclick=()=>{facing=facing==="user"?"environment":"user";cam()};
+ $("#snMode").onclick=()=>mode==="demo"?cam():demo();
+ $("#snX").onclick=closeTop;
+
+ /* ---------- 示範模式：免相機、離線可玩。動畫遊客的骨架用同一套判定規則 ---------- */
+ const PZ={ // 關節（腳底為 0、身高 1、面向右）：nose, sh, hip, kneeL, kneeR, ankL, ankR, wrL, wrR
+  stand:{n:[.04,-.93],s:[0,-.8],h:[0,-.5],kl:[-.02,-.25],kr:[.03,-.25],al:[-.04,0],ar:[.05,0],wl:[-.06,-.5],wr:[.08,-.52]},
+  bend:{n:[.36,-.58],s:[.25,-.62],h:[-.05,-.5],kl:[-.03,-.25],kr:[.02,-.25],al:[-.06,0],ar:[.06,0],wl:[.3,-.05],wr:[.34,-.03]},
+  squat:{n:[.12,-.7],s:[.04,-.58],h:[-.02,-.28],kl:[.12,-.31],kr:[.15,-.3],al:[.02,0],ar:[.07,0],wl:[.13,-.32],wr:[.16,-.31]}};
+ const mix=(a,b,t)=>{const o={};for(const k in a)o[k]=[a[k][0]+(b[k][0]-a[k][0])*t,a[k][1]+(b[k][1]-a[k][1])*t];return o};
+ const LM=(p,x,y,s,dir)=>{const P=([a,b])=>({x:x+a*s*dir,y:y+b*s,visibility:1}),A=Array.from({length:33},()=>P(p.h));
+  A[0]=P(p.n);A[11]=A[12]=P(p.s);A[23]=A[24]=P(p.h);A[25]=P(p.kl);A[26]=P(p.kr);A[27]=P(p.al);A[28]=P(p.ar);A[15]=P(p.wl);A[16]=P(p.wr);A[13]=P([(p.s[0]+p.wl[0])/2,(p.s[1]+p.wl[1])/2]);A[14]=A[13];return A};
+ const DUR=40,COL=["#ff7a3d","#3a9be0","#ff6fa0","#ffd23f","#3ddc84","#8a7bff"];
+ let ds=null,dlast=0,draf=0;
+ function dStop(){cancelAnimationFrame(draf);draf=0;ds=null}
+ function dNew(){return{T:0,score:0,miss:0,wrong:0,ppl:[],fx:[],props:[],next:.3,over:false}}
+ function person(){const W=D.width,H=D.height,dep=Math.random(),y=H*(.6+dep*.3),s=H*(.2+dep*.1),dir=Math.random()<.5?1:-1;
+  return{x:dir>0?-s*.4:W+s*.4,y,s,dir,c:COL[Math.random()*COL.length|0],st:"walk",t:0,act:Math.random()<.68?"bend":"squat",at:.8+Math.random()*1.8,v:s*(.35+Math.random()*.25),done:false}}
+ function pose(p){const ph=p.t*7;if(p.st==="walk"){const q={...PZ.stand},sw=Math.sin(ph)*.09;q.kl=[q.kl[0]+sw,q.kl[1]];q.kr=[q.kr[0]-sw,q.kr[1]];q.al=[q.al[0]+sw*1.6,0];q.ar=[q.ar[0]-sw*1.6,0];q.wl=[q.wl[0]-sw,q.wl[1]];q.wr=[q.wr[0]+sw,q.wr[1]];return q}
+  const k=p.act==="bend"?PZ.bend:PZ.squat,tt=p.st==="down"?Math.min(1,p.t/.35):p.st==="up"?1-Math.min(1,p.t/.35):1;return mix(PZ.stand,k,tt)}
+ function dTick(dt){const W=D.width,H=D.height;ds.T+=dt;if(ds.T>=ds.next&&ds.ppl.length<4&&ds.T<DUR-2){ds.ppl.push(person());ds.next=ds.T+1.1+Math.random()*1.4}
+  ds.ppl.forEach(p=>{p.t+=dt;
+   if(p.st==="walk"){p.x+=p.v*p.dir*dt;if(!p.done&&p.t>p.at&&p.x>W*.12&&p.x<W*.88){p.st="down";p.t=0;if(p.act==="bend")ds.props.push(p.prop={x:p.x+p.dir*p.s*.33,y:p.y,k:Math.random()<.6?"shell":"rock"})}}
+   else if(p.st==="down"&&p.t>.35){p.st="hold";p.t=0}
+   else if(p.st==="hold"&&p.t>(p.act==="bend"?1.5:2.2)){p.st="up";p.t=0;if(p.act==="bend"&&!p.caught&&p.prop){ds.miss++;p.prop.gone=1;ds.fx.push({x:p.x,y:p.y-p.s*1.1,t:ds.T,txt:L("被帶走了…","Taken…"),c:"#ff5a6e"})}}
+   else if(p.st==="up"&&p.t>.35){p.st="walk";p.t=0;p.done=true}});
+  ds.ppl=ds.ppl.filter(p=>p.x>-p.s&&p.x<W+p.s);ds.props=ds.props.filter(q=>!q.gone||ds.T-(q.gt||(q.gt=ds.T))<.4);ds.fx=ds.fx.filter(f=>ds.T-f.t<1.1);
+  $("#snM").style.width=Math.max(0,100-ds.T/DUR*100)+"%";if(ds.T>=DUR&&!ds.over)dEnd()}
+ function dDraw(){const W=D.width,H=D.height,g=dg,d=Math.min(2,devicePixelRatio||1);
+  let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#8fe3ea");gr.addColorStop(.3,"#cdf3f1");gr.addColorStop(.31,"#17b0bf");gr.addColorStop(.5,"#0a8796");gr.addColorStop(.51,"#f2d189");gr.addColorStop(1,"#e0b766");g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.fillStyle="#ffd25a";g.beginPath();g.arc(W*.82,H*.12,H*.05,0,TAU);g.fill();
+  g.strokeStyle="rgba(255,255,255,.5)";g.lineWidth=2*d;for(let j=0;j<3;j++){g.beginPath();const y=H*(.36+j*.05);for(let x=0;x<=W;x+=12*d){const yy=y+Math.sin(x/(30*d)+ds.T*2+j)*3*d;x?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
+  g.fillStyle="#7c8c8e";for(let i=0;i<9;i++){g.beginPath();g.ellipse(W*(i/8),H*(.95-(i%3)*.02),W*.05,H*.02,0,0,TAU);g.fill()}
+  ds.props.forEach(q=>{g.save();g.translate(q.x,q.y);g.globalAlpha=q.gone?.4:1;const r=H*.018;if(q.k==="shell"){g.fillStyle="#fff4e0";g.strokeStyle="#c98a4b";g.lineWidth=2*d;g.beginPath();g.moveTo(-r,0);g.quadraticCurveTo(0,-r*1.8,r,0);g.closePath();g.fill();g.stroke()}else{g.fillStyle="#8a9a9c";g.beginPath();g.ellipse(0,-r*.4,r*1.3,r*.7,0,0,TAU);g.fill()}g.restore()});
+  [...ds.ppl].sort((a,b)=>a.y-b.y).forEach(p=>{const q=pose(p),P=([a,b])=>[p.x+a*p.s*p.dir,p.y+b*p.s],lw=p.s*.07;
+   g.lineCap=g.lineJoin="round";g.strokeStyle=p.c;g.lineWidth=lw;g.beginPath();
+   [[q.al,q.kl,q.h],[q.ar,q.kr,q.h],[q.h,q.s],[q.s,q.wl],[q.s,q.wr]].forEach(seg=>{g.moveTo(...P(seg[0]));seg.slice(1).forEach(z=>g.lineTo(...P(z)))});g.stroke();
+   const[hx,hy]=P(q.n),hr=p.s*.075;const cs=hr*.7;for(let i=-1;i<1;i++)for(let j=-1;j<1;j++){g.fillStyle=["#e7b48e","#f2c9a5","#d9a27c","#ffd9b8"][(i+j+4+(i*2))%4];g.fillRect(hx+i*cs,hy+j*cs,cs,cs)} // 臉：馬賽克
+   if(p.caught&&ds.T-p.caught<1.4){g.save();g.font=`900 ${Math.round(p.s*.13)}px "Noto Sans TC",sans-serif`;g.textAlign="center";const t=L("抓到了！放回去～","Caught! Put it back~"),w=g.measureText(t).width+p.s*.12,bx=p.x-w/2,by=p.y-p.s*1.2;
+    g.fillStyle="#ff5a3c";g.strokeStyle="#fff";g.lineWidth=3*d;g.beginPath();g.roundRect?g.roundRect(bx,by,w,p.s*.2,p.s*.05):g.rect(bx,by,w,p.s*.2);g.fill();g.stroke();g.fillStyle="#fff";g.textBaseline="middle";g.fillText(t,p.x,by+p.s*.1);g.restore()}});
+  ds.fx.forEach(f=>{const q=(ds.T-f.t)/1.1;g.save();g.globalAlpha=1-q;g.font=`900 ${Math.round(H*.035)}px "Noto Sans TC",sans-serif`;g.textAlign="center";g.lineWidth=4*d;g.strokeStyle="#05060f";g.fillStyle=f.c;g.strokeText(f.txt,f.x,f.y-q*30*d);g.fillText(f.txt,f.x,f.y-q*30*d);g.restore()});
+  g.save();g.font=`900 ${Math.round(H*.04)}px "Noto Sans TC",sans-serif`;g.fillStyle="#0b2a2f";g.textAlign="left";g.fillText(L(`抓到 ${ds.score}　被帶走 ${ds.miss}`,`Caught ${ds.score}   Taken ${ds.miss}`),W*.04,H*.24);g.restore()}
+ function dLoop(now){draf=requestAnimationFrame(dLoop);const dt=Math.min(.05,(now-(dlast||now))/1000);dlast=now;if(!ds||ds.over||!SN.classList.contains("on"))return;dTick(dt);dDraw()}
+ D.addEventListener("pointerdown",e=>{if(mode!=="demo"||!ds||ds.over)return;const r=D.getBoundingClientRect(),k=D.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
+  let best=null,bd=1e9;ds.ppl.forEach(p=>{const d=Math.hypot(p.x-x,(p.y-p.s*.5)-y);if(d<p.s*.6&&d<bd){bd=d;best=p}});if(!best)return;
+  const kind=classify(LM(pose(best),best.x,best.y,best.s,best.dir),1,1).kind; // 跟相機模式同一套判定
+  if(kind==="bend"&&!best.caught){best.caught=ds.T;ds.score++;beep();best.st="up";best.t=0;if(best.prop)best.prop.back=1;say(factOf(SNAPF[ds.score%SNAPF.length]).t)}
+  else if(kind==="squat"){ds.wrong++;ds.fx.push({x:best.x,y:best.y-best.s*1.1,t:ds.T,txt:L("他在蹲下觀察，只看不拿！","Just watching. Look, don't take!"),c:"#3ddc84"})}
+  else ds.fx.push({x:best.x,y:best.y-best.s*1.1,t:ds.T,txt:L("沒有彎腰喔","Not bending"),c:"#fff"})});
+ function demo(why){stopAll();ui("demo");size();ds=dNew();dlast=0;track("snap_demo");const s=SN0();s.d++;save();
+  say(why?why+"・"+L("點正在「彎腰撿東西」的遊客；蹲下觀察的不用抓。","Tap tourists bending to pick things up. Squatting watchers are fine."):L("點正在「彎腰撿東西」的遊客；蹲下觀察的不用抓。人物為動畫，判定規則與相機模式相同。","Tap tourists bending to pick things up; squatting watchers are fine. Same rules as camera mode."));
+  draf=requestAnimationFrame(dLoop)}
+ function dEnd(){ds.over=true;const s=SN0(),d=new Date().toDateString();if(ds.score>s.best)s.best=ds.score;s.dc+=ds.score;
+  let pts="";if(ds.score>=5&&s.day!==d){s.day=d;addPts(2,L("彎腰抓拍示範","Bend-catch demo"));pts=L("今日抓拍 +2 點！","+2 pts today!")}else pts=s.day===d?L("今天的抓拍點數已領過","Today's points already collected"):L("抓到 5 次以上可得 2 點（每天一次）","Catch 5+ to earn 2 pts (once a day)");save();track("snap_demo_end");
+  $("#snRes").innerHTML=`<div class="panel"><h2>${L("時間到！","Time's up!")}</h2><p class="gsc"><b>${ds.score}</b> ${L("次抓到","caught")}</p>
+   <p class="mute">${L(`被帶走 ${ds.miss} 次・誤抓蹲下觀察 ${ds.wrong} 次・最高 ${s.best}`,`Taken ${ds.miss} · wrong catches ${ds.wrong} · best ${s.best}`)}<br>${pts}</p>
+   ${factHtml(4)}${factHtml(ds.miss>ds.score?"econ":"hand")}
+   <div class="row"><button class="big" type="button" id="snAgain">${L("再玩一局","Play again")}</button></div>
+   <div class="row"><button class="ghost" type="button" id="snCam">${L("用真的相機抓拍","Try with the camera")}</button><button class="ghost" type="button" id="snQuit">${L("回到 App","Back to app")}</button></div></div>`;
+  $("#snRes").hidden=false;$("#snAgain").onclick=()=>demo();$("#snCam").onclick=()=>cam();$("#snQuit").onclick=closeTop}
+ new MutationObserver(()=>{if(!SN.classList.contains("on"))stopAll()}).observe(SN,{attributes:true,attributeFilter:["class"]});
+ addEventListener("resize",()=>{if(SN.classList.contains("on"))size()});
+ window.__snap=m=>{openLayer("snap");setTimeout(()=>m==="demo"?demo():cam(),30)};
+ $("#snapGo").onclick=()=>window.__snap();$("#snapDemo").onclick=()=>window.__snap("demo");
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-snap]");if(b){if($("#sheet").classList.contains("on"))closeTop();setTimeout(()=>window.__snap(b.dataset.snap||""),40)}})}
+
+/* ---------- 評審快速體驗、巡守隊統計（示範）、學生貼圖專區（示範） ---------- */
+const QR=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path class="qrline" stroke="#0b1446" d="M2 2.5h7m1 0h1m3 0h1m1 0h4m3 0h1m1 0h1m2 0h7m-33 1h1m5 0h1m4 0h1m4 0h2m1 0h1m2 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m7 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h4m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m3 0h3m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h3m2 0h1m2 0h1m1 0h2m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m6 0h3m3 0h1m-22 1h1m3 0h1m1 0h3m1 0h2m5 0h1m1 0h4m1 0h6m2 0h1m-33 1h4m3 0h2m1 0h6m2 0h1m3 0h2m1 0h1m3 0h3m-31 1h2m3 0h4m2 0h1m2 0h1m1 0h1m2 0h5m4 0h1m1 0h1m-32 1h1m2 0h1m1 0h1m4 0h2m2 0h1m2 0h5m2 0h1m6 0h1m-32 1h2m1 0h4m1 0h1m1 0h1m2 0h3m2 0h5m1 0h6m1 0h2m-31 1h2m1 0h1m3 0h4m3 0h2m1 0h1m2 0h2m1 0h1m1 0h1m-28 1h1m1 0h2m2 0h4m2 0h2m2 0h2m1 0h1m2 0h2m1 0h4m2 0h1m-32 1h1m2 0h2m7 0h3m2 0h1m1 0h3m3 0h4m-29 1h3m3 0h3m6 0h1m1 0h1m2 0h3m3 0h1m1 0h2m1 0h1m-31 1h1m2 0h1m4 0h4m2 0h3m5 0h1m1 0h1m3 0h2m-30 1h1m1 0h2m1 0h1m1 0h2m3 0h3m2 0h1m3 0h2m1 0h3m1 0h1m1 0h1m-31 1h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h4m2 0h9m3 0h1m-32 1h1m1 0h2m1 0h3m2 0h1m3 0h3m8 0h5m2 0h1m-33 1h1m4 0h1m1 0h1m1 0h1m8 0h4m1 0h1m3 0h1m1 0h3m-30 1h1m2 0h2m4 0h5m1 0h2m1 0h7m1 0h1m2 0h1m-29 1h1m4 0h2m4 0h5m2 0h2m4 0h3m1 0h2m-33 1h2m1 0h5m1 0h2m2 0h1m3 0h1m1 0h4m1 0h5m-21 1h4m3 0h2m1 0h1m1 0h1m3 0h1m3 0h1m1 0h1m-31 1h7m1 0h1m2 0h1m2 0h4m3 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m5 0h1m4 0h1m1 0h2m2 0h2m2 0h2m1 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m1 0h1m3 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h2m1 0h4m1 0h1m-32 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m2 0h4m-29 1h1m5 0h1m2 0h1m4 0h1m2 0h1m1 0h3m2 0h3m-27 1h7m1 0h1m1 0h6m1 0h2m1 0h5m7 0h1"/></svg>`;
+const bars=(rows,unit,max)=>{max=max||Math.max(...rows.map(r=>r[1]));return`<div class="hb">${rows.map(([n,v])=>`<div class="hbr" title="${n}：${v.toLocaleString()} ${unit}"><span>${n}</span><i style="--w:${(v/max*100).toFixed(1)}%"></i><b>${v.toLocaleString()}</b></div>`).join("")}</div>`};
+function demoStats(){ // 示範資料：固定亂數，讓每次看到一樣
+ let s=20261210;const r=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;
+ const spots=[L("杉福潮間帶","Shanfu tide pool"),L("漁埕尾潮間帶","Yuchengwei tide pool"),L("肚仔坪潮間帶","Duzaiping tide pool"),L("花瓶岩","Vase Rock"),L("蛤板灣","Geban Bay")],wt=[.31,.22,.27,.12,.08];
+ const tot=1284,sp=spots.map((n,i)=>[n,Math.round(tot*wt[i])]).sort((a,b)=>b[1]-a[1]);
+ const hrs=[["06–09",.06],["09–12",.21],["12–15",.18],["15–18",.34],["18–21",.21]].map(([h,w])=>[h,Math.round(tot*w*(0.95+r()*.1))]);
+ return{tot,sp,hrs}}
+const PG2={
+ judge:{t:["評審快速體驗","Quick tour for judges"],f:()=>`<div class="qrbox"><div class="qr" role="img" aria-label="${L("App 網址 QR Code","QR code for the app URL")}">${QR}</div><p><b>${L("手機掃描即可使用，免安裝、免登入","Scan to open. No install, no login.")}</b><br><a href="${APP.url}" target="_blank" rel="noopener">${APP.url.replace("https://","")}</a><br><span class="mute">${L(`版本 ${APP.ver}・${APP.updated}`,`Version ${APP.ver} · ${APP.updated}`)}</span></p></div>
+<div class="row" style="margin:12px 0"><button class="big" type="button" data-snap>${L("1. 開始彎腰抓拍（相機）","1. Start bend-catch (camera)")}</button></div>
+<div class="row"><button class="sec" type="button" data-snap="demo">${L("電腦或沒有相機：示範模式（離線可玩）","No camera? Demo mode (works offline)")}</button></div>
+<h3>${L("3 分鐘操作說明","3-minute guide")}</h3><ol class="steps">
+<li><b>${L("彎腰抓拍","Bend-catch")}</b>：${L("首頁按「開始彎腰抓拍」，請旅伴對著剪影彎腰撿東西，AI 判定吻合就「抓到了！」並套上警告貼圖與音效。人臉在手機上自動模糊，畫面不錄影、不上傳。","On the home screen tap Start bend-catch. When a friend bends like the outline, AI shouts Caught! with a warning sticker and sound. Faces are blurred on the phone; nothing is recorded or uploaded.")}</li>
+<li><b>${L("你了貼圖相機","Sticker camera")}</b>：${L("抓拍畫面或任一照片，一鍵貼上標語、剪影、海龜特效，分享到 IG、FB、LINE。每張貼圖都附生態知識與數字。","Turn a catch or any photo into a sticker photo for IG, FB or LINE. Every slogan carries an ecology fact with numbers.")}</li>
+<li><b>${L("只看不拿任務","Look-don't-take tasks")}</b>：${L("拍到「蹲下觀察、雙手不碰」加分，答知識卡集點，兌換友善店家優惠（示範）。","Squatting to watch with hands off earns bonus points; quiz cards add more; redeem at partner shops (demo).")}</li>
+<li><b>${L("知識卡與地圖","Cards & map")}</b>：${L("36 張知識卡（中英文），每張標註出處與核對日期；景點地圖附保育須知。","36 cards in Chinese and English, each with source and check date; island map with rules.")}</li>
+<li><b>${L("政策回饋","Policy feedback")}</b>：${L("「更多 → 巡守隊匿名統計」示範只回傳次數、地點與時段，給巡守隊排旺季勤務。","More → Patrol dashboard shows how anonymous counts, places and hours could guide peak-season patrols.")}</li></ol>
+<h3>${L("對應提案","How it maps to the proposal")}</h3><ul>
+<li>${L("不敢盜捕：彎腰抓拍遊戲（姿態辨識＋剪影圖層）","Deterrence: bend-catch game (pose AI + outline layer)")}</li>
+<li>${L("不想盜捕：貼圖背後的知識卡、正向任務與點數","Motivation: facts behind every sticker, positive tasks, points")}</li>
+<li>${L("拍行為不拍人：手機端人臉模糊、不設檢舉、不上傳","Behavior, not people: on-phone face blur, no reporting, no uploads")}</li>
+<li>${L("在地協力：友善店家標章、學生共創貼圖、巡守隊審訂（皆為示範）","Local partners: shop badge, student stickers, patrol review (all demos)")}</li></ul>
+<p class="note">${L("離線可玩：開過一次後即使沒有網路，示範模式、小遊戲、知識卡與地圖都能用；AI 模型下載過一次後，相機抓拍也能離線。","Offline: after one visit the demo, mini game, cards and map work without internet; after the AI downloads once, camera catch works offline too.")}</p>
+<div class="row"><a class="ghost btnlink" href="guide.html" target="_blank" rel="noopener">${L("開啟 1 頁操作說明（可列印）","Open the 1-page printable guide")}</a></div>`},
+ stats:{t:["巡守隊匿名統計（示範）","Patrol dashboard (demo)"],f:()=>{const d=demoStats(),s=SN0();return`<div class="panel warnp"><b>${L("示範資料","Demo data")}</b>：${L("下方「熱門地點」「時段」為示意數字，用來展示未來給巡守隊的報表長相，不是真實統計。","The places and hours below are illustrative numbers that show what a patrol report could look like. They are not real data.")}</div>
+<h3>${L("真實基準：2024 年巡守隊勸阻 291 次","Real baseline: 291 interventions in 2024")}</h3>${bars([[L("撿拾石頭貝殼","Rocks & shells"),159],[L("採集或騷擾生物","Collecting / harassing"),113],[L("釣魚","Fishing"),14],[L("破壞棲地","Habitat damage"),5]],L("次","times"))}
+<p class="note">${L("3～6 月旺季 153 次，4 月單月 52 次；通報 0 次，都以勸導處理。出處：海洋保育署 2025。","Peak season Mar–Jun: 153; April alone: 52; none reported, all solved by talking. Source: Ocean Conservation Administration 2025.")}</p>
+<h3>${L("示範：本季抓拍次數","Demo: catches this season")}</h3><p class="kpi"><b>${d.tot.toLocaleString()}</b> ${L("次（示範）","(demo)")}</p>
+<h3>${L("示範：熱門地點","Demo: top places")}</h3>${bars(d.sp,L("次","times"))}
+<h3>${L("示範：熱門時段","Demo: busiest hours")}</h3>${bars(d.hrs,L("次","times"))}
+<div class="panel"><b>${L("給巡守隊的建議（示範）","Suggestion for patrols (demo)")}</b><br>${L(`週末 15–18 時，${d.sp[0][0]}抓拍最多，建議旺季加派 1 名巡守員，並在入口立「你了拍照框」。`,`Weekends 15–18h at ${d.sp[0][0]} have the most catches: add one patrol member in peak season and set up a photo frame sign at the entrance.`)}</div>
+<h3>${L("會回傳什麼、不會回傳什麼","What would be sent, and what never is")}</h3><ul><li>${L("只回傳：抓拍次數、景點（以 QR 立牌區分）、時段（3 小時一格）","Only: catch counts, place (by QR sign), 3-hour time slot")}</li><li>${L("不回傳：照片、影像、人臉、位置座標、裝置或帳號","Never: photos, video, faces, GPS, device or account")}</li><li>${L("目前上線版只計算「開啟、完成、抓拍」等總次數，不含地點時段；可在「更多」關閉","The live version only counts totals such as opens and catches, without place or time; you can turn it off in More")}</li></ul>
+<h3>${L("你這台手機的紀錄（只存在本機）","This phone's own record (stored locally only)")}</h3><p>${L(`相機抓拍 ${s.c} 次・示範模式玩 ${s.d} 次、抓到 ${s.dc} 次`,`Camera catches ${s.c} · demo played ${s.d} times, ${s.dc} caught`)}</p>`}},
+ kids:{t:["學生貼圖專區（示範）","Student stickers (demo)"],f:()=>`<div class="panel warnp"><b>${L("示範","Demo")}</b>：${L("以下為示範作品，正式推動後會換成琉球國中小學生在海洋教育課設計的貼圖，並標示作者班級。","These are sample designs. Once launched they'll be replaced by stickers designed by Liuqiu elementary and junior-high students in ocean classes, credited by class.")}</div>
+<div class="kidg">${STK.filter(s=>s.kid).map(s=>`<figure><div class="kidst">${s.t.replace("\n","<br>")}</div><figcaption>${L("示範作品・在地共創","Sample · co-created")}</figcaption></figure>`).join("")}</div>
+<h3>${L("怎麼運作","How it works")}</h3><ol class="steps"><li>${L("海洋教育課：到潮間帶觀察，畫下「為什麼不能撿」","Ocean class: observe tide pools, draw why not to take")}</li><li>${L("巡守隊審訂內容正確，蓋上「巡守隊審訂」標章","Patrol team checks facts and adds the review badge")}</li><li>${L("上架到貼圖相機「在地共創」分類，每季更新","Published in the sticker camera's Local tier, refreshed each season")}</li></ol>
+<p class="note">${L("這些貼圖現在就能在貼圖相機的「在地共創（示範）」分類使用，放上照片可得 5 點。","You can already use them in the sticker camera's Local (demo) tier for 5 points.")}</p>`}};
+Object.entries(PG2).forEach(([k,v])=>{PAGES[k]={t:v.t,get zh(){return v.f()},get en(){return v.f()}}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b){openPage(b.dataset.page)}});
+
 /* --- 起始分頁（網址 #map、#know…）與首次引導 --- */
 {const t0=location.hash.slice(1),tab=TABS.includes(t0)?t0:"cam";history.replaceState(tab==="cam"?{tab,cam:"start"}:{tab},"",tab==="cam"&&!t0?location.pathname+location.search:"#"+tab);curTab="";setTab(tab)}
+{const h=H0;if(h==="snap"||h==="demo"){S.onb=1;save();setTimeout(()=>window.__snap(h==="demo"?"demo":""),300)}else if(h==="judge"||h==="stats"||h==="kids"){S.onb=1;save();setTimeout(()=>openPage(h),300)}}
 if(!S.onb)setTimeout(()=>window.__onb(),window.matchMedia("(display-mode: standalone)").matches?900:250);
 
 /* --- English 介面：依對照表翻譯介面文字（知識卡、景點與標語內容維持中文） --- */
@@ -2352,7 +2707,7 @@ if(window.__lang==="en"){
  const walk=root=>{if(root.nodeType===3){trText(root);return}if(root.nodeType!==1)return;trEl(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){n.nodeType===3?trText(n):trEl(n)}};
  walk(document.body);
  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==="characterData")trText(m.target);else if(m.type==="attributes")trEl(m.target);else m.addedNodes.forEach(walk)})).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","placeholder","alt","title"]});
- document.querySelectorAll("#v-know>.mute:first-of-type,#v-map>.mute").forEach(p=>{const s=document.createElement("p");s.className="note";s.textContent="Card and map content is in Chinese for now.";p.after(s)})}
+ document.querySelectorAll("#v-map>.mute").forEach(p=>{const s=document.createElement("p");s.className="note";s.textContent="Map content is in Chinese for now.";p.after(s)})}
 /* --- 啟動畫面淡出 --- */
 {const off=()=>$("#splash").classList.add("off");if(document.readyState==="complete")setTimeout(off,350);else addEventListener("load",()=>setTimeout(off,350));setTimeout(off,2200)}
 

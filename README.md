@@ -2,14 +2,17 @@
 
 「只看不拿」貼圖相機網頁 App（海洋保護區經營管理創意提案競賽展示用）。照片與 AI 辨識全部在手機瀏覽器內執行，不會上傳。
 
-網址：https://ludwigshih.github.io/liuqiu-app/　版本：1.1.1（2026-12-10）
+網址：https://ludwigshih.github.io/liuqiu-app/　版本：1.3.0（2026-12-10）
 
 - `index.html`：App 本體（含中英介面、隱私權政策、關於、授權頁）
 - `sw.js`：離線快取（App 本體預先快取；字型與 AI 模型用到才快取）
 - `mp/`：MediaPipe 姿態與人臉辨識（Apache-2.0），選照片後才載入
 - `manifest.webmanifest`、`icon-*.png`、`favicon.*`：加到主畫面用
 - `og-image.jpg`：社群分享預覽圖
+- `guide.html`：評審用 1 頁操作說明（含 QR Code，可列印）
 - `IMPROVEMENTS.md`：商品化改善清單與驗證紀錄
+
+捷徑網址：`#snap` 直接進彎腰抓拍、`#demo` 免相機示範模式、`#judge` 評審導覽、`#stats` 巡守隊統計示範、`#kids` 學生貼圖專區示範。
 
 發新版時請同步修改 `index.html` 裡的 `APP.ver` 與 `sw.js` 的 `VER`，使用者就會看到「有新版本」提示。
 匿名統計：https://countapi.mileshilliard.com/api/v1/get/liuqiu-app-open （另有 open_app、photo、done、share、quiz、install 等）
