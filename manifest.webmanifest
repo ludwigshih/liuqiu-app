@@ -1,15 +1,26 @@
 {
-  "name": "小琉球你了！",
+  "id": "./",
+  "name": "小琉球你了！只看不拿貼圖相機",
   "short_name": "小琉球你了",
-  "description": "只看不拿貼圖相機：拍照、貼標語、集點、知識卡",
+  "description": "小琉球「只看不拿」貼圖相機：拍照貼標語、AI 抓拍、集點兌換、景點地圖與海洋知識卡。照片只在手機處理，不上傳。",
   "lang": "zh-Hant",
-  "start_url": "./",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0b1446",
   "theme_color": "#0b1446",
+  "categories": ["travel", "education", "photo"],
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "景點地圖", "short_name": "地圖", "url": "./#map", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "知識卡", "short_name": "知識卡", "url": "./#know", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
   ]
 }
