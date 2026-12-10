@@ -1450,7 +1450,7 @@ window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: 
 {
 const $=s=>document.querySelector(s);
 const H0=location.hash.slice(1);
-const APP={ver:"1.4.0",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.4.1",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家",k:0},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？",k:0},
@@ -2145,7 +2145,8 @@ const BSRC={
  k:["公視《我們的島》（2026）〈為陸蟹讓路：小琉球陸蟹的消逝與守護〉","https://news.pts.org.tw/article/797953"],
  g:["綠色和平（2023）〈公民科學家參與海洋生態調查〉","https://www.greenpeace.org/taiwan/update/37752/"],
  b:["TVBS（2023）〈保育觀光怎平衡？在地業者：需加深遊客環保觀念〉","https://news.tvbs.com.tw/esg/2280921"],
- v:["葉子的沙龍（2018）〈曙光乍現：水芫花〉","https://vocus.cc/article/5aa3631afd89780001409a53"]};
+ v:["葉子的沙龍（2018）〈曙光乍現：水芫花〉","https://vocus.cc/article/5aa3631afd89780001409a53"],
+ x:["寄居蟹、潮池小魚依一般生物常識列出（這兩個景點沒有查到專屬調查紀錄）",""]};
 const BIO={
  turtle:["綠蠵龜","Green sea turtle","no","turtle","保育類，摸、追都算騷擾，最高可罰 30 萬","Protected. Touching or chasing is harassment, fines up to NT$300,000","ps"],
  coral:["珊瑚","Coral","no","coral","活珊瑚一碰就受傷；死珊瑚也不能帶出潮間帶","Living coral is hurt by a touch; dead coral can't leave the tide flat either","eb"],
@@ -2164,13 +2165,16 @@ const BIO={
  cowrie:["寶螺","Cowrie","look","cowrie","殼很漂亮也不帶走，裡面可能有住戶","Pretty shells stay. Someone may live inside","ec"],
  crab:["螃蟹","Crabs","look","crab","只看不抓，別擋住牠回石縫的路","Look, don't catch. Leave its way home clear","e"],
  lcrab:["紫地蟹（陸蟹）","Purple land crab","look","lcrab","5–9 月夜裡過馬路去海邊，騎車放慢讓牠過","May–Sep nights they cross roads to the sea. Ride slowly","tk"],
+ brittle:["陽燧足","Brittle star","look","brittle","腕很細，一拉就斷，蹲下來看就好","Thin arms snap off if pulled. Just crouch and look","e"],
+ hermit:["寄居蟹","Hermit crab","look","hermit","空殼是牠未來的家，螺殼都留在原地","Empty shells are its future homes. Leave them all","x"],
+ poolfish:["壺穴小魚","Rock-pool fish","look","fish","壺穴是小魚的泳池，只看不撈","Rock pools are their pool. Look, don't scoop","x"],
  fish:["天竺鯛、角蝶魚","Cardinalfish, bannerfish","look","fish","潮池小魚只看不撈","Tide-pool fish: look, don't scoop","e"],
  damsel:["豆娘魚","Sergeant fish","look","damsel","岸邊淺水常見，不餵食","Common in the shallows. Don't feed","e"],
  seaweed:["海藻","Seaweed","ok","seaweed","海龜的食物，不拔不踩","Turtle food. Don't pull or trample","es"],
  pemphis:["水芫花","Pemphis","ok","pemphis","長在珊瑚礁岩上的海岸植物，看就好不摘","Coastal shrub on reef rock. Enjoy, don't pick","v"]};
 const SBIO={vase:["turtle","seaweed","damsel"],zhongao:["turtle"],baisha:["turtle"],duzi:["urchinL","clam","cuke","crab"],
- beauty:["turtle","scorpG","coco","lcrab","turban"],geban:["clam","urchinS"],shanfu:["turtle","coral","cone","scorpS","moray","clam","cukeW","turban","cowrie"],
- pig:["lcrab"],sunset:["lcrab"],yucheng:["scorpM","clam","fish"],houshi:["pemphis"],lobster:["coral"],dafu:["turtle","seaweed"]};
+ beauty:["turtle","scorpG","coco","lcrab","hermit","turban"],geban:["clam","urchinS"],shanfu:["turtle","coral","cone","scorpS","moray","clam","cukeW","turban","cowrie"],
+ pig:["lcrab"],sunset:["lcrab"],yucheng:["scorpM","clam","brittle","fish"],houshi:["pemphis"],lobster:["coral","poolfish"],dafu:["turtle","seaweed"]};
 const BIC=(()=>{const o='stroke="#1d1d24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
  const crab=c=>`<g ${o}><path d="M-8 2l-7-4M-8 5l-8 1M-7 8l-6 5M8 2l7-4M8 5l8 1M7 8l6 5M-5-3l-6-6M5-3l6-6" fill="none"/><ellipse cy="3" rx="10" ry="7" fill="${c}"/><circle cx="-12" cy="-10" r="4.5" fill="${c}"/><circle cx="12" cy="-10" r="4.5" fill="${c}"/><circle cx="-3.5" cy="-3" r="1.6" fill="#1d1d24"/><circle cx="3.5" cy="-3" r="1.6" fill="#1d1d24"/></g>`;
  const fish=c=>`<g ${o}><path d="M8 0l8-7v14z" fill="${c}"/><ellipse cx="-2" rx="11" ry="7" fill="${c}"/><path d="M-1-6v12" stroke-width="1.6" fill="none"/><circle cx="-8" cy="-1.5" r="1.8" fill="#1d1d24"/></g>`;
@@ -2190,6 +2194,8 @@ const BIC=(()=>{const o='stroke="#1d1d24" stroke-width="2" stroke-linejoin="roun
  turban:`<circle r="12" fill="#b0855a" ${o}/><path d="M0 0a3 3 0 1 1 3 3a6 6 0 1 1-7-6a9 9 0 1 1 10 10" fill="none" stroke="#5e3f22" stroke-width="2"/>`,
  cowrie:`<ellipse rx="14" ry="9.5" fill="#f2c27a" ${o}/><g fill="#9b5f2b"><circle cx="-6" cy="-3" r="1.8"/><circle cx="0" cy="-5" r="1.6"/><circle cx="6" cy="-2" r="1.8"/><circle cx="-2" cy="2" r="1.5"/><circle cx="4" cy="4" r="1.4"/></g><ellipse cx="-4" cy="-5" rx="4" ry="1.6" fill="#fff" opacity=".6"/>`,
  crab:crab("#ff8a3c"),lcrab:crab("#8a4fc0"),
+ brittle:`<g fill="none" stroke-linecap="round">${[0,1,2,3,4].map(i=>`<path d="M0 0q4-6 2-11t3-6" transform="rotate(${i*72})" stroke="#1d1d24" stroke-width="5.5"/><path d="M0 0q4-6 2-11t3-6" transform="rotate(${i*72})" stroke="#c98bd6" stroke-width="2.8"/>`).join("")}</g><circle r="5.5" fill="#b06cc4" ${o}/>`,
+ hermit:`<g ${o}><path d="M-12 8l-5 4M-9 10l-3 5M-4 11l-1 5" fill="none"/><path d="M-8 4q-8-2-9 4" fill="none"/><ellipse cx="-12" cy="2" rx="4" ry="3" fill="#ff8a3c"/><circle cx="-9" cy="-5" r="2" fill="#fff"/><circle cx="-9" cy="-5" r="1" fill="#1d1d24" stroke="none"/><path d="M-9-3v4" fill="none"/><circle cx="4" cy="1" r="11" fill="#e9c48a"/></g><path d="M4 1a3 3 0 1 1 3 3a6 6 0 1 1-7-6a9 9 0 1 1 9 10" fill="none" stroke="#9b6a33" stroke-width="2"/>`,
  fish:fish("#ffd23f"),damsel:fish("#7fd0ff"),
  seaweed:`<g fill="none" stroke-linecap="round"><path d="M-6 15q-6-8 0-15t0-14M2 15q6-8 0-14t2-12M9 15q-3-6 2-11" stroke="#1d1d24" stroke-width="7"/><path d="M-6 15q-6-8 0-15t0-14M2 15q6-8 0-14t2-12M9 15q-3-6 2-11" stroke="#5cc46a" stroke-width="4"/></g>`,
  pemphis:`<ellipse cy="11" rx="15" ry="5" fill="#b9b2a4" ${o}/><g ${o}><circle cx="-6" cy="0" r="7" fill="#5a9a4e"/><circle cx="5" cy="-2" r="8" fill="#6cae5d"/><circle cx="0" cy="-8" r="6" fill="#7cbf6b"/></g><g fill="#fff"><circle cx="-6" cy="-2" r="1.6"/><circle cx="4" cy="-5" r="1.6"/><circle cx="7" cy="1" r="1.6"/><circle cx="0" cy="-10" r="1.4"/></g>`}})();
@@ -2205,7 +2211,7 @@ function bioHTML(s){const ks=SBIO[s.id]||[];
  return`<div class="bio"><h4>${L("可能遇到的生物","Wildlife you may meet")}</h4>
  <p class="bleg"><span class="no">${bioIcon("no","")}${L(BTX.no[0],BTX.no[1])}</span><span class="look">${bioIcon("look","")}${L(BTX.look[0],BTX.look[1])}</span><span class="ok">${bioIcon("ok","")}${L(BTX.ok[0],BTX.ok[1])}</span></p>
  <ul class="bgrid">${list.map(([k,b])=>`<li class="bt ${b[2]}">${bioIcon(b[2],b[3])}<div><b>${L(b[0],b[1])}</b><em>${L(BTX[b[2]][0],BTX[b[2]][1])}</em><span>${L(b[4],b[5])}</span></div></li>`).join("")}</ul>
- <p class="ksrc">${L("出處","Sources")}：${srcs.map(c=>`<a href="${BSRC[c][1]}" target="_blank" rel="noopener">${BSRC[c][0]}</a>`).join("；")}。${L("有毒、會咬人等提醒依一般生物常識。","Venom and bite warnings are general biology.")}</p></div>`}
+ <p class="ksrc">${L("出處","Sources")}：${srcs.map(c=>BSRC[c][1]?`<a href="${BSRC[c][1]}" target="_blank" rel="noopener">${BSRC[c][0]}</a>`:BSRC[c][0]).join("；")}。${L("有毒、會咬人等提醒依一般生物常識。","Venom and bite warnings are general biology.")}</p></div>`}
 $("#tips").innerHTML=TIPS.map(([h,b])=>`<li><b>${h}</b>${b}</li>`).join("");
 renderMap();
 document.querySelector('nav button[data-v="map"]').addEventListener("click",()=>requestAnimationFrame(()=>{if(!map._f){map._f=1;fitAspect();setVB()}swimKick()}));
