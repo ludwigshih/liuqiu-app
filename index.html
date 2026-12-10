@@ -918,6 +918,84 @@ html[data-skin="3"] .gsc b,html[data-skin="3"] .gsc0{font-family:"Press Start 2P
 .kidg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.kidg figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}
 .kidst{background:#d9f7c8;color:#24451a;border:3px solid #24451a;border-radius:18px;padding:12px 6px;font-weight:900;font-size:15px;line-height:1.35;transform:rotate(-2deg);font-family:Huninn,"Noto Sans TC",sans-serif;margin-bottom:4px}
 .bandopt{margin-top:10px}
+
+/* ---- v1.4 立體會動的景點地圖（跟小琉同畫風） ---- */
+#map{--sea1:#2a74d8;--sea2:#0f2c78;--wave:#8ff3ff;--ol:#10131f;--olw:3px;--sand1:#fff3c8;--sand2:#f0c873;--cliff:#b07440;--cliff2:#7a4a22;--grass1:#b6f5c4;--grass2:#3fbf7f;--grass3:#1f8a5c;--tree:#3fbf7f;--trunk:#8a5a2b;--cloud:#fff;--lbl:#0b1446;--lbs:#fff;--foam:#e8fbff}
+.mapwrap{background:#0f2c78}
+html[data-skin="1"] #map{--sea1:#f4f8ff;--sea2:#cfe0ff;--wave:#2453b0;--ol:#222;--olw:2.4px;--sand1:#fff8d2;--sand2:#ffe58a;--cliff:#e8bb8c;--cliff2:#c08e5c;--grass1:#e6f9ea;--grass2:#a8e2b8;--grass3:#79c48f;--tree:#9fdcae;--lbl:#24242c;--foam:#fff}
+html[data-skin="2"] #map{--sea1:#9ad9ff;--sea2:#3f9be8;--wave:#fff;--ol:#fff;--olw:4.5px;--sand1:#fff6cf;--sand2:#ffd75e;--cliff:#e09a52;--cliff2:#b56a2a;--grass1:#b9f3c5;--grass2:#4cc777;--grass3:#2a9a52;--tree:#3fbf6f;--lbl:#1c2245}
+html[data-skin="3"] #map{--sea1:#2b3470;--sea2:#13162b;--wave:#5fd6ff;--ol:#0b0d1c;--olw:3px;--sand1:#ffcd38;--sand2:#e0a520;--cliff:#a0602a;--cliff2:#6b3b14;--grass1:#5ce39a;--grass2:#3ddc84;--grass3:#1f9b56;--tree:#3ddc84;--lbl:#13162b;shape-rendering:crispEdges}
+html[data-skin="4"] #map{--sea1:#2550c9;--sea2:#2550c9;--wave:#f2eee3;--ol:#111;--olw:3px;--sand1:#f5c400;--sand2:#f5c400;--cliff:#cf3a1b;--cliff2:#cf3a1b;--grass1:#f2eee3;--grass2:#f2eee3;--grass3:#e8e4d8;--tree:#2a9d5c;--trunk:#111;--lbl:#111;--foam:#f2eee3}
+html[data-skin="5"] #map{--sea1:#e3f7ff;--sea2:#a9dff5;--wave:#fff;--ol:#b8406f;--olw:2.6px;--sand1:#fff6d8;--sand2:#ffe0a8;--cliff:#f8c8aa;--cliff2:#e09a80;--grass1:#d8f8e6;--grass2:#9fe0bf;--grass3:#74c9a0;--tree:#8fdcb4;--trunk:#c98a6a;--lbl:#4a2b3b;--foam:#fff}
+html[data-skin="1"] .mapwrap{background:#cfe0ff}html[data-skin="2"] .mapwrap{background:#3f9be8}html[data-skin="3"] .mapwrap{background:#13162b}html[data-skin="4"] .mapwrap{background:#2550c9}html[data-skin="5"] .mapwrap{background:#a9dff5}
+#map .m-ol{stroke:var(--ol);stroke-width:var(--olw);stroke-linejoin:round;stroke-linecap:round}
+#map .m-cl{fill:var(--cliff2)}#map .m-cl.m-ol{fill:var(--cliff2)}#map .m-cl.top{fill:var(--cliff)}
+#map .m-ish{fill:#000;opacity:.22}
+#map .m-foam{fill:none;stroke:var(--foam);stroke-width:7;stroke-dasharray:14 10;opacity:.85;animation:mFoam 7s linear infinite}
+#map .m-gr{stroke:var(--grass3);stroke-width:1.5}
+#map .m-hl{fill:#fff;opacity:.45;stroke:none}
+#map .m-gl{fill:#fff;opacity:.5}
+#map .m-tc{fill:var(--tree)}#map .m-tk{stroke:var(--trunk)!important;stroke-width:4!important}
+#map .m-tsh{fill:#000;opacity:.18}
+#map .m-tr{transform-box:fill-box;transform-origin:50% 100%;animation:mSway 3.6s ease-in-out infinite}
+#map .m-name{font:400 24px Huninn,"Noto Sans TC",sans-serif!important;fill:var(--grass3)!important;stroke:none!important;opacity:.55}
+#map text{fill:var(--lbl);stroke:var(--lbs)}
+#map .m-wv{fill:none;stroke:var(--wave);stroke-width:2.4;stroke-linecap:round;opacity:.55;animation:mWave 5s ease-in-out infinite}
+#map .m-spk{fill:var(--wave);animation:mTw 3.2s ease-in-out infinite}
+#map .m-ring path{fill:none;stroke:var(--wave);stroke-width:3;opacity:0}
+#map .m-ring{transform-origin:232px 262px;animation:mRing 6s ease-out infinite}
+#map .m-ring.r2{animation-delay:-3s}
+#map .m-cld{animation:mDrift 40s ease-in-out infinite;pointer-events:none}
+#map .m-cl2{fill:var(--cloud);opacity:.92}#map .m-csh{fill:#000;opacity:.1}
+#map .gs{fill:#000;opacity:.25;transform-box:fill-box;transform-origin:center;animation:mGs 2.8s ease-in-out infinite}
+#map .pb{animation:mBob 2.8s ease-in-out infinite}
+#map .pp{transform-box:fill-box;transform-origin:50% 100%}
+#map .pp.pop{animation:mPop .7s cubic-bezier(.3,1.7,.5,1)}
+#map .ring{fill:none;stroke:var(--wave);stroke-width:2.5;opacity:0}
+#map .pin.on .ring{stroke:#ffe45a;transform-box:fill-box;transform-origin:center;animation:mPulse 1.6s ease-out infinite}
+#map .pin.on .ph,#map .pin.on .phx{stroke:#ffe45a}
+#map .phx{display:none}
+html[data-skin="3"] #map .ph{display:none}html[data-skin="3"] #map .phx{display:inline}
+html[data-skin="3"] #map :is(.pb,.gs,.m-tr,.m-wv){animation-timing-function:steps(3)}
+html[data-skin="4"] #map :is(.m-hl,.m-gl,.m-ish){display:none}
+html[data-skin="1"] #mIsle{filter:url(#mWob)}
+#map .msw,#map .mboat{cursor:pointer}
+#map .msw .say{opacity:0;transition:opacity .2s;pointer-events:none}
+#map .msw.talk .say{opacity:1}
+#map .msw .say rect{fill:#fff}#map .msw .say text{font:400 13px Huninn,"Noto Sans TC",sans-serif;fill:#b8406f;stroke:none}
+#map .m-wake{fill:none;stroke:var(--foam);stroke-width:2.4;stroke-linecap:round;opacity:.8;animation:mWave 1.4s ease-in-out infinite}
+@keyframes mFoam{to{stroke-dashoffset:-96}}
+@keyframes mSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes mWave{0%,100%{transform:translateX(0);opacity:.25}50%{transform:translateX(6px);opacity:.7}}
+@keyframes mTw{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes mRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.16);opacity:0}}
+#map .m-ring path{opacity:.6}
+@keyframes mDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(40px)}}
+@keyframes mBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes mGs{0%,100%{transform:scale(1);opacity:.28}50%{transform:scale(.75);opacity:.16}}
+@keyframes mPop{0%{transform:scale(1)}35%{transform:scale(1.35,.8)}65%{transform:scale(.9,1.2) translateY(-6px)}100%{transform:scale(1)}}
+@keyframes mPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ html:not([data-motion]) #map .pb{animation:mBob 5s ease-in-out infinite!important}
+ html:not([data-motion]) #map .m-ring{animation:mRing 10s ease-out infinite!important}
+ html:not([data-motion]) #map .m-wv{animation:mWave 9s ease-in-out infinite!important}
+ html:not([data-motion]) #map .m-foam{animation:mFoam 16s linear infinite!important}
+ html:not([data-motion]) #map .pin.on .ring{animation:mPulse 2.6s ease-out infinite!important}}
+/* 景點生物 */
+.bio{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.bio h4{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.bleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin:2px 0 8px}
+.bleg span{display:inline-flex;align-items:center;gap:4px}.bleg svg{width:20px;height:20px}
+.bgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:600px){.bgrid{grid-template-columns:1fr 1fr}}
+.bt{display:flex;gap:8px;align-items:flex-start;background:var(--sea2);border-radius:14px;padding:8px}
+.bt>svg{flex:none;width:56px;height:56px}
+.bt b{display:block;font-size:15px;line-height:1.25;color:var(--ink)}
+.bt em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;border-radius:99px;padding:0 8px;margin:2px 0}
+.bt span{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+.bt.no{background:rgba(224,38,43,.1);box-shadow:inset 0 0 0 1.5px rgba(224,38,43,.45)}.bt.no em{background:#e0262b;color:#fff}
+.bt.look em{background:#f0a000;color:#2a1a00}.bt.ok em{background:#3aa65a;color:#fff}
+html:not([data-skin]) .bt span,html[data-skin="0"] .bt span{color:#cfe3ff}
 </style>
 <script>(function(){var d=document.documentElement,s={},o;try{s=JSON.parse(localStorage.getItem("xlq")||"{}")||{}}catch(e){}o=s.set||{};if(o.mo==="on"||o.mo==="off")d.dataset.motion=o.mo;window.__RM={get matches(){var m=d.dataset.motion;return m==="off"?true:m==="on"?false:matchMedia("(prefers-reduced-motion: reduce)").matches}};
 d.dataset.skin=+(s.style||0);var sk=+d.dataset.skin,ap=o.ap||"auto",dm=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
@@ -1148,7 +1226,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
     <svg id="map" role="img" aria-label="小琉球景點示意地圖"></svg>
     <div class="mz"><button id="zin" aria-label="放大">+</button><button id="zout" aria-label="縮小">−</button><button id="zre" aria-label="重設" style="font-size:14px">全島</button></div>
   </div>
-  <p class="legend">實心圓框：依公開座標標示。虛線圓框：依方位描述的大略位置（示意）。本圖為示意，不可用於導航。</p>
+  <p class="legend">實線標記：依公開座標標示。虛線標記：依方位描述的大略位置（示意）。點海上的小琉或交通船也有反應。本圖為示意，不可用於導航。</p>
   <div class="panel spot" id="spot" style="margin-top:12px"></div>
   <div class="panel" style="margin-top:12px">
     <h2 style="font-size:24px">讓小琉球玩得更好的建議</h2>
@@ -1219,7 +1297,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 </div></div>
 <div class="modal" id="srcModal" role="dialog" aria-modal="true" aria-labelledby="srcT"><div class="panel srcpanel">
   <h3 id="srcT">資料來源</h3>
-  <div class="srclist"><h3>知識卡</h3><ul><li><b>海龜數量、產卵季、觀察距離</b><br>TVBS 新聞（2023），引用海大程一駿研究、海保署空拍調查、鵬管處建議<br><a href="https://news.tvbs.com.tw/life/2280925" target="_blank" rel="noopener">news.tvbs.com.tw</a></li><li><b>冬季綠蠵龜產卵、夜間減少強光</b><br>聯合報（2026），海洋保育署說明<br><a href="https://udn.com/news/story/7470/9383284" target="_blank" rel="noopener">udn.com</a></li><li><b>潮間帶人數上限、保育費、休養期、夜觀紅光</b><br>風傳媒（2024），屏東縣政府公告<br><a href="https://www.storm.mg/lifestyle/5089851" target="_blank" rel="noopener">www.storm.mg</a></li><li><b>巡守隊勸阻統計</b><br>海洋保育署 2025 年發布之 2024 年琉球保育巡守報告</li><li><b>迎王祭典、燒王船、碧雲寺神轎</b><br>鏡週刊（2024）<br><a href="https://www.mirrormedia.mg/story/20240807tour002" target="_blank" rel="noopener">www.mirrormedia.mg</a></li><li><b>拉美島、1636 年事件、烏鬼洞</b><br>Wikipedia：Lamey Island Massacre<br><a href="https://en.wikipedia.org/wiki/Lamey_Island_Massacre" target="_blank" rel="noopener">en.wikipedia.org</a></li><li><b>面積、地質、氣候、船程</b><br>Wikipedia：Xiaoliuqiu<br><a href="https://en.wikipedia.org/wiki/Xiaoliuqiu" target="_blank" rel="noopener">en.wikipedia.org</a></li><li><b>鬼頭刀、飛魚卵、麻花捲、香腸</b><br>蕃薯藤旅遊（2026）<br><a href="https://travel.yam.com/article/134775" target="_blank" rel="noopener">travel.yam.com</a></li><li><b>夜間導覽生物、「廟多校長多船長多」</b><br>蕃薯藤旅遊<br><a href="https://travel.yam.com/article/116265" target="_blank" rel="noopener">travel.yam.com</a></li><li><b>遠洋漁船船長的故事</b><br>中央社（2018）<br><a href="https://www.cna.com.tw/news/aloc/201804300225.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>遊客人數、海底管線供水與限水</b><br>報導者（2022）<br><a href="https://www.twreporter.org/a/xiao-liuqiu-total-amount-control-issue" target="_blank" rel="noopener">www.twreporter.org</a></li><li><b>琉行杯環保杯共享</b><br>鏡週刊（2019）<br><a href="https://www.mirrormedia.mg/story/20190218edi018" target="_blank" rel="noopener">www.mirrormedia.mg</a></li><li><b>無塑低碳島、飲水機</b><br>公視新聞<br><a href="https://news.pts.org.tw/article/430378" target="_blank" rel="noopener">news.pts.org.tw</a></li><li><b>世界環境日淨灘</b><br>中央社（2024）<br><a href="https://www.cna.com.tw/news/aloc/202406050236.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>入島機車排氣定檢</b><br>中央社（2021）<br><a href="https://www.cna.com.tw/news/ahel/202112310128.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>電動機車數量與補助</b><br>ETtoday（2025）<br><a href="https://www.ettoday.net/news/20251127/3074326.htm" target="_blank" rel="noopener">www.ettoday.net</a></li></ul><h3>景點地圖</h3><ul><li><b>景點座標</b><br>維基百科條目（花瓶岩、美人洞、龍蝦洞）與 Mapcarta（烏鬼洞）；其餘依維基百科「琉球嶼」及旅遊網站方位描述示意</li><li><b>潮間帶管制</b><br>屏東縣政府公告（風傳媒報導）<br><a href="https://www.storm.mg/lifestyle/5089851" target="_blank" rel="noopener">www.storm.mg</a></li></ul><p class="note">資料整理日期：2026 年 12 月。數字以各來源發布當時為準；規定可能更新，出發前請查「屏東縣潮琉生態保育網」等官方公告。優惠店家為提案示意，尚無實際合作。</p></div>
+  <div class="srclist"><h3>知識卡</h3><ul><li><b>海龜數量、產卵季、觀察距離</b><br>TVBS 新聞（2023），引用海大程一駿研究、海保署空拍調查、鵬管處建議<br><a href="https://news.tvbs.com.tw/life/2280925" target="_blank" rel="noopener">news.tvbs.com.tw</a></li><li><b>冬季綠蠵龜產卵、夜間減少強光</b><br>聯合報（2026），海洋保育署說明<br><a href="https://udn.com/news/story/7470/9383284" target="_blank" rel="noopener">udn.com</a></li><li><b>潮間帶人數上限、保育費、休養期、夜觀紅光</b><br>風傳媒（2024），屏東縣政府公告<br><a href="https://www.storm.mg/lifestyle/5089851" target="_blank" rel="noopener">www.storm.mg</a></li><li><b>巡守隊勸阻統計</b><br>海洋保育署 2025 年發布之 2024 年琉球保育巡守報告</li><li><b>迎王祭典、燒王船、碧雲寺神轎</b><br>鏡週刊（2024）<br><a href="https://www.mirrormedia.mg/story/20240807tour002" target="_blank" rel="noopener">www.mirrormedia.mg</a></li><li><b>拉美島、1636 年事件、烏鬼洞</b><br>Wikipedia：Lamey Island Massacre<br><a href="https://en.wikipedia.org/wiki/Lamey_Island_Massacre" target="_blank" rel="noopener">en.wikipedia.org</a></li><li><b>面積、地質、氣候、船程</b><br>Wikipedia：Xiaoliuqiu<br><a href="https://en.wikipedia.org/wiki/Xiaoliuqiu" target="_blank" rel="noopener">en.wikipedia.org</a></li><li><b>鬼頭刀、飛魚卵、麻花捲、香腸</b><br>蕃薯藤旅遊（2026）<br><a href="https://travel.yam.com/article/134775" target="_blank" rel="noopener">travel.yam.com</a></li><li><b>夜間導覽生物、「廟多校長多船長多」</b><br>蕃薯藤旅遊<br><a href="https://travel.yam.com/article/116265" target="_blank" rel="noopener">travel.yam.com</a></li><li><b>遠洋漁船船長的故事</b><br>中央社（2018）<br><a href="https://www.cna.com.tw/news/aloc/201804300225.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>遊客人數、海底管線供水與限水</b><br>報導者（2022）<br><a href="https://www.twreporter.org/a/xiao-liuqiu-total-amount-control-issue" target="_blank" rel="noopener">www.twreporter.org</a></li><li><b>琉行杯環保杯共享</b><br>鏡週刊（2019）<br><a href="https://www.mirrormedia.mg/story/20190218edi018" target="_blank" rel="noopener">www.mirrormedia.mg</a></li><li><b>無塑低碳島、飲水機</b><br>公視新聞<br><a href="https://news.pts.org.tw/article/430378" target="_blank" rel="noopener">news.pts.org.tw</a></li><li><b>世界環境日淨灘</b><br>中央社（2024）<br><a href="https://www.cna.com.tw/news/aloc/202406050236.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>入島機車排氣定檢</b><br>中央社（2021）<br><a href="https://www.cna.com.tw/news/ahel/202112310128.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>電動機車數量與補助</b><br>ETtoday（2025）<br><a href="https://www.ettoday.net/news/20251127/3074326.htm" target="_blank" rel="noopener">www.ettoday.net</a></li></ul><h3>景點地圖</h3><ul><li><b>景點可能遇到的生物</b><br>張水鍇等（2021），環境資訊中心／中山大學：各潮間帶物種紀錄<br><a href="https://sdg.nsysu.edu.tw/static/file/311/1311/img/3807/731421631.pdf" target="_blank" rel="noopener">sdg.nsysu.edu.tw</a></li><li><b>騷擾海龜罰則</b><br>公視新聞（2020）<br><a href="https://news.pts.org.tw/article/491127" target="_blank" rel="noopener">news.pts.org.tw</a></li><li><b>海龜出沒地點、潮間帶生物</b><br>微笑台灣（2017）<br><a href="https://smiletaiwan.cw.com.tw/index.php/article/2915" target="_blank" rel="noopener">smiletaiwan.cw.com.tw</a></li><li><b>硨磲貝禁捕與罰則</b><br>中央社（2022）<br><a href="https://www.cna.com.tw/news/ahel/202207170161.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>美人洞陸蟹（紫地蟹、毛足特氏蟹、椰子蟹）</b><br>TVBS（2025）<br><a href="https://news.tvbs.com.tw/life/2993576" target="_blank" rel="noopener">news.tvbs.com.tw</a></li><li><b>陸蟹路殺熱點</b><br>公視《我們的島》（2026）<br><a href="https://news.pts.org.tw/article/797953" target="_blank" rel="noopener">news.pts.org.tw</a></li><li><b>杉福海域綠蠵龜</b><br>綠色和平（2023）<br><a href="https://www.greenpeace.org/taiwan/update/37752/" target="_blank" rel="noopener">www.greenpeace.org</a></li><li><b>死珊瑚不得帶出潮間帶</b><br>TVBS（2023）<br><a href="https://news.tvbs.com.tw/esg/2280921" target="_blank" rel="noopener">news.tvbs.com.tw</a></li><li><b>水芫花</b><br>葉子的沙龍（2018）<br><a href="https://vocus.cc/article/5aa3631afd89780001409a53" target="_blank" rel="noopener">vocus.cc</a></li><li><b>景點座標</b><br>維基百科條目（花瓶岩、美人洞、龍蝦洞）與 Mapcarta（烏鬼洞）；其餘依維基百科「琉球嶼」及旅遊網站方位描述示意</li><li><b>潮間帶管制</b><br>屏東縣政府公告（風傳媒報導）<br><a href="https://www.storm.mg/lifestyle/5089851" target="_blank" rel="noopener">www.storm.mg</a></li></ul><p class="note">資料整理日期：2026 年 12 月。數字以各來源發布當時為準；規定可能更新，出發前請查「屏東縣潮琉生態保育網」等官方公告。優惠店家為提案示意，尚無實際合作。</p></div>
   <button class="sec" id="srcX" style="width:100%">關閉</button>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1295,7 +1373,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 "這是示意兌換碼，提案展示用，店家無法實際使用。":"This is a demo code for the proposal and can't be used at shops.","好":"OK","關閉":"Close",
 "小琉球景點地圖":"Xiaoliuqiu map","拖曳移動、雙指或滾輪縮放，點圖示看介紹與保育須知。":"Drag to move, pinch or scroll to zoom, tap a pin for details and conservation tips.",
 "全部":"All","潮間帶":"Tide pools","洞穴岩石":"Caves & rocks","看海夕陽":"Sea views","港口":"Harbors","人文":"Culture","重設":"Reset","全島":"Island",
-"實心圓框：依公開座標標示。虛線圓框：依方位描述的大略位置（示意）。本圖為示意，不可用於導航。":"Solid ring: public coordinates. Dashed ring: approximate location from descriptions. Illustrative only, not for navigation.",
+"實線標記：依公開座標標示。虛線標記：依方位描述的大略位置（示意）。點海上的小琉或交通船也有反應。本圖為示意，不可用於導航。":"Solid pin: public coordinates. Dashed pin: approximate location. Tap Liu or the ferry at sea too. Illustrative only, not for navigation.",
 "讓小琉球玩得更好的建議":"Tips for a better trip","📚 資料來源與注意事項":"📚 Sources & notes","📚 資料來源":"📚 Sources",
 "保育須知":"Conservation rules","玩法建議":"How to enjoy","專屬標語":"Spot slogan","用專屬標語拍照":"Shoot with this slogan","用 Google 地圖導航":"Navigate with Google Maps","位置示意":"Approximate","依公開座標":"Public coordinates",
 "小琉球知識卡":"Liuqiu cards","三大類、12 種主題，答對每張可得 5 點。":"3 categories, 12 topics. Each correct answer earns 5 points.",
@@ -1372,7 +1450,7 @@ window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: 
 {
 const $=s=>document.querySelector(s);
 const H0=location.hash.slice(1);
-const APP={ver:"1.3.0",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.4.0",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家",k:0},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？",k:0},
@@ -1571,7 +1649,7 @@ const TABS=["cam","pts","map","know","more"];let curTab="cam";
 function setTab(v){if(!TABS.includes(v))v="cam";const ch=v!==curTab;curTab=v;
  document.querySelectorAll("nav button").forEach(x=>{const on=x.dataset.v===v;x.classList.toggle("on",on);on?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current")});
  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));if(ch)scrollTo(0,0);
- if(v==="map"&&!map._f)requestAnimationFrame(()=>{if(!map._f){map._f=1;fitAspect();setVB()}})}
+ if(v==="map"){requestAnimationFrame(()=>{if(!map._f){map._f=1;fitAspect();setVB()}});typeof swimKick==="function"&&swimKick()}}
 const curCam=()=>["start","edit","out"].find(k=>!$("#"+k).hidden)||"start";
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;
  if(v===curTab){scrollTo({top:0,behavior:"smooth"});return}
@@ -1952,21 +2030,80 @@ const GLY={tide:'<path d="M-6 1q3-3 6 0t6 0M-6 5q3-3 6 0t6 0" stroke="#fff" stro
  cult:'<path d="M-7-1 0-6l7 5M-5-1v6h10v-6" stroke="#fff" stroke-width="1.8" fill="none"/>'};
 const COL={tide:"#0098a8",cave:"#8a6d4b",view:"#ff8a3c",port:"#3f5f9e",cult:"#b0457a"};
 const map=$("#map"),VB0={x:-70,y:-30,w:580,h:530};let vb={...VB0},flt="all",cur=null,pendingSl=null;
+const ICX=232,ICY=262;
+const TREES=[[120.3640,22.3420],[120.3700,22.3480],[120.3770,22.3470],[120.3820,22.3410],[120.3800,22.3330],[120.3740,22.3290],[120.3660,22.3300],[120.3620,22.3360],[120.3720,22.3400],[120.3680,22.3370]];
 function renderMap(){
- const coast=COAST.map(([lo,la],i)=>(i?"L":"M")+MX(lo).toFixed(1)+" "+MY(la).toFixed(1)).join("")+"Z";
- map.innerHTML=`<defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".25"/></filter></defs>
- <path d="${coast}" fill="none" stroke="#8fdde3" stroke-width="40" stroke-linejoin="round" opacity=".55"/>
- <path d="${coast}" fill="none" stroke="#e6fbfb" stroke-width="14" stroke-linejoin="round" opacity=".8"/>
- <path d="${coast}" fill="#f6dfa6" stroke="#e2c27a" stroke-width="2" stroke-linejoin="round" filter="url(#sh)"/>
- <path d="${coast}" fill="#a9d18e" transform="translate(${MX(120.3725)} ${MY(22.3385)}) scale(.78) translate(${-MX(120.3725)} ${-MY(22.3385)})" opacity=".85"/>
- <text x="${MX(120.3705)}" y="${MY(22.3345)}" text-anchor="middle" style="font-size:22px;opacity:.35;stroke:none;fill:#2e5a2a">琉球嶼</text>
- <g id="pins">${SPOTS.map((s,i)=>`<g class="pin" data-i="${i}" style="cursor:pointer"><circle r="15" fill="transparent"/>
-  <circle r="11" fill="${COL[s.c]}" stroke="#fff" stroke-width="2.5" ${s.ap?'stroke-dasharray="4 2.5"':""}/>${GLY[s.c]}
-  <text x="${Math.abs(s.side)===2?0:s.side*15}" y="${s.side===2?-17:s.side===-2?27:4.5}" text-anchor="${Math.abs(s.side)===2?"middle":s.side>0?"start":"end"}">${s.n.replace(/（.*）/,"")}</text></g>`).join("")}</g>`;
- setVB()}
+ const P=s=>COAST.map(([lo,la],i)=>(i?"L":"M")+MX(lo).toFixed(1)+" "+MY(la).toFixed(1)).join("")+"Z",coast=P();
+ const gs=(id,a,b,r)=>`<radialGradient id="${id}" cx="40%" cy="35%" r="${r||"75%"}"><stop offset="0" style="stop-color:var(${a})"/><stop offset="1" style="stop-color:var(${b})"/></radialGradient>`;
+ const cliff=[16,13,10,7,4].map(d=>`<path d="${coast}" transform="translate(0 ${d})" class="m-cl${d===16?" m-ol":""}${d===4?" top":""}"/>`).join("");
+ const sc=`transform="translate(${ICX} ${ICY}) scale(.8) translate(${-ICX} ${-ICY})"`;
+ const trees=TREES.map(([lo,la],i)=>{const x=MX(lo).toFixed(0),y=MY(la).toFixed(0);return`<g transform="translate(${x} ${y})"><ellipse cx="3" cy="2" rx="9" ry="3.5" class="m-tsh"/><g class="m-tr" style="animation-delay:-${(i*.37).toFixed(2)}s"><path d="M0 2V-8" class="m-tk m-ol"/><circle cy="-13" r="${i%3?8:10}" class="m-tc m-ol"/><circle cx="-3" cy="-16" r="3" class="m-hl"/></g></g>`}).join("");
+ const spk=[[-40,40],[480,60],[-20,420],[470,380],[120,-10],[360,490],[30,250],[455,230]].map(([x,y],i)=>`<path class="m-spk" style="animation-delay:-${i*.6}s" transform="translate(${x} ${y})" d="M0-5L1.4-1.4 5 0 1.4 1.4 0 5-1.4 1.4-5 0-1.4-1.4z"/>`).join("");
+ const wv=[[-30,110],[440,140],[20,360],[430,300],[150,480],[300,20],[-50,220],[480,450],[90,30],[380,520]].map(([x,y],i)=>`<path class="m-wv" style="animation-delay:-${i*.8}s" transform="translate(${x} ${y})" d="M-12 0q6-6 12 0t12 0"/>`).join("");
+ const cloud=(x,y,s,i)=>`<g class="m-cld" style="animation-delay:-${i*7}s" transform="translate(${x} ${y}) scale(${s})"><path class="m-csh" transform="translate(16 38)" d="M-30 6a12 12 0 0 1 10-16a16 16 0 0 1 30-4a12 12 0 0 1 20 10a9 9 0 0 1-2 16h-52a9 9 0 0 1-6-6z"/><path class="m-cl2 m-ol" d="M-30 6a12 12 0 0 1 10-16a16 16 0 0 1 30-4a12 12 0 0 1 20 10a9 9 0 0 1-2 16h-52a9 9 0 0 1-6-6z"/></g>`;
+ map.innerHTML=`<defs>${gs("mSea","--sea1","--sea2","80%")}${gs("mSand","--sand1","--sand2")}${gs("mGrass","--grass1","--grass2")}${gs("mHill","--grass1","--grass3")}
+  <filter id="mWob"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+ <g id="mFar"><rect x="-1600" y="-1600" width="3800" height="3800" fill="url(#mSea)"/>${wv}${spk}</g>
+ <g class="m-ring"><path d="${coast}"/></g><g class="m-ring r2"><path d="${coast}"/></g>
+ <g id="mSwim"></g>
+ <g id="mIsle">
+  <path d="${coast}" transform="translate(12 26)" class="m-ish"/>
+  <path d="${coast}" class="m-foam" transform="translate(0 16)"/>
+  ${cliff}
+  <path d="${coast}" fill="url(#mSand)" class="m-ol"/>
+  <path d="${coast}" fill="url(#mGrass)" class="m-gr" ${sc}/>
+  <ellipse cx="${MX(120.3735)}" cy="${MY(22.3405)}" rx="46" ry="30" fill="url(#mHill)" class="m-ol m-hi"/>
+  <ellipse cx="${MX(120.3672)}" cy="${MY(22.3335)}" rx="30" ry="20" fill="url(#mHill)" class="m-ol m-hi"/>
+  <ellipse cx="${MX(120.3735)-14}" cy="${MY(22.3405)-12}" rx="14" ry="6" class="m-hl"/>
+  ${trees}
+  <text x="${MX(120.3705)}" y="${MY(22.3365)}" text-anchor="middle" class="m-name">琉球嶼</text></g>
+ <g id="pins">${SPOTS.map((s,i)=>`<g class="pin" data-i="${i}" style="cursor:pointer"><ellipse class="gs" cy="1" rx="8" ry="3"/><ellipse class="ring" rx="12" ry="5"/>
+  <g class="pb" style="animation-delay:-${(i*.41%2.8).toFixed(2)}s"><g class="pp"><circle cy="-20" r="20" fill="transparent"/>
+  <path class="ph m-ol" d="M0 0C-4-8-13-13-13-23a13 13 0 1 1 26 0C13-13 4-8 0 0z" style="fill:${COL[s.c]}" ${s.ap?'stroke-dasharray="5 3"':""}/>
+  <rect class="phx m-ol" x="-13" y="-36" width="26" height="26" style="fill:${COL[s.c]}"/>
+  <ellipse class="m-gl" cx="-5" cy="-29" rx="4.5" ry="3"/><g transform="translate(0 -23)">${GLY[s.c]}</g>
+  <text x="${Math.abs(s.side)===2?0:s.side*16}" y="${s.side===2?-41:s.side===-2?16:-19}" text-anchor="${Math.abs(s.side)===2?"middle":s.side>0?"start":"end"}">${s.n.replace(/（.*）/,"")}</text></g></g></g>`).join("")}</g>
+ <g id="mNear">${cloud(40,90,1,0)}${cloud(400,250,.8,1)}${cloud(150,430,.9,2)}</g>`;
+ swimInit();setVB()}
 function setVB(){const k=vb.w/VB0.w;map.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+ const ox=vb.x+vb.w/2-(VB0.x+VB0.w/2),oy=vb.y+vb.h/2-(VB0.y+VB0.h/2);
+ $("#mFar")?.setAttribute("transform",`translate(${(ox*.35).toFixed(1)} ${(oy*.35).toFixed(1)})`);
+ $("#mNear")?.setAttribute("transform",`translate(${(-ox*.3).toFixed(1)} ${(-oy*.3).toFixed(1)})`);
+ SW.k=Math.max(.45,k);
  map.querySelectorAll(".pin").forEach(g=>{const s=SPOTS[g.dataset.i];g.style.display=flt==="all"||flt===s.c?"":"none";
-  g.setAttribute("transform",`translate(${MX(s.lon)} ${MY(s.lat)}) scale(${Math.max(.32,k)})`);g.style.opacity=cur&&cur!==s?.75:1})}
+  g.setAttribute("transform",`translate(${MX(s.lon)} ${MY(s.lat)}) scale(${Math.max(.32,k)})`);g.classList.toggle("on",cur===s);g.style.opacity=cur&&cur!==s?.8:1});
+ if(!SW.raf)swimDraw()}
+/* ---- 海上會動的：小琉（跟著畫風）、交通船 ---- */
+const SW={t:0,k:1,raf:0,last:0,hold:0,turtles:[],boat:null};
+const ORB=(sc)=>{const p=COAST.map(([lo,la])=>[ICX+(MX(lo)-ICX)*sc,ICY+(MY(la)-ICY)*sc]);const seg=[];let L=0;
+ for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push([a,b,L,l]);L+=l}
+ return u=>{u=((u%1)+1)%1*L;const s=seg.find(q=>u<=q[2]+q[3])||seg[seg.length-1],f=(u-s[2])/s[3];return[s[0][0]+(s[1][0]-s[0][0])*f,s[0][1]+(s[1][1]-s[0][1])*f]}};
+function mzClone(){const z=document.querySelector("#heroSvg .mz:not([hidden])");if(!z)return"";const c=z.cloneNode(true);c.removeAttribute("hidden");c.classList.remove("bob");
+ c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));c.querySelectorAll(".blush").forEach(e=>e.remove());const r=c.querySelector(".rx");if(r)r.setAttribute("class","rx");
+ let s=c.outerHTML;const df=map.querySelector("defs");new Set([...s.matchAll(/url\(#([\w-]+)\)/g)].map(m=>m[1])).forEach(id=>{const src=document.getElementById(id);if(src&&df&&!document.getElementById("m_"+id)){const d=src.cloneNode(true);d.id="m_"+id;df.appendChild(d)}});
+ return s.replace(/url\(#([\w-]+)\)/g,"url(#m_$1)")}
+function swimInit(){const g=$("#mSwim");if(!g)return;const m=mzClone();
+ SW.turtles=[{o:ORB(1.17),sp:1/95,u:.08,dir:1,s:.42},{o:ORB(1.32),sp:1/150,u:.58,dir:-1,s:.34}];
+ g.innerHTML=SW.turtles.map((t,i)=>`<g class="msw" data-t="${i}"><ellipse class="m-tsh" cx="2" cy="22" rx="16" ry="5"/><circle r="26" fill="transparent"/><g class="mzf"><g transform="scale(${t.s}) translate(-200 -125)">${m}</g></g>
+  <g class="say" transform="translate(0 -40)"><rect x="-58" y="-15" width="116" height="26" rx="13" class="m-ol"/><text text-anchor="middle" y="3">${L("拜託不要碰我～","Please, no touch!")}</text></g></g>`).join("")+
+ `<g class="mboat"><g class="mbw"><path class="m-wake" d="M30 10q12 4 26 0M34 16q10 3 20 0"/><path class="m-ol" d="M-28 0h56l-9 13h-40z" style="fill:#f4f4f4"/><path d="M-26 4h52" stroke="#e0473c" stroke-width="3"/>
+  <rect class="m-ol" x="-16" y="-12" width="28" height="12" rx="3" style="fill:#fff"/><g fill="#5fb8ff"><rect x="-12" y="-9" width="5" height="5" rx="1"/><rect x="-4" y="-9" width="5" height="5" rx="1"/><rect x="4" y="-9" width="5" height="5" rx="1"/></g><path class="m-ol" d="M2-12v-7h6v7" style="fill:#ff8a3c"/></g></g>`;
+ SW.boat={a:[MX(120.3768)+24,MY(22.3542)-34],b:[640,-150],T:46}}
+function swimDraw(){const off=document.documentElement.dataset.motion==="off",t=SW.t,k=SW.k;
+ map.querySelectorAll(".msw").forEach(g=>{const q=SW.turtles[g.dataset.t];if(!q)return;const u=q.u+(off?0:t*q.sp*q.dir),[x,y]=q.o(u),[x2]=q.o(u+.004*q.dir);
+  const bob=off?0:Math.sin(t*1.7+q.u*9)*2,sy=g.querySelector(".say");if(sy)sy.setAttribute("transform",x>vb.x+vb.w*.55?"translate(-44 -40)":x<vb.x+vb.w*.3?"translate(44 -40)":"translate(0 -40)");g.setAttribute("transform",`translate(${x.toFixed(1)} ${(y+bob).toFixed(1)}) scale(${k.toFixed(3)})`);
+  g.querySelector(".mzf").setAttribute("transform",x2<x?"scale(-1 1)":"")});
+ const B=SW.boat;if(B){let f=off?0:(t%(B.T*2))/B.T,back=f>1;if(back)f=2-f;const e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2,x=B.a[0]+(B.b[0]-B.a[0])*e,y=B.a[1]+(B.b[1]-B.a[1])*e;
+  const g=map.querySelector(".mboat");if(g){g.setAttribute("transform",`translate(${x.toFixed(1)} ${(y+(off?0:Math.sin(t*2)*1.5)).toFixed(1)}) scale(${(k*.9).toFixed(3)})`);
+  g.querySelector(".mbw").setAttribute("transform",`scale(${back?-1:1} 1) rotate(${off?0:(Math.sin(t*1.6)*3).toFixed(1)})`)}}}
+function swimLoop(ts){SW.raf=0;const vis=$("#v-map").classList.contains("on")&&!document.hidden,off=document.documentElement.dataset.motion==="off";if(!vis||off){SW.last=0;swimDraw();return}
+ const dt=SW.last?Math.min(.1,(ts-SW.last)/1000):0;SW.last=ts;if(!SW.hold)SW.t+=dt*(window.__RM.matches?.4:1);if(dt||!SW.t)swimDraw();
+ SW.raf=requestAnimationFrame(t2=>{SW.raf=requestAnimationFrame(swimLoop)})}
+const swimKick=()=>{if(!SW.raf){SW.last=0;SW.raf=requestAnimationFrame(swimLoop)}};
+document.addEventListener("visibilitychange",swimKick);
+new MutationObserver(()=>{swimInit();swimDraw();swimKick()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-skin","data-motion"]});
+function swimTap(g){const r=g.querySelector(".rx");g.classList.add("talk");if(r)r.setAttribute("class","rx praying");SW.hold=1;swimDraw();
+ clearTimeout(g._t);g._t=setTimeout(()=>{g.classList.remove("talk");if(r)r.setAttribute("class","rx");SW.hold=0},2400)}
 function fitAspect(){const r=map.clientWidth/map.clientHeight||1;const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;if(vb.w/vb.h<r)vb.w=vb.h*r;else vb.h=vb.w/r;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2}
 function zoom(f,cx,cy){const nw=Math.min(900,Math.max(60,vb.w*f)),k=nw/vb.w;cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;
  vb={x:cx-(cx-vb.x)*k,y:cy-(cy-vb.y)*k,w:nw,h:vb.h*k};setVB()}
@@ -1977,7 +2114,7 @@ map.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=
  if(ptrs.size===1){const dx=(e.clientX-p.x)/r.width*vb.w,dy=(e.clientY-p.y)/r.height*vb.h;vb.x-=dx;vb.y-=dy;moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});setVB()}
  else{const o=[...ptrs.values()];const d0=Math.hypot(o[0].x-o[1].x,o[0].y-o[1].y);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const n=[...ptrs.values()];
   const d1=Math.hypot(n[0].x-n[1].x,n[0].y-n[1].y);const [cx,cy]=toMap((n[0].x+n[1].x)/2,(n[0].y+n[1].y)/2);if(d0&&d1)zoom(d0/d1,cx,cy);moved=99;pinch=1}});
-const pend=e=>{ptrs.delete(e.pointerId);if(!ptrs.size){if(moved<8&&!pinch){const g=document.elementFromPoint(e.clientX,e.clientY)?.closest(".pin");if(g)pick(+g.dataset.i)}pinch=0}};
+const pend=e=>{ptrs.delete(e.pointerId);if(!ptrs.size){if(moved<8&&!pinch){const el=document.elementFromPoint(e.clientX,e.clientY),g=el?.closest(".pin"),w=el?.closest(".msw");if(g)pick(+g.dataset.i);else if(w)swimTap(w);else if(el?.closest(".mboat"))toast(L("交通船：靠近海龜請減速慢行","Ferry: slow down near turtles"))}pinch=0}};
 map.addEventListener("pointerup",pend);map.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId)});
 map.addEventListener("wheel",e=>{e.preventDefault();const [cx,cy]=toMap(e.clientX,e.clientY);zoom(e.deltaY>0?1.15:1/1.15,cx,cy)},{passive:false});
 $("#zin").onclick=()=>zoom(1/1.4);$("#zout").onclick=()=>zoom(1.4);$("#zre").onclick=()=>{vb={...VB0};fitAspect();setVB()};
@@ -1987,8 +2124,10 @@ const NAVQ={shanfu:"杉福生態廊道",light:"琉球嶼燈塔",houshi:"厚石�
 function navUrl(s){const d=s.ap?(NAVQ[s.id]||s.n.replace(/（.*）/,""))+" 小琉球":`${s.lat},${s.lon}`;
  return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(d)}
 function pick(i){const s=SPOTS[i];cur=s;setVB();
+ {const pp=map.querySelector(`.pin[data-i="${i}"] .pp`);if(pp){pp.classList.remove("pop");void pp.getBoundingClientRect();pp.classList.add("pop")}}
  $("#spot").innerHTML=`<h3>${s.n}</h3><span class="tag">${CAT[s.c]}</span><span class="tag ${s.ap?"approx":""}">${s.ap?"位置示意":"依公開座標"}</span>
  <p>${s.d}</p><dl><dt>保育須知</dt><dd>${s.r}</dd><dt>玩法建議</dt><dd>${s.t}</dd><dt>專屬標語</dt><dd>「${s.sl.replace("/","，")}」</dd></dl>
+ ${bioHTML(s)}
  <button class="big" id="useSl" style="margin-top:12px">用專屬標語拍照</button>
  <a class="big nav" href="${navUrl(s)}" target="_blank" rel="noopener">用 Google 地圖導航</a>
  <p class="note" style="text-align:center">${s.ap?"以景點名稱搜尋，":"依公開座標導航，"}依 Google 地圖搜尋結果為準。</p><p class="ksrc">資料整理 ${APP.updated.slice(0,7)}・規定可能變動，出發前請以官方公告為準</p>`;
@@ -1996,9 +2135,80 @@ function pick(i){const s=SPOTS[i];cur=s;setVB();
   if(base&&!$("#edit").hidden){addPending()}else{show("start");toast("拍一張照片，專屬標語會自動貼上")}};
  $("#spot").scrollIntoView({behavior:"smooth",block:"nearest"})}
 function addPending(){if(!pendingSl||!base)return;sel={type:"txt",t:pendingSl,g:"top",x:cv.width/2,y:cv.height*.2,s:1,r:-.04};items.push(sel);pendingSl=null;draw();toast("已貼上景點專屬標語（上上之選）")}
+/* ---- 景點可能遇到的生物：no＝不能碰（禁止符號）、look＝只看不抓、ok＝可以看・不採摘 ---- */
+const BSRC={
+ e:["張水鍇等（2021）〈氣候異常重傷小琉球脆弱潮間帶〉，環境資訊中心／中山大學","https://sdg.nsysu.edu.tw/static/file/311/1311/img/3807/731421631.pdf"],
+ p:["公視新聞（2020）〈今年已 9 遊客騷擾海龜送辦 最高可罰 30 萬〉","https://news.pts.org.tw/article/491127"],
+ s:["微笑台灣（2017）〈海龜像個大明星 潮間帶絕無冷場〉","https://smiletaiwan.cw.com.tw/index.php/article/2915"],
+ c:["中央社（2022）〈小琉球硨磲貝遭亂挖丟棄 違反禁捕令最重可罰 15 萬元〉","https://www.cna.com.tw/news/ahel/202207170161.aspx"],
+ t:["TVBS（2025）〈小琉球設立美人洞徒步區 守護陸蟹降海釋幼〉","https://news.tvbs.com.tw/life/2993576"],
+ k:["公視《我們的島》（2026）〈為陸蟹讓路：小琉球陸蟹的消逝與守護〉","https://news.pts.org.tw/article/797953"],
+ g:["綠色和平（2023）〈公民科學家參與海洋生態調查〉","https://www.greenpeace.org/taiwan/update/37752/"],
+ b:["TVBS（2023）〈保育觀光怎平衡？在地業者：需加深遊客環保觀念〉","https://news.tvbs.com.tw/esg/2280921"],
+ v:["葉子的沙龍（2018）〈曙光乍現：水芫花〉","https://vocus.cc/article/5aa3631afd89780001409a53"]};
+const BIO={
+ turtle:["綠蠵龜","Green sea turtle","no","turtle","保育類，摸、追都算騷擾，最高可罰 30 萬","Protected. Touching or chasing is harassment, fines up to NT$300,000","ps"],
+ coral:["珊瑚","Coral","no","coral","活珊瑚一碰就受傷；死珊瑚也不能帶出潮間帶","Living coral is hurt by a touch; dead coral can't leave the tide flat either","eb"],
+ urchinL:["梅氏長海膽","Long-spined sea urchin","no","urchinL","長刺會刺進手腳，蹲遠一點看","Long spines pierce hands and feet. Look from a step back","es"],
+ cone:["芋螺","Cone snail","no","cone","有毒的螺，會用毒針刺人，千萬別撿","Venomous snail that can sting. Never pick it up","e"],
+ scorpS:["石狗公（鮋類）","Scorpionfish","no","scorp","背鰭硬棘有毒，躲在石縫裡像石頭","Venomous dorsal spines; it looks like a rock in cracks","e"],
+ scorpG:["關島小鮋","Guam scorpionfish","no","scorp","鮋類，背鰭硬棘有毒，手別伸進石縫","A scorpionfish with venomous spines. Keep hands out of cracks","e"],
+ scorpM:["莫三比克圓鱗鮋","Mozambique scorpionfish","no","scorp","鮋類，背鰭硬棘有毒，看到別伸手","A scorpionfish with venomous spines. Don't reach for it","e"],
+ moray:["裸胸鯙（錢鰻）","Moray eel","no","moray","躲在石縫會咬人，手不要伸進洞裡","Hides in cracks and bites. Keep hands out of holes","e"],
+ clam:["硨磲貝","Giant clam","no","clam","禁止採捕，違者可罰 3–15 萬","Collecting banned, fines NT$30,000–150,000","ec"],
+ coco:["椰子蟹","Coconut crab","no","coco","大螯力氣很大會夾傷人，看到請讓路","Huge claws can injure. Give it the right of way","t"],
+ cuke:["海參（黑海參）","Sea cucumber","look","cuke","蹲下來看就好，抓起來牠會緊張受傷","Crouch and look. Lifting it stresses and hurts it","es"],
+ cukeW:["蚓參","Worm sea cucumber","look","cukeW","身體細長很脆弱，只看不拉","Long, fragile body. Look, don't pull","e"],
+ urchinS:["口鰓海膽、馬糞海膽","Short-spined urchins","look","urchinS","翻石頭看完，記得照原樣放回","If you turn a rock to look, put it back exactly","e"],
+ turban:["蠑螺","Turban snail","look","turban","活的螺不撿；保育示範區禁止採集","Living snails stay. Collecting is banned in the reserve","ec"],
+ cowrie:["寶螺","Cowrie","look","cowrie","殼很漂亮也不帶走，裡面可能有住戶","Pretty shells stay. Someone may live inside","ec"],
+ crab:["螃蟹","Crabs","look","crab","只看不抓，別擋住牠回石縫的路","Look, don't catch. Leave its way home clear","e"],
+ lcrab:["紫地蟹（陸蟹）","Purple land crab","look","lcrab","5–9 月夜裡過馬路去海邊，騎車放慢讓牠過","May–Sep nights they cross roads to the sea. Ride slowly","tk"],
+ fish:["天竺鯛、角蝶魚","Cardinalfish, bannerfish","look","fish","潮池小魚只看不撈","Tide-pool fish: look, don't scoop","e"],
+ damsel:["豆娘魚","Sergeant fish","look","damsel","岸邊淺水常見，不餵食","Common in the shallows. Don't feed","e"],
+ seaweed:["海藻","Seaweed","ok","seaweed","海龜的食物，不拔不踩","Turtle food. Don't pull or trample","es"],
+ pemphis:["水芫花","Pemphis","ok","pemphis","長在珊瑚礁岩上的海岸植物，看就好不摘","Coastal shrub on reef rock. Enjoy, don't pick","v"]};
+const SBIO={vase:["turtle","seaweed","damsel"],zhongao:["turtle"],baisha:["turtle"],duzi:["urchinL","clam","cuke","crab"],
+ beauty:["turtle","scorpG","coco","lcrab","turban"],geban:["clam","urchinS"],shanfu:["turtle","coral","cone","scorpS","moray","clam","cukeW","turban","cowrie"],
+ pig:["lcrab"],sunset:["lcrab"],yucheng:["scorpM","clam","fish"],houshi:["pemphis"],lobster:["coral"],dafu:["turtle","seaweed"]};
+const BIC=(()=>{const o='stroke="#1d1d24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+ const crab=c=>`<g ${o}><path d="M-8 2l-7-4M-8 5l-8 1M-7 8l-6 5M8 2l7-4M8 5l8 1M7 8l6 5M-5-3l-6-6M5-3l6-6" fill="none"/><ellipse cy="3" rx="10" ry="7" fill="${c}"/><circle cx="-12" cy="-10" r="4.5" fill="${c}"/><circle cx="12" cy="-10" r="4.5" fill="${c}"/><circle cx="-3.5" cy="-3" r="1.6" fill="#1d1d24"/><circle cx="3.5" cy="-3" r="1.6" fill="#1d1d24"/></g>`;
+ const fish=c=>`<g ${o}><path d="M8 0l8-7v14z" fill="${c}"/><ellipse cx="-2" rx="11" ry="7" fill="${c}"/><path d="M-1-6v12" stroke-width="1.6" fill="none"/><circle cx="-8" cy="-1.5" r="1.8" fill="#1d1d24"/></g>`;
+ const urch=(r,R,n,c,b,w)=>`<g stroke="${b}" stroke-width="${w}" stroke-linecap="round">${[...Array(n)].map((_,i)=>{const a=i/n*6.283;return`<path d="M${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}L${(Math.cos(a)*R).toFixed(1)} ${(Math.sin(a)*R).toFixed(1)}"/>`}).join("")}</g><circle r="${r}" fill="${c}" ${o}/>`;
+ return{
+ turtle:`<g ${o}><ellipse cx="-11" cy="-5" rx="7" ry="3.2" transform="rotate(-30 -11 -5)" fill="#9fe6b2"/><ellipse cx="11" cy="-5" rx="7" ry="3.2" transform="rotate(30 11 -5)" fill="#9fe6b2"/><ellipse cx="-7" cy="10" rx="4" ry="2.6" transform="rotate(35 -7 10)" fill="#9fe6b2"/><ellipse cx="7" cy="10" rx="4" ry="2.6" transform="rotate(-35 7 10)" fill="#9fe6b2"/><circle cy="-14" r="5.5" fill="#b8f0c6"/><ellipse cy="1" rx="10" ry="11.5" fill="#3fbf7f"/><path d="M0-5l5 3v6l-5 3-5-3v-6z" fill="none" stroke="#16704a" stroke-width="1.6"/><circle cx="-2.2" cy="-15" r="1.2" fill="#1d1d24" stroke="none"/><circle cx="2.2" cy="-15" r="1.2" fill="#1d1d24" stroke="none"/></g>`,
+ coral:`<ellipse cy="14" rx="13" ry="3.5" fill="#c9b89a" ${o}/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 14V2M0 6L-8-4V-12M-8-4l-5-4M0 2l7-8v-8M7-6l5-3M0 9l-5-5" stroke="#1d1d24" stroke-width="8"/><path d="M0 14V2M0 6L-8-4V-12M-8-4l-5-4M0 2l7-8v-8M7-6l5-3M0 9l-5-5" stroke="#ff8f7a" stroke-width="4.5"/></g>`,
+ urchinL:urch(6.5,16,16,"#3a3150","#2b2b3a",1.6)+'<circle r="2.4" fill="#57c7ff"/>',
+ urchinS:urch(9,13,18,"#d9734f","#9b4430",2),
+ cone:`<g ${o}><path d="M-14 0L-5-7Q8-9 14 0Q8 9-5 7Z" fill="#f2e2c4"/><path d="M-5-7v14" fill="none"/></g><g fill="#8a5a2b"><circle cx="1" cy="-3" r="1.6"/><circle cx="6" cy="2" r="1.6"/><circle cx="0" cy="3" r="1.3"/><circle cx="8" cy="-3" r="1.2"/></g>`,
+ scorp:`<g ${o}><path d="M-6-7L-5-15-2-8 0-15 2-8 4-14 5-7z" fill="#e3a77c"/><path d="M-14 0Q-6-10 8-6L14-10 12 0 14 10 8 6Q-6 10-14 0Z" fill="#b5734a"/><circle cx="-8" cy="-2" r="1.8" fill="#1d1d24"/></g><g fill="#7c4a2d"><circle cx="0" cy="1" r="1.6"/><circle cx="5" cy="-2" r="1.3"/><circle cx="4" cy="4" r="1.2"/></g>`,
+ moray:`<path d="M14 15Q14 2 4 2Q-6 2-6-5" fill="none" stroke="#1d1d24" stroke-width="10" stroke-linecap="round"/><path d="M14 15Q14 2 4 2Q-6 2-6-5" fill="none" stroke="#a4b84a" stroke-width="6.5" stroke-linecap="round"/><g ${o}><ellipse cx="-6" cy="-9" rx="7" ry="6" fill="#a4b84a"/><path d="M-13-8h6" fill="none"/></g><circle cx="-6" cy="-11" r="1.6" fill="#1d1d24"/>`,
+ clam:`<g ${o}><path d="M-14 5Q-14-11 0-11Q14-11 14 5L10 2 6 5 2 2-2 5-6 2-10 5Z" fill="#d8c8a6"/><path d="M-12 3q12-6 24 0" fill="none" stroke="#2fb6ea" stroke-width="3"/><path d="M-6-9v8M0-10v8M6-9v8" fill="none" stroke-width="1.3"/></g>`,
+ coco:crab("#4f6fd0"),
+ cuke:`<g ${o}><ellipse rx="15" ry="6.5" transform="rotate(-12)" fill="#3b3232"/></g><g fill="#8d7a6e"><circle cx="-6" cy="0" r="1.5"/><circle cx="0" cy="-2" r="1.5"/><circle cx="6" cy="-3" r="1.5"/><circle cx="3" cy="2" r="1.3"/><circle cx="-3" cy="3" r="1.3"/></g>`,
+ cukeW:`<path d="M-15 6q5-12 10-4t10-4 10-6" fill="none" stroke="#1d1d24" stroke-width="8" stroke-linecap="round"/><path d="M-15 6q5-12 10-4t10-4 10-6" fill="none" stroke="#e8a3a3" stroke-width="5" stroke-linecap="round"/>`,
+ turban:`<circle r="12" fill="#b0855a" ${o}/><path d="M0 0a3 3 0 1 1 3 3a6 6 0 1 1-7-6a9 9 0 1 1 10 10" fill="none" stroke="#5e3f22" stroke-width="2"/>`,
+ cowrie:`<ellipse rx="14" ry="9.5" fill="#f2c27a" ${o}/><g fill="#9b5f2b"><circle cx="-6" cy="-3" r="1.8"/><circle cx="0" cy="-5" r="1.6"/><circle cx="6" cy="-2" r="1.8"/><circle cx="-2" cy="2" r="1.5"/><circle cx="4" cy="4" r="1.4"/></g><ellipse cx="-4" cy="-5" rx="4" ry="1.6" fill="#fff" opacity=".6"/>`,
+ crab:crab("#ff8a3c"),lcrab:crab("#8a4fc0"),
+ fish:fish("#ffd23f"),damsel:fish("#7fd0ff"),
+ seaweed:`<g fill="none" stroke-linecap="round"><path d="M-6 15q-6-8 0-15t0-14M2 15q6-8 0-14t2-12M9 15q-3-6 2-11" stroke="#1d1d24" stroke-width="7"/><path d="M-6 15q-6-8 0-15t0-14M2 15q6-8 0-14t2-12M9 15q-3-6 2-11" stroke="#5cc46a" stroke-width="4"/></g>`,
+ pemphis:`<ellipse cy="11" rx="15" ry="5" fill="#b9b2a4" ${o}/><g ${o}><circle cx="-6" cy="0" r="7" fill="#5a9a4e"/><circle cx="5" cy="-2" r="8" fill="#6cae5d"/><circle cx="0" cy="-8" r="6" fill="#7cbf6b"/></g><g fill="#fff"><circle cx="-6" cy="-2" r="1.6"/><circle cx="4" cy="-5" r="1.6"/><circle cx="7" cy="1" r="1.6"/><circle cx="0" cy="-10" r="1.4"/></g>`}})();
+const BTX={no:["不能碰","No touching"],look:["只看不抓","Look only"],ok:["可以看・不採摘","Enjoy, don't pick"]};
+function bioIcon(t,ic){const inner=BIC[ic]||"";
+ if(t==="no")return`<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="21" fill="#fff"/><g transform="scale(.82)">${inner}</g><circle r="20" fill="none" stroke="#e0262b" stroke-width="4.4"/><path d="M-14-14L14 14" stroke="#e0262b" stroke-width="4.4" stroke-linecap="round"/></svg>`;
+ if(t==="look")return`<svg viewBox="-24 -24 48 48" aria-hidden="true"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#fff" stroke="#f0a000" stroke-width="3" stroke-dasharray="6 4"/><g transform="scale(.82)">${inner}</g><g transform="translate(15 -15)"><circle r="7" fill="#f0a000"/><path d="M-4.5 0q4.5-4.5 9 0q-4.5 4.5-9 0z" fill="#fff"/><circle r="1.6" fill="#7a4e00"/></g></svg>`;
+ return`<svg viewBox="-24 -24 48 48" aria-hidden="true"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#fff" stroke="#3aa65a" stroke-width="3"/><g transform="scale(.82)">${inner}</g><g transform="translate(15 -15)"><circle r="7" fill="#3aa65a"/><path d="M-3 3q0-6 6-6q0 6-6 6zM-3 3l3-3" fill="#fff" stroke="#fff" stroke-width="1"/></g></svg>`}
+function bioHTML(s){const ks=SBIO[s.id]||[];
+ if(!ks.length)return`<div class="bio"><h4>${L("可能遇到的生物","Wildlife you may meet")}</h4><p class="mute" style="margin:4px 0 0">${L("這裡以步道與地景為主，我們沒有查到可靠的生物紀錄，所以不列出來。","Mostly trails and landscape here. We found no reliable wildlife records, so none are listed.")}</p></div>`;
+ const order={no:0,look:1,ok:2},list=ks.map(k=>[k,BIO[k]]).filter(x=>x[1]).sort((a,b)=>order[a[1][2]]-order[b[1][2]]);
+ const srcs=[...new Set(list.flatMap(x=>[...x[1][6]]))];
+ return`<div class="bio"><h4>${L("可能遇到的生物","Wildlife you may meet")}</h4>
+ <p class="bleg"><span class="no">${bioIcon("no","")}${L(BTX.no[0],BTX.no[1])}</span><span class="look">${bioIcon("look","")}${L(BTX.look[0],BTX.look[1])}</span><span class="ok">${bioIcon("ok","")}${L(BTX.ok[0],BTX.ok[1])}</span></p>
+ <ul class="bgrid">${list.map(([k,b])=>`<li class="bt ${b[2]}">${bioIcon(b[2],b[3])}<div><b>${L(b[0],b[1])}</b><em>${L(BTX[b[2]][0],BTX[b[2]][1])}</em><span>${L(b[4],b[5])}</span></div></li>`).join("")}</ul>
+ <p class="ksrc">${L("出處","Sources")}：${srcs.map(c=>`<a href="${BSRC[c][1]}" target="_blank" rel="noopener">${BSRC[c][0]}</a>`).join("；")}。${L("有毒、會咬人等提醒依一般生物常識。","Venom and bite warnings are general biology.")}</p></div>`}
 $("#tips").innerHTML=TIPS.map(([h,b])=>`<li><b>${h}</b>${b}</li>`).join("");
 renderMap();
-document.querySelector('nav button[data-v="map"]').addEventListener("click",()=>requestAnimationFrame(()=>{if(!map._f){map._f=1;fitAspect();setVB()}}));
+document.querySelector('nav button[data-v="map"]').addEventListener("click",()=>requestAnimationFrame(()=>{if(!map._f){map._f=1;fitAspect();setVB()}swimKick()}));
 new ResizeObserver(()=>{if(map.clientWidth){fitAspect();setVB()}}).observe(map);
 $("#spot").innerHTML='<p class="mute" style="margin:0">點地圖上的圖示，看景點介紹、保育須知與專屬標語。</p>';
 
