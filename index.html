@@ -816,6 +816,52 @@ html[data-dk] .strip button{color:#1d1d24}
 html[data-dk]:not([data-skin="1"]) .strip button.free{color:var(--ink)}
 html[data-dk] .ai.good{background:#173d22!important;color:#d9ffe4!important}html[data-dk] .ai.bad{background:#4a1d17!important;color:#ffe0d8!important}
 html[data-dk] .mz button{background:var(--card);color:var(--ink)}
+/* ---- 小遊戲：不要碰我 ---- */
+#game{overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#0b3b5c}
+#game.on{animation:none}
+#gCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+html[data-skin="3"] #gCv{image-rendering:pixelated}
+#gBar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;background:linear-gradient(rgba(0,0,0,.28),transparent);color:#fff;pointer-events:none}
+#gBar>*{pointer-events:auto}
+#gX{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#10131f;display:grid;place-items:center;padding:0}
+#gX svg{width:22px;height:22px}
+.gsc0{min-width:64px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.92);color:#10131f;font-weight:900;font-size:20px;text-align:center;font-variant-numeric:tabular-nums}
+.gtm{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden}
+.gtm i{display:block;height:100%;width:100%;background:#ffe45a;border-radius:99px;transition:width .1s linear}
+#gLives{display:flex;gap:2px}#gLives svg{width:24px;height:24px;fill:#ff5a7a;stroke:#fff;stroke-width:2}#gLives svg.off{fill:rgba(255,255,255,.25)}
+#game.ouch::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 0 8px #ff5a6e,inset 0 0 60px rgba(255,90,110,.6);animation:gouch .45s ease-out forwards}
+@keyframes gouch{to{opacity:0}}
+.gcard{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 64px) 16px calc(env(safe-area-inset-bottom) + 16px);background:rgba(4,20,40,.35);overflow-y:auto}
+.gcard[hidden]{display:none}
+.gcard>.panel{width:100%;max-width:380px;text-align:center;padding:20px 18px}
+.gcard h2{margin:4px 0 6px}
+#gHow p{margin:8px 0}
+.glg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.glg figure{margin:0;display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:700}
+.glg img,.gno img{width:56px;height:56px}
+html[data-skin="3"] .glg img,html[data-skin="3"] .gno img{image-rendering:pixelated}
+.gno{display:flex;align-items:center;gap:10px;text-align:left;background:color-mix(in srgb,var(--coral) 14%,transparent);border-radius:12px;padding:8px 10px}
+.gno img{flex:none;transform:rotate(-90deg)}
+.gBest{font-weight:700;color:var(--mute);min-height:1.2em}
+#gPray{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:2;display:flex;align-items:flex-end;gap:2px;transform:translate(-50%,40%) scale(.7);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+#gPray.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#gPray .gm svg{width:120px;height:128px;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.gsay{background:#fff;color:#10131f;border-radius:16px 16px 16px 4px;padding:8px 12px;margin-bottom:70px;font-weight:900;line-height:1.3;box-shadow:0 3px 0 rgba(0,0,0,.2);width:max-content;max-width:min(230px,52vw);margin-left:-6px}
+.gsay small{display:block;font-weight:700;font-size:12px;color:#c93a22}
+.gcard .gm svg{width:128px;height:128px;margin:-4px auto 4px;display:block;border-radius:50%;background:radial-gradient(circle at 50% 45%,#bfeaff,#5fb6e8)}
+.gmz{transform-box:fill-box;transform-origin:50% 90%}
+.gmz.pray{animation:bow .7s ease-in-out infinite}
+#game .pfin{transform-box:fill-box;transform-origin:50% 100%;animation:rub .35s ease-in-out infinite alternate}
+.gmz.happy{animation:ghop 1s ease-in-out infinite}
+@keyframes ghop{0%,100%{transform:none}40%{transform:translateY(-8px)}}
+.gspk{animation:tw 1s infinite}
+.gsay2{font-weight:700;margin:0 0 6px}
+.gsc{margin:6px 0 2px;font-size:18px}.gsc b{font-size:48px;line-height:1;color:var(--coral)}
+.grec{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:#ffe45a;color:#1d1d24;font-size:13px;font-weight:900;vertical-align:middle}
+.gtip{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--sea2);color:var(--ink);text-align:left;font-size:14px;line-height:1.55}
+.gcard .row{margin-top:8px}.gcard .row>button{width:100%}
+html[data-skin="3"] .gsc b,html[data-skin="3"] .gsc0{font-family:"Press Start 2P",monospace}
+@media (prefers-reduced-motion:reduce){#gPray{transition:opacity .2s}#gPray,#gPray.on{transform:translate(-50%,0)}}
 </style>
 <script>(function(){var d=document.documentElement,s={},o;try{s=JSON.parse(localStorage.getItem("xlq")||"{}")||{}}catch(e){}o=s.set||{};
 d.dataset.skin=+(s.style||0);var sk=+d.dataset.skin,ap=o.ap||"auto",dm=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
@@ -1014,7 +1060,8 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
     <div class="stars" id="starsPts"></div>
     <div class="meter"><i id="meter"></i></div>
     <p class="mute" id="nextTxt"></p>
-    <p class="mute">怎麼得點：照片放上「上上之選」標語 +10、「必須的」標語 +5，AI 判定蹲下觀察再加 5（照片每天最多 5 張計點）；答對知識卡 +5。</p>
+    <p class="mute">怎麼得點：照片放上「上上之選」標語 +10、「必須的」標語 +5，AI 判定蹲下觀察再加 5（照片每天最多 5 張計點）；答對知識卡 +5；小遊戲「不要碰我」得 20 分以上 +2（每天一次）。</p>
+    <button class="ghost" type="button" data-game style="margin-top:4px">玩小遊戲「不要碰我」</button>
   </div>
   <div class="panel" style="margin-top:12px">
     <h3>只看不拿友善店家</h3>
@@ -1061,6 +1108,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 <!-- 更多 -->
 <section class="view" id="v-more" aria-labelledby="moreT">
   <h2 id="moreT">更多</h2>
+  <div class="panel mlist"><button type="button" data-game><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M12 7.5c3.6 0 6 2.5 6 5.8s-2.4 5.7-6 5.7-6-2.4-6-5.7 2.4-5.8 6-5.8zM12 2.5a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0-4.6zM6.5 10.5L3 9M17.5 10.5L21 9M7 17l-3 2.5M17 17l3 2.5"/></svg></span><span>小遊戲：不要碰我<br><small class="mute">點水上活動，別碰海龜</small></span><span class="chev" aria-hidden="true">›</span></button></div>
   <div class="panel mlist">
     <div class="setrow"><b id="lblLang">語言 Language</b><div class="seg" data-set="lang" role="group" aria-labelledby="lblLang"><button type="button" data-val="zh">中文</button><button type="button" data-val="en">English</button></div></div>
     <div class="setrow"><b>畫風</b><div class="seg skinseg" role="group" aria-label="畫風"><button type="button" data-k="0">迷因臉</button><button type="button" data-k="1">塗鴉風</button><button type="button" data-k="2">貼紙風</button><button type="button" data-k="3">像素風</button><button type="button" data-k="4">幾何風</button><button type="button" data-k="5">萌系風</button></div></div>
@@ -1117,6 +1165,15 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
   </div>
   <div class="onb-f"><div class="dots" id="onbDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div><button class="big" id="onbNext" type="button">下一步</button></div>
 </div>
+<div class="layer" id="game" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <canvas id="gCv" aria-label="遊戲畫面：點水上活動，不要碰海龜"></canvas>
+  <div id="gBar"><button type="button" id="gX" aria-label="離開遊戲"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="gsc0" id="gScore" aria-live="off">0</div><div class="gtm" aria-hidden="true"><i id="gTime"></i></div><div id="gLives" role="img"></div></div>
+  <div id="gPray" aria-live="polite"><div class="gm"></div><div class="gsay"><b></b><small>只看不拿・不碰海龜</small></div></div>
+  <div class="gcard" id="gIntro"><div class="panel"><h2 id="gTitle">不要碰我！</h2><div id="gHow"></div><p class="gBest" id="gBest"></p>
+    <div class="row"><button class="big" type="button" id="gStart" data-focus>開始</button></div></div></div>
+  <div class="gcard" id="gEnd" hidden></div>
+</div>
 <div class="layer" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sheet-h"><button class="iconbtn" id="shX" type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="shT"></h2></div><div class="sheet-b" id="shB"></div></div>
 
 <script>if(window.__lang==="en"){window.__EN={
@@ -1147,7 +1204,8 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 "分享前請確認畫面中的臉都已打上馬賽克。":"Before sharing, make sure every face is blurred.",
 "換一張":"New photo","完成":"Done","完成的貼圖照片":"Finished sticker photo","手機上長按圖片也可以直接儲存。":"On a phone you can also long-press the image to save it.",
 "分享":"Share","存到手機":"Save","回去修改":"Keep editing","再拍一張":"Another photo",
-"怎麼得點：照片放上「上上之選」標語 +10、「必須的」標語 +5，AI 判定蹲下觀察再加 5（照片每天最多 5 張計點）；答對知識卡 +5。":"How to earn: \"Top pick\" slogan +10, \"Must-have\" +5, AI-confirmed squat-and-watch +5 (up to 5 photos a day); each correct card +5.",
+"怎麼得點：照片放上「上上之選」標語 +10、「必須的」標語 +5，AI 判定蹲下觀察再加 5（照片每天最多 5 張計點）；答對知識卡 +5；小遊戲「不要碰我」得 20 分以上 +2（每天一次）。":"How to earn: \"Top pick\" slogan +10, \"Must-have\" +5, AI-confirmed squat-and-watch +5 (up to 5 photos a day); each correct card +5; \"Don't Touch Me\" game score 20+ gives +2 (once a day).",
+"玩小遊戲「不要碰我」":"Play \"Don't Touch Me\"","小遊戲：不要碰我":"Mini game: Don't Touch Me","點水上活動，別碰海龜":"Tap water activities, not turtles","不要碰我！":"Don't Touch Me!","開始":"Start","只看不拿・不碰海龜":"Look, don't take. Never touch turtles.","離開遊戲":"Leave game","遊戲畫面：點水上活動，不要碰海龜":"Game: tap water activities, don't touch turtles",
 "只看不拿友善店家":"Look-don't-take partner shops","以下店家與優惠皆為示意，供提案展示，尚無實際合作。":"These shops and offers are mock-ups for the proposal. No real partnership yet.",
 "海景民宿（示意）":"Sea-view B&B (mock)","續住一晚 9 折":"10% off an extra night","浮潛體驗（示意）":"Snorkel tour (mock)","折抵 100 元":"NT$100 off","在地冰店（示意）":"Local ice shop (mock)","招牌剉冰加料免費":"Free toppings on shaved ice","半潛艇（示意）":"Glass-bottom boat (mock)","親子票折 50 元":"NT$50 off family tickets",
 "兌換":"Redeem","紀錄":"History","清除點數（重新試玩）":"Clear points (start over)","再按一次確認清除":"Tap again to confirm","已清除":"Cleared",
@@ -1196,7 +1254,7 @@ window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: 
 <script>
 {
 const $=s=>document.querySelector(s);
-const APP={ver:"1.1.3",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.2.0",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？"},
@@ -2103,6 +2161,158 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
 /* --- 未預期錯誤：提示一次，不讓畫面卡住 --- */
 {let shown=0;const oops=()=>{if(shown++)return;toast(L("出了點小問題，重新整理通常就會好","Something went wrong. Reloading usually fixes it."))};
  addEventListener("error",e=>{if(e.filename&&e.filename.split("#")[0]===location.href.split("#")[0])oops()})}
+
+/* ---------- 小遊戲：不要碰我（點水上活動，別碰海龜） ---------- */
+{const G=$("#game"),cv=$("#gCv"),g=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion: reduce)"),TAU=Math.PI*2;
+ const DUR=45,LIVES=3,GOAL=20,GPTS=2;
+ const FAC=["snorkel","banana","kayak","sup","glass","diver"];
+ const NAME={snorkel:["浮潛","Snorkel"],banana:["香蕉船","Banana boat"],kayak:["獨木舟","Kayak"],sup:["SUP 立槳","SUP"],glass:["半潛艇","Glass boat"],diver:["潛水","Diving"],turtle:["海龜","Turtle"]};
+ const TIPS=[["鵬管處建議潛水、浮潛時與海龜保持至少 5 公尺，不餵食、不觸摸、不追逐。","Keep at least 5 m from turtles when diving or snorkeling. No feeding, touching or chasing."],
+  ["別擋住海龜上來換氣的路，牠需要浮到水面呼吸。","Don't block a turtle's way up. It has to surface to breathe."],
+  ["小琉球的綠蠵龜是野生動物，摸牠會讓牠緊張，也可能把細菌傳給牠。","Liuqiu's green turtles are wild. Touching stresses them and can pass on germs."],
+  ["漂在水裡的塑膠袋可能被海龜誤食，垃圾請帶走。","Floating plastic bags can be mistaken for food. Take your trash with you."],
+  ["浮潛時穿好救生衣、讓身體浮在水面，腳不要踩珊瑚。","Wear a life vest and float when snorkeling. Don't stand on coral."],
+  ["成年綠蠵龜主要吃海藻和海草，人類零食會讓牠生病。","Adult green turtles eat seaweed and seagrass. Human snacks make them sick."],
+  ["研究人員用海龜臉頰的鱗片花紋辨識個體，拍照記錄比觸摸更有幫助。","Researchers identify turtles by their cheek scales. A photo helps more than a touch."]];
+ const skin=()=>document.documentElement.dataset.skin||"0";
+ const dark=()=>{const v=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(),m=v.match(/^#([0-9a-f]{6})$/i);
+  if(!m)return matchMedia("(prefers-color-scheme: dark)").matches;const n=parseInt(m[1],16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)<110};
+ /* 畫風：外框顏色、粗細、陰影 */
+ const LOOK={0:["#05060f",.065,"#05060f"],1:["#24242c",.045,""],2:["#fff",.085,"rgba(20,40,90,.45)"],3:["#10131f",.075,""],4:["#111",.04,""],5:["#7a4a5e",.05,"rgba(184,64,111,.25)"]};
+ const SEA=k=>k==="0"?["#2a6fd9","#0b2470"]:k==="3"?["#2c3f94","#13162b"]:dark()?["#0f5378","#06233a"]:k==="1"?["#e3f4fa","#8cc9e6"]:k==="5"?["#c9f1ef","#7ccfe0"]:k==="4"?["#4f86e6","#2550c9"]:["#9be2ff","#3a9fe8"];
+ /* ---- 圖示（單位半徑 1） ---- */
+ function art(c,k,ol,lw){c.lineJoin=c.lineCap="round";c.strokeStyle=ol;c.lineWidth=lw;
+  const sh=(f,fill,noS)=>{c.beginPath();f();if(fill){c.fillStyle=fill;c.fill()}if(!noS)c.stroke()};
+  const E=(x,y,rx,ry,r=0)=>()=>c.ellipse(x,y,rx,ry,r,0,TAU);
+  const RR=(x,y,w,h,r)=>()=>{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+  const tube=(pts,col,w)=>{const p=()=>{c.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1])};
+   c.save();c.lineWidth=w+lw*2;c.beginPath();p();c.stroke();c.lineWidth=w;c.strokeStyle=col;c.beginPath();p();c.stroke();c.restore()};
+  const water=y=>{c.save();sh(E(0,y+.1,.98,.17),"rgba(200,245,255,.55)",1);c.strokeStyle="#fff";c.lineWidth=Math.max(lw,.06);c.beginPath();c.moveTo(-.9,y);
+   for(let i=0;i<6;i++){const x=-.9+i*.3;c.quadraticCurveTo(x+.075,y-.07,x+.15,y);c.quadraticCurveTo(x+.225,y+.07,x+.3,y)}c.stroke();c.restore()};
+  const head=(x,y,r,hair)=>{sh(E(x,y,r,r),"#ffd2a8");c.save();c.beginPath();c.ellipse(x,y,r,r,0,0,TAU);c.clip();sh(E(x,y-r*.95,r*1.1,r*.65),hair||"#3b2a20",1);c.restore();sh(E(x,y,r,r));
+   c.fillStyle="#1d1d24";c.beginPath();c.arc(x-r*.35,y+r*.12,r*.13,0,TAU);c.arc(x+r*.35,y+r*.12,r*.13,0,TAU);c.fill()};
+  if(k==="turtle"){const FL="#8fe0a8",SH="#3fbf7f",DK="#1f8a5c";
+   sh(E(-.55,-.28,.34,.15,-.55),FL);sh(E(.55,-.28,.34,.15,.55),FL);sh(E(-.36,.6,.2,.11,.75),FL);sh(E(.36,.6,.2,.11,-.75),FL);
+   sh(E(0,-.66,.24,.26),FL);c.fillStyle="#10131f";c.beginPath();c.arc(-.1,-.72,.05,0,TAU);c.arc(.1,-.72,.05,0,TAU);c.fill();
+   c.fillStyle="#fff";c.beginPath();c.arc(-.085,-.74,.018,0,TAU);c.arc(.115,-.74,.018,0,TAU);c.fill();
+   c.fillStyle="rgba(255,127,166,.7)";c.beginPath();c.ellipse(-.16,-.6,.05,.03,0,0,TAU);c.ellipse(.16,-.6,.05,.03,0,0,TAU);c.fill();
+   sh(E(0,.08,.5,.58),SH);c.save();c.strokeStyle=DK;c.lineWidth=Math.max(.04,lw*.7);c.beginPath();
+   const hx=[];for(let i=0;i<6;i++){const a=i/6*TAU+Math.PI/6;hx.push([Math.cos(a)*.2,.06+Math.sin(a)*.23])}
+   hx.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();hx.forEach(([x,y])=>{c.moveTo(x,y);c.lineTo(x*2.3,.06+(y-.06)*2.25)});c.stroke();c.restore();
+   c.fillStyle="rgba(255,255,255,.35)";c.beginPath();c.ellipse(-.2,-.2,.12,.07,-.6,0,TAU);c.fill();return}
+  if(k==="snorkel"){tube([.38,.1,.42,-.25,.42,-.8],"#ffd23f",.16);head(0,.08,.44,"#3b2a20");
+   sh(RR(-.4,-.12,.66,.34,.13),"#7fdcff");c.save();c.fillStyle="rgba(255,255,255,.6)";c.beginPath();c.ellipse(-.22,-.04,.08,.05,-.5,0,TAU);c.fill();c.restore();
+   sh(()=>{c.moveTo(.26,.03);c.lineTo(.44,.03)});sh(E(.06,.34,.1,.06),"#ff7a3d");water(.34);return}
+  if(k==="banana"){sh(()=>{c.moveTo(.95,-.05);c.lineTo(1.25,-.2)});
+   [-.48,-.08,.32].forEach((x,i)=>{sh(RR(x-.13,-.2,.26,.34,.08),["#ff7a3d","#3ddc84","#ff6fa0"][i]);head(x,-.32,.13,["#3b2a20","#6b3d1f","#1d1d24"][i])});
+   sh(()=>{c.moveTo(-.95,-.02);c.quadraticCurveTo(0,.45,.92,-.08);c.quadraticCurveTo(1,.22,.62,.34);c.quadraticCurveTo(0,.55,-.72,.3);c.quadraticCurveTo(-1,.18,-.95,-.02);c.closePath()},"#ffe14a");
+   sh(()=>{c.moveTo(-.6,.18);c.quadraticCurveTo(0,.38,.6,.18)});c.fillStyle="#6b3d1f";c.beginPath();c.arc(.92,-.06,.05,0,TAU);c.fill();water(.36);return}
+  if(k==="kayak"){sh(RR(-.15,-.22,.3,.36,.1),"#ffd23f");head(0,-.36,.16,"#1d1d24");
+   sh(()=>{c.moveTo(-.98,.12);c.quadraticCurveTo(0,.52,.98,.12);c.quadraticCurveTo(0,-.02,-.98,.12);c.closePath()},"#ff6b3d");
+   tube([-.7,-.62,.72,.18],"#5b4636",.06);sh(E(-.74,-.65,.16,.07,.5),"#2f7fe0");sh(E(.76,.21,.16,.07,.5),"#2f7fe0");water(.32);return}
+  if(k==="sup"){tube([.42,-.85,.18,.5],"#5b4636",.06);sh(E(.17,.48,.07,.15,-.18),"#2f7fe0");
+   sh(()=>{c.moveTo(-.07,.38);c.lineTo(-.1,.08);c.moveTo(.08,.38);c.lineTo(.1,.08)});
+   sh(RR(-.15,-.42,.3,.5,.12),"#ff6fa0");sh(()=>{c.moveTo(.1,-.3);c.lineTo(.36,-.55);c.moveTo(.08,-.12);c.lineTo(.3,-.2)});head(0,-.6,.17,"#6b3d1f");
+   sh(E(0,.42,.92,.1),"#2ec4b6");sh(()=>{c.moveTo(-.6,.42);c.lineTo(.6,.42)});water(.46);return}
+  if(k==="glass"){sh(RR(-.5,-.5,.9,.42,.12),"#ffe14a");c.save();c.fillStyle="#7fdcff";[-.38,-.12,.14].forEach(x=>{c.beginPath();c.rect(x,-.4,.18,.16);c.fill();c.stroke()});c.restore();
+   sh(()=>{c.moveTo(.1,-.5);c.lineTo(.1,-.78)});sh(()=>{c.moveTo(.1,-.78);c.lineTo(.36,-.7);c.lineTo(.1,-.62)},"#ff4f6d");
+   sh(()=>{c.moveTo(-.98,-.08);c.lineTo(.98,-.08);c.quadraticCurveTo(.9,.5,.5,.52);c.lineTo(-.6,.52);c.quadraticCurveTo(-.92,.4,-.98,-.08);c.closePath()},"#fff");
+   c.save();c.beginPath();c.moveTo(-.98,-.08);c.lineTo(.98,-.08);c.quadraticCurveTo(.9,.5,.5,.52);c.lineTo(-.6,.52);c.quadraticCurveTo(-.92,.4,-.98,-.08);c.clip();c.fillStyle="#2f7fe0";c.fillRect(-1,.02,2,.1);c.restore();
+   [-.55,-.2,.15,.5].forEach(x=>sh(E(x,.32,.1,.1),"#7fdcff"));water(.14);return}
+  if(k==="diver"){c.save();c.fillStyle="rgba(255,255,255,.75)";[[-.5,-.1,.08],[-.62,-.35,.06],[-.48,-.58,.05]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.lineWidth=lw*.6;c.stroke()});c.restore();
+   sh(()=>{c.moveTo(0,.25);c.lineTo(0,-.88)});sh(RR(0,-.9,.72,.5,.04),"#e8382f");
+   c.save();c.beginPath();c.rect(0,-.9,.72,.5);c.clip();c.strokeStyle="#fff";c.lineWidth=.13;c.beginPath();c.moveTo(-.05,-.95);c.lineTo(.77,-.35);c.stroke();c.restore();sh(RR(0,-.9,.72,.5,.04));
+   sh(E(0,.28,.4,.22),"#ff8a2a");sh(()=>{c.moveTo(-.38,.24);c.quadraticCurveTo(0,.36,.38,.24)});water(.3)}}
+ function sprite(k,rp){const k0=skin(),[ol,lw,sd]=LOOK[k0]||LOOK[0],s=Math.ceil(rp*2.6),c0=document.createElement("canvas");c0.width=c0.height=s;
+  const c=c0.getContext("2d");c.translate(s/2,s/2);c.scale(rp,rp);art(c,k,ol,lw);if(!sd)return c0;
+  const o=document.createElement("canvas");o.width=o.height=s;const x=o.getContext("2d");x.shadowColor=sd;
+  if(k0==="0"){x.shadowOffsetX=x.shadowOffsetY=rp*.07}else{x.shadowOffsetY=rp*.06;x.shadowBlur=rp*.08}x.drawImage(c0,0,0);return o}
+ /* ---- 狀態 ---- */
+ let res=1,W=0,H=0,R=40,TOP=60,SP={},items=[],fx=[],bub=[],T=0,last=0,raf=0,st="idle",score=0,lives=LIVES,combo=0,nextSp=0,endAt=0,shk=0,pal,cur=0;
+ const GS=()=>S.game||(S.game={best:0,day:"",n:0});
+ function size(){const b=G.getBoundingClientRect();W=b.width;H=b.height;const k=skin();res=k==="3"?.32:Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(W*res);cv.height=Math.round(H*res);R=Math.max(30,Math.min(54,Math.min(W,H-120)*.12));TOP=($("#gBar").getBoundingClientRect().bottom-b.top)||60;
+  SP={};[...FAC,"turtle"].forEach(f=>SP[f]=sprite(f,R*res));pal=SEA(k)}
+ const easeB=t=>{const c1=1.7;return 1+(c1+1)*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+ function spawn(){const k=Math.min(1,T/DUR),tur=T>1.2&&Math.random()<.24+.2*k,m=R*1.15;let x,y,ok=false;
+  for(let i=0;i<16&&!ok;i++){x=m+Math.random()*(W-2*m);y=TOP+m+Math.random()*(H-TOP-2*m-20);ok=items.every(o=>Math.hypot(o.x-x,o.y-y)>R*2.3)}
+  if(!ok)return;const kind=tur?"turtle":FAC[Math.random()*FAC.length|0];
+  items.push({k:kind,x,y,b:T,life:(1.8-.95*k)*(tur?1.3:1),hit:0,vx:tur?(Math.random()<.5?-1:1)*R*(.5+.5*k):0,ph:Math.random()*TAU})}
+ function hud(){$("#gScore").textContent=score;$("#gTime").style.width=Math.max(0,100-T/DUR*100)+"%";
+  $("#gLives").innerHTML=Array.from({length:LIVES},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<lives?"":"off"}" aria-hidden="true"><path d="M12 21C3 14 2 9 4.5 6.2 7 3.6 10.5 4.6 12 7.2 13.5 4.6 17 3.6 19.5 6.2 22 9 21 14 12 21z"/></svg>`).join("");
+  $("#gLives").setAttribute("aria-label",L(`剩 ${lives} 條命`,`${lives} lives left`))}
+ function draw(){const rm=RM.matches,w=cv.width,h=cv.height;g.setTransform(1,0,0,1,0,0);
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,pal[0]);gr.addColorStop(1,pal[1]);g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.save();if(shk>0&&!rm)g.translate((Math.random()-.5)*10*res,(Math.random()-.5)*10*res);g.scale(res,res);
+  g.fillStyle="rgba(255,255,255,.07)";for(let j=0;j<4;j++){const x=W*(.12+j*.27);g.beginPath();g.moveTo(x-18,0);g.lineTo(x+18,0);g.lineTo(x+90,H);g.lineTo(x-20,H);g.fill()}
+  g.fillStyle="rgba(0,20,50,.18)";g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=W/8){g.quadraticCurveTo(x+W/16,H-28-(x*7%23),x+W/8,H-10)}g.lineTo(W,H);g.fill();
+  g.strokeStyle="rgba(255,255,255,.22)";g.lineWidth=2;const ph=rm?0:T*1.4+cur*.0006;
+  for(let j=0;j<6;j++){const y=TOP+(H-TOP)*(j+.5)/6;g.beginPath();for(let x=0;x<=W;x+=16){const yy=y+Math.sin(x/38+ph+j*1.7)*5;x?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
+  if(!rm){g.fillStyle="rgba(255,255,255,.35)";bub.forEach(b=>{g.beginPath();g.arc(b.x,b.y,b.r,0,TAU);g.fill()})}
+  items.forEach(o=>{const a=T-o.b,sp=SP[o.k],s0=sp.width/res;let s=1,al=1;
+   if(o.hit){const q=(T-o.hit)/.22;s=1+q*.35;al=1-q}else{s=rm?1:a<.2?easeB(a/.2):1;if(a>o.life){const q=(a-o.life)/.2;rm?al=1-q:s=1-q}}
+   if(s<=0||al<=0)return;g.save();g.globalAlpha=Math.max(0,Math.min(1,al));g.translate(o.x,o.y+(rm?0:Math.sin(T*3+o.ph)*R*.06));
+   if(o.k==="turtle"){g.rotate((o.vx>0?1:-1)*Math.PI/2+(rm?0:Math.sin(T*5+o.ph)*.08))}g.scale(s,s);g.drawImage(sp,-s0/2,-s0/2,s0,s0);g.restore()});
+  fx.forEach(f=>{const q=(T-f.t)/f.d;g.save();g.globalAlpha=Math.max(0,1-q);
+   if(f.ring){g.strokeStyle="#fff";g.lineWidth=3;g.beginPath();g.ellipse(f.x,f.y,R*(.6+q*.8),R*(.3+q*.4),0,0,TAU);g.stroke()}
+   else{g.font=`900 ${f.big?28:22}px "Noto Sans TC",sans-serif`;g.textAlign="center";g.lineWidth=5;g.strokeStyle="#05060f";g.fillStyle=f.col;
+    const y=f.y-(rm?0:q*36);g.strokeText(f.txt,f.x,y);g.fillText(f.txt,f.x,y)}g.restore()});
+  g.restore()}
+ function loop(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;cur=now;
+  if(st==="play"||st==="ending"){T+=dt;if(shk>0)shk-=dt;
+   if(st==="play"){const k=Math.min(1,T/DUR),live=items.filter(o=>!o.hit&&T-o.b<o.life).length;
+    if(T>=nextSp){if(live<3+Math.floor(4*k))spawn();nextSp=T+(.95-.55*k)*(.75+Math.random()*.5)}
+    if(T>=DUR){st="ending";endAt=T+.6}hud()}
+   items.forEach(o=>{if(o.vx&&!o.hit){o.x+=o.vx*dt;if(o.x<R||o.x>W-R)o.vx*=-1}});
+   items=items.filter(o=>o.hit?T-o.hit<.22:T-o.b<o.life+.2);fx=fx.filter(f=>T-f.t<f.d);
+   if(st==="ending"&&T>=endAt)finish()}
+  if(!RM.matches){if(bub.length<14&&Math.random()<.08)bub.push({x:Math.random()*W,y:H+6,r:1.5+Math.random()*3,v:20+Math.random()*30});bub.forEach(b=>b.y-=b.v*dt);bub=bub.filter(b=>b.y>TOP-10)}
+  draw();if(G.classList.contains("on")&&!document.hidden)raf=requestAnimationFrame(loop)}
+ const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(loop)}};
+ /* ---- 小琉拜拜（沿用首頁吉祥物，跟著目前畫風） ---- */
+ function mascot(mode){const z=document.querySelector("#heroSvg .mz:not([hidden])");if(!z)return"";
+  const c=z.cloneNode(true);c.removeAttribute("hidden");c.classList.remove("bob");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  c.querySelectorAll(mode==="pray"?".arm":".pfin,.blush").forEach(e=>e.remove());
+  const hands=mode==="pray"?`<g stroke="#ffe45a" stroke-width="3" stroke-linecap="round" class="gspk"><path d="M168 112l-8-5M166 126h-9M232 112l8-5M234 126h9"/></g>`:"";
+  return`<svg viewBox="130 40 140 150" aria-hidden="true"><g class="gmz ${mode}">${c.outerHTML}${hands}</g></svg>`}
+ let pt;function pray(){const p=$("#gPray");p.querySelector(".gsay b").textContent=L("拜託不要碰我！","Please don't touch me!");
+  p.classList.remove("on");void p.offsetWidth;p.classList.add("on");clearTimeout(pt);pt=setTimeout(()=>p.classList.remove("on"),1400)}
+ /* ---- 點擊 ---- */
+ cv.addEventListener("pointerdown",e=>{if(st!=="play")return;e.preventDefault();const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  let best=null,bd=1e9;items.forEach(o=>{if(o.hit||T-o.b>o.life)return;const d=Math.hypot(o.x-x,o.y-y);if(d<R*1.05&&d<bd){bd=d;best=o}});if(!best)return;
+  best.hit=T;if(best.k==="turtle"){lives--;combo=0;shk=.3;fx.push({x:best.x,y:best.y-R*.6,t:T,d:.9,txt:L("不要碰我！","Don't touch!"),col:"#ff5a6e",big:1});
+   G.classList.remove("ouch");void G.offsetWidth;G.classList.add("ouch");try{navigator.vibrate&&navigator.vibrate([40,40,60])}catch(_){}pray();hud();
+   if(lives<=0){st="ending";endAt=T+1.2}}
+  else{combo++;const add=combo>=10?2:1;score+=add;fx.push({x:best.x,y:best.y,t:T,d:.5,ring:1},{x:best.x,y:best.y-R*.5,t:T,d:.7,txt:(combo>=10?"×2 ":"")+"+"+add+" "+L(...NAME[best.k]),col:"#ffe45a"});
+   try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}hud()}},{passive:false});
+ /* ---- 開始／結束 ---- */
+ function legend(){$("#gHow").innerHTML=`<p>${L("點水上活動得分，速度會越來越快；連續點中 10 個以上每個 ×2。","Tap the water activities to score. It speeds up; 10 in a row scores ×2.")}</p>
+  <div class="glg">${FAC.map(f=>`<figure><img alt="" src="${sprite(f,48).toDataURL()}"><figcaption>${L(...NAME[f])}</figcaption></figure>`).join("")}</div>
+  <p class="gno"><img alt="" src="${sprite("turtle",48).toDataURL()}"><span>${L(`<b>海龜不要碰！</b>碰到扣一條命，共 ${LIVES} 條命、${DUR} 秒。`,`<b>Don't touch the turtles!</b> Each touch costs a life. ${LIVES} lives, ${DUR} seconds.`)}</span></p>`}
+ function intro(){st="idle";items=[];fx=[];T=0;size();score=0;lives=LIVES;hud();legend();$("#gIntro").hidden=false;$("#gEnd").hidden=true;$("#gPray").classList.remove("on");
+  $("#gPray .gm").innerHTML=mascot("pray");$("#gBest").textContent=GS().best?L(`最高分 ${GS().best}`,`Best ${GS().best}`):"";kick()}
+ function start(){size();$("#gIntro").hidden=true;$("#gEnd").hidden=true;items=[];fx=[];T=0;score=0;combo=0;lives=LIVES;nextSp=.4;shk=0;st="play";
+  $("#gPray .gm").innerHTML=mascot("pray");hud();GS().n++;save();track("game_play");kick()}
+ function finish(){st="over";const s=GS(),rec=score>s.best&&score>0,d=new Date().toDateString();if(rec)s.best=score;
+  let pts="";if(score>=GOAL&&s.day!==d){s.day=d;addPts(GPTS,L("不要碰我小遊戲","Don't Touch Me game"));pts=L(`今日小遊戲 +${GPTS} 點！`,`+${GPTS} pts for today's game!`)}
+  else if(s.day===d)pts=L("今天的小遊戲點數已領過，明天再來。","Today's game points already collected. Come back tomorrow.");
+  else pts=L(`得 ${GOAL} 分以上可領 ${GPTS} 點（每天一次）`,`Score ${GOAL}+ to earn ${GPTS} pts (once a day)`);save();
+  const lost=lives<=0,tip=TIPS[Math.random()*TIPS.length|0];
+  $("#gEnd").innerHTML=`<div class="panel"><div class="gm">${mascot(lost?"pray":"happy")}</div>
+   <h2 class="gT">${lost?L("海龜被碰了 3 次…","The turtles got touched 3 times…"):L("時間到！","Time's up!")}</h2>
+   <p class="gsay2">${lost?L("小琉合十拜託：只看不拿、不碰海龜！","Liu begs you: look, don't take, and never touch turtles!"):L("謝謝你只看不碰，海龜很安心！","Thanks for looking, not touching!")}</p>
+   <p class="gsc"><b>${score}</b> ${L("分","pts")}${rec?`<span class="grec">${L("新紀錄！","New best!")}</span>`:""}</p>
+   <p class="mute">${L("最高分","Best")} ${s.best}・${pts}</p>
+   <div class="gtip"><b>${L("保育小知識","Did you know?")}</b><br>${L(...tip)}</div>
+   <div class="row"><button class="big" type="button" id="gAgain">${L("再玩一局","Play again")}</button></div>
+   <div class="row"><button class="ghost" type="button" id="gQuit">${L("回到 App","Back to app")}</button></div></div>`;
+  $("#gEnd").hidden=false;$("#gAgain").onclick=start;$("#gQuit").onclick=closeTop;setTimeout(()=>$("#gAgain")&&$("#gAgain").focus({preventScroll:true}),50);track("game_end")}
+ $("#gStart").onclick=start;$("#gX").onclick=closeTop;
+ new MutationObserver(()=>{if(G.classList.contains("on")){if(!G._g){G._g=1;intro()}}else if(G._g){G._g=0;st="idle";cancelAnimationFrame(raf);raf=0}}).observe(G,{attributes:true,attributeFilter:["class"]});
+ addEventListener("resize",()=>{if(G.classList.contains("on")){size();if(st==="idle"||st==="over")draw()}});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&G.classList.contains("on"))kick()});
+ window.__game=()=>openLayer("game");
+ document.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>window.__game()))}
 
 /* --- 起始分頁（網址 #map、#know…）與首次引導 --- */
 {const t0=location.hash.slice(1),tab=TABS.includes(t0)?t0:"cam";history.replaceState(tab==="cam"?{tab,cam:"start"}:{tab},"",tab==="cam"&&!t0?location.pathname+location.search:"#"+tab);curTab="";setTab(tab)}
