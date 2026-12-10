@@ -2,7 +2,7 @@
 
 「只看不拿」貼圖相機網頁 App（海洋保護區經營管理創意提案競賽展示用）。照片與 AI 辨識全部在手機瀏覽器內執行，不會上傳。
 
-網址：https://ludwigshih.github.io/liuqiu-app/　版本：1.1.0（2026-12-10）
+網址：https://ludwigshih.github.io/liuqiu-app/　版本：1.1.1（2026-12-10）
 
 - `index.html`：App 本體（含中英介面、隱私權政策、關於、授權頁）
 - `sw.js`：離線快取（App 本體預先快取；字型與 AI 模型用到才快取）

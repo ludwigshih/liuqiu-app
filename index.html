@@ -719,6 +719,12 @@ html[data-skin="0"] .sheet-h{background:rgba(11,20,70,.86);backdrop-filter:blur(
 .setrow>b{display:block;margin-bottom:8px;font-size:15px}
 .seg{display:flex;gap:4px;background:var(--sea2);border-radius:99px;padding:4px}
 .seg button{flex:1;min-height:40px;background:none!important;border-radius:99px!important;font-size:14px;padding:0 6px;color:var(--ink)!important;box-shadow:none!important;outline:0!important;text-shadow:none!important;border:0!important}
+#skinBtn{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%!important;display:grid;place-items:center;background:rgba(255,255,255,.16);color:inherit;border:1.5px solid rgba(255,255,255,.4);box-shadow:none}#skinBtn svg{width:22px;height:22px}
+html[data-skin]:not([data-skin="0"]) #skinBtn{background:var(--card);color:var(--ink);border:var(--bbd);box-shadow:var(--bsh)}
+html[data-skin="1"]:not(#_) #skinBtn,html[data-skin="5"]:not(#_) #skinBtn{position:absolute;right:12px;top:10px}
+html[data-skin="4"]:not(#_) #skinBtn{border-radius:0!important}
+.skinpop{position:fixed;right:10px;top:70px;z-index:40;width:min(320px,calc(100vw - 20px));background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:12px 14px 14px;box-shadow:0 12px 34px rgba(0,0,0,.35)}.skinpop[hidden]{display:none}.skinpop b{font-size:16px}.skinpop .note{margin:2px 0 8px}
+.skinseg{display:grid!important;grid-template-columns:repeat(3,1fr);border-radius:18px!important}
 .seg button[aria-pressed=true]{background:var(--sea)!important;color:var(--ons,#fff)!important}
 html[data-skin="0"] .seg button[aria-pressed=true]{background:linear-gradient(#7fe6ff,#2fb6ea)!important;color:#0b1446!important}
 .setrow.chip{display:flex;align-items:flex-start;gap:12px}
@@ -792,7 +798,8 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 <g fill="none" stroke="#fff" stroke-width="78"><path d="M90 220H320M100 470H300M205 220V720M70 790L345 650"/></g>
 <g class="gq"><g fill="none" stroke="#ffe45a" stroke-width="78"><path d="M420 300H950M790 130l75 70M685 110V850q0 80-90 55M470 450l90 70M440 790l170-135M930 430L800 570"/></g>
 <g class="tail"><path d="M760 560L872 718" fill="none" stroke="#16704a" stroke-width="96"/><path d="M836 680C870 760 930 800 992 770C950 812 892 818 858 790C842 776 830 752 826 730Z" fill="#3fbf7f" stroke="#16704a" stroke-width="18" stroke-linejoin="round"/><path d="M760 560L872 718" fill="none" stroke="#7fdc9c" stroke-width="78"/></g>
-</g></g></svg></h1><span class="pts" id="ptsBox"><svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.4 1.4 6.4L12 16.6l-5.7 3.3 1.4-6.4-4.9-4.4 6.5-.6z"/></svg><b id="ptsTop">0 點</b></span></header>
+</g></g></svg></h1><button type="button" id="skinBtn" aria-label="換畫風" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-1.3-1-1.6-1-2.9 0-1 .8-1.7 1.9-1.7H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="14.5" cy="7" r="1.3" fill="currentColor"/></svg></button><span class="pts" id="ptsBox"><svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.4 1.4 6.4L12 16.6l-5.7 3.3 1.4-6.4-4.9-4.4 6.5-.6z"/></svg><b id="ptsTop">0 點</b></span></header>
+<div id="skinPop" class="skinpop" hidden><b>換畫風</b><p class="note">隨時都能換，正在編輯的照片不會不見。</p><div class="seg skinseg" role="group" aria-label="畫風"><button type="button" data-k="0">迷因臉</button><button type="button" data-k="1">塗鴉風</button><button type="button" data-k="2">貼紙風</button><button type="button" data-k="3">像素風</button><button type="button" data-k="4">幾何風</button><button type="button" data-k="5">萌系風</button></div></div>
 <main>
 
 <!-- 相機 -->
@@ -1020,6 +1027,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
   <h2 id="moreT">更多</h2>
   <div class="panel mlist">
     <div class="setrow"><b id="lblLang">語言 Language</b><div class="seg" data-set="lang" role="group" aria-labelledby="lblLang"><button type="button" data-val="zh">中文</button><button type="button" data-val="en">English</button></div></div>
+    <div class="setrow"><b>畫風</b><div class="seg skinseg" role="group" aria-label="畫風"><button type="button" data-k="0">迷因臉</button><button type="button" data-k="1">塗鴉風</button><button type="button" data-k="2">貼紙風</button><button type="button" data-k="3">像素風</button><button type="button" data-k="4">幾何風</button><button type="button" data-k="5">萌系風</button></div></div>
     <div class="setrow"><b id="lblAp">外觀</b><div class="seg" data-set="ap" role="group" aria-labelledby="lblAp"><button type="button" data-val="auto">跟隨系統</button><button type="button" data-val="dark">深色</button><button type="button" data-val="light">淺色</button></div><p class="note" id="apNote">迷因臉、像素風本身就是深色畫風；其他畫風會跟著切換。</p></div>
     <div class="setrow"><b id="lblFz">字級</b><div class="seg" data-set="fz" role="group" aria-labelledby="lblFz"><button type="button" data-val="1">標準</button><button type="button" data-val="1.15">大</button><button type="button" data-val="1.3">特大</button></div></div>
     <label class="setrow chip"><input type="checkbox" id="statOpt"><span>提供匿名使用統計<br><small class="mute">只計算次數，不含照片、位置或任何個人資料</small></span></label>
@@ -1140,7 +1148,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 "已貼上景點專屬標語（上上之選）":"Spot slogan added (Top pick)","把剪影拖到要抓拍的位置":"Drag the silhouette into place","拍一張照片，專屬標語會自動貼上":"Take a photo and the spot slogan will be added",
 "拖曳移動，雙指可以縮放、旋轉":"Drag to move, pinch to resize or rotate","沒有存成功，請長按圖片儲存":"Couldn't save. Long-press the image instead.","請長按圖片儲存":"Long-press the image to save",
 "這裡無法直接分享，請長按圖片儲存後再分享":"Sharing isn't available here. Long-press to save, then share.","點畫面上的臉，就會打上馬賽克":"Tap a face to blur it",
-"迷因臉":"Meme","塗鴉風":"Doodle","貼紙風":"Sticker","像素風":"Pixel","幾何風":"Geometric","萌系風":"Cute",
+"換畫風":"Change style","畫風":"Style","隨時都能換，正在編輯的照片不會不見。":"Switch any time; the photo you are editing stays.","迷因臉":"Meme","塗鴉風":"Doodle","貼紙風":"Sticker","像素風":"Pixel","幾何風":"Geometric","萌系風":"Cute",
 "求你…石頭放下啦":"Leave it, please!","今天的 5 顆海星都收集到了，小琉超驕傲！":"All 5 starfish collected today. Liu is so proud!"
 };
 window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: $1 pts"],[/^再 (\d+) 點可以兌換下一個優惠$/,"$1 more points to the next reward"],
@@ -1152,7 +1160,7 @@ window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: 
 <script>
 {
 const $=s=>document.querySelector(s);
-const APP={ver:"1.1.0",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.1.1",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？"},
@@ -1274,7 +1282,7 @@ const ICO={
 const icon=(k,c="",g="")=>`<span class="ic" data-i="${k}"${c?` style="--c:${c};--g:${g||c}"`:""}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="${ICO[k][0]}"/>${ICO[k][1]?`<path class="d" d="${ICO[k][1]}"/>`:""}</svg></span>`;
 function pixelize(root=document){ // 像素風：把圖示畫進 16×16 畫布再放大
  if(document.documentElement.dataset.skin!=="3")return;
- root.querySelectorAll(".ic").forEach(sp=>{let cv=sp.querySelector("canvas");if(!cv){cv=document.createElement("canvas");cv.width=cv.height=16;sp.appendChild(cv)}
+ root.querySelectorAll(".ic[data-i]").forEach(sp=>{let cv=sp.querySelector("canvas");if(!cv){cv=document.createElement("canvas");cv.width=cv.height=16;sp.appendChild(cv)}
   const g=cv.getContext("2d"),cs=getComputedStyle(sp),col=cs.color,fill=cs.getPropertyValue("--c").trim()||"transparent",[o,d]=ICO[sp.dataset.i];
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,16,16);g.setTransform(16/24,0,0,16/24,0,0);g.lineJoin="miter";g.lineCap="square";
   const po=new Path2D(o);if(fill!=="transparent"){g.fillStyle=fill;g.fill(po,"evenodd")}g.strokeStyle=col;g.lineWidth=2.6;g.stroke(po);if(d){g.lineWidth=2.4;g.stroke(new Path2D(d))}
@@ -1549,10 +1557,15 @@ $("#reset").onclick=()=>{if($("#reset").dataset.k){S={pts:0,log:[],quiz:{},red:[
  const C={K:"#10131f",G:"#8fe0a8",L:"#d9ffe0",D:"#1f8a5c",S:"#3fbf7f",W:"#fff",B:"#5cc8ff",P:"#ff9aa8"},z=6.5,x0=200-8*z,y0=122-7*z;
  $("#pix").innerHTML=PX.map((r,y)=>[...r].map((c,x)=>C[c]?`<rect x="${x0+x*z}" y="${y0+y*z}" width="${z+.3}" height="${z+.3}" fill="${C[c]}"/>`:"").join("")).join("");
  const NM=["迷因臉","塗鴉風","貼紙風","像素風","幾何風","萌系風"];
- const setStyle=k=>{document.querySelectorAll("#heroSvg .mz").forEach(g=>g.toggleAttribute("hidden",+g.dataset.k!==k));$("#styleBtn").textContent="換畫風・"+NM[k];S.style=k;save();document.documentElement.dataset.skin=k;const tc=["#0b1446","#fffdf7","#1c2245","#0b0d1c","#111111","#ffd6e4"][k];document.querySelector('meta[name=theme-color]').content=tc;pixelize();document.querySelectorAll('.kxl canvas').forEach(c=>c.remove());pixelMeme(document)};
+ const setStyle=k=>{document.querySelectorAll("#heroSvg .mz").forEach(g=>g.toggleAttribute("hidden",+g.dataset.k!==k));$("#styleBtn").textContent="換畫風・"+NM[k];document.querySelectorAll(".skinseg button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===k)));S.style=k;save();document.documentElement.dataset.skin=k;const tc=["#0b1446","#fffdf7","#1c2245","#0b0d1c","#111111","#ffd6e4"][k];document.querySelector('meta[name=theme-color]').content=tc;pixelize();document.querySelectorAll('.kxl canvas').forEach(c=>c.remove());pixelMeme(document)};
  setStyle(+S.style||0);
  const next=()=>setStyle(((+S.style||0)+1)%6);
- $("#styleBtn").onclick=next;document.querySelectorAll("#heroSvg .mz").forEach(g=>g.addEventListener("click",next));}
+ $("#styleBtn").onclick=next;
+ const pop=$("#skinPop"),sb=$("#skinBtn"),popOn=v=>{pop.hidden=!v;sb.setAttribute("aria-expanded",String(v));if(v)pop.style.top=(document.querySelector("header").getBoundingClientRect().bottom+6)+"px"};
+ sb.onclick=e=>{e.stopPropagation();popOn(pop.hidden)};
+ document.addEventListener("click",e=>{if(!pop.hidden&&!pop.contains(e.target))popOn(false)});
+ addEventListener("keydown",e=>{if(e.key==="Escape")popOn(false)});
+ document.querySelectorAll(".skinseg").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;setStyle(+b.dataset.k);toast(L("已換成","Style: ")+L(NM[+b.dataset.k],(window.__EN||{})[NM[+b.dataset.k]]||NM[+b.dataset.k]))}));document.querySelectorAll("#heroSvg .mz").forEach(g=>g.addEventListener("click",next));}
 /* ---------- 景點地圖 ---------- */
 const CAT={tide:"潮間帶",cave:"洞穴岩石",view:"看海夕陽",port:"港口",cult:"人文"};
 const SPOTS=[
@@ -2004,7 +2017,7 @@ function renderSet(){document.querySelectorAll(".seg[data-set]").forEach(g=>g.qu
 document.querySelectorAll(".seg[data-set]").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=g.dataset.set,v=k==="fz"?+b.dataset.val:b.dataset.val;
  if(S.set[k]===v)return;S.set[k]=v;save();renderSet();
  if(k==="lang"){location.reload();return}
- if(k==="ap"){applyAp();if(v==="light"&&[0,3].includes(+D.dataset.skin))toast(L("目前畫風是深色畫風；在相機頁按「換畫風」可換成亮色畫風","This style is dark by design. Tap \"Change style\" on the camera tab for a light one."))}
+ if(k==="ap"){applyAp();if(v==="light"&&[0,3].includes(+D.dataset.skin))toast(L("目前畫風是深色畫風；按右上角調色盤可換成亮色畫風","This style is dark by design. Tap the palette at the top right for a light one."))}
  if(k==="fz"){D.style.setProperty("--fz",v)}}));
 $("#statOpt").onchange=e=>{S.set.stats=e.target.checked;save();toast(e.target.checked?L("已開啟匿名統計","Anonymous counts on"):L("已關閉匿名統計","Anonymous counts off"))};
 renderSet();
