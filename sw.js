@@ -1,5 +1,5 @@
 /* 小琉球你了！Service Worker：App 本體預先快取；字型與 AI 模型用到才快取 */
-const VER="liuqiu-1.2.0";
+const VER="liuqiu-1.2.1";
 const CORE=["./","index.html","manifest.webmanifest","favicon.svg","favicon-32.png","icon-180.png","icon-192.png","icon-512.png","icon-maskable-192.png","icon-maskable-512.png","logo.svg"];
 const MP="liuqiu-mp-1",FONT="liuqiu-fonts-1";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(CORE)).then(()=>self.registration.active?null:self.skipWaiting()))});
@@ -8,6 +8,6 @@ self.addEventListener("message",e=>{if(e.data==="skip")self.skipWaiting()});
 const cacheFirst=async(req,name)=>{const c=await caches.open(name),hit=await c.match(req);if(hit)return hit;const r=await fetch(req);if(r.ok||r.type==="opaque")c.put(req,r.clone());return r};
 const swr=async(req,name)=>{const c=await caches.open(name),hit=await c.match(req);const net=fetch(req).then(r=>{if(r.ok||r.type==="opaque")c.put(req,r.clone());return r}).catch(()=>hit);return hit||net};
 self.addEventListener("fetch",e=>{const req=e.request;if(req.method!=="GET")return;const u=new URL(req.url);
- if(req.mode==="navigate"){e.respondWith(fetch(req).then(r=>{if(r.ok){const cp=r.clone();caches.open(VER).then(c=>c.put("index.html",cp))}return r}).catch(async()=>(await caches.match("index.html",{ignoreSearch:true}))||(await caches.match("./"))));return}
+ if(req.mode==="navigate"){e.respondWith(fetch(req.url,{cache:"no-cache",credentials:"same-origin"}).then(r=>{if(r.ok){const cp=r.clone();caches.open(VER).then(c=>c.put("index.html",cp))}return r}).catch(async()=>(await caches.match("index.html",{ignoreSearch:true}))||(await caches.match("./"))));return}
  if(u.origin===location.origin){if(u.pathname.includes("/mp/")){e.respondWith(cacheFirst(req,MP));return}e.respondWith(swr(req,VER));return}
  if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(swr(req,FONT));return}});
