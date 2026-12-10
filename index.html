@@ -192,38 +192,40 @@ header h1::after{font-family:"Noto Sans TC",sans-serif}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}@keyframes tw{50%{opacity:.25}}
 /* ===== 小琉活起來：眨眼、呼吸、划鰭、點擊反應、傾斜視差 ===== */
 #heroSvg{--px:0;--py:0;touch-action:pan-y}
-#heroSvg .bk{transform:translate(calc(var(--px)*-7px),calc(var(--py)*-4px)) scale(1.04);transform-origin:200px 125px;transition:transform .3s ease-out}
-#heroSvg .ml{transform:translate(calc(var(--px)*6px),calc(var(--py)*4px)) rotate(calc(var(--px)*3deg));transform-origin:200px 175px;transition:transform .3s ease-out}
-#heroSvg .bubw{transform:translate(calc(var(--px)*3px),calc(var(--py)*2px));transition:transform .3s ease-out}
-#heroSvg .eyes{transform:translate(calc(var(--px)*2.5px),calc(var(--py)*2px));transition:transform .3s ease-out}
+#heroSvg .bk{transform:translate(calc(var(--px)*-16px),calc(var(--py)*-10px)) scale(1.1);transform-origin:200px 125px;transition:transform .2s ease-out}
+#heroSvg .ml{transform:translate(calc(var(--px)*16px),calc(var(--py)*9px)) rotate(calc(var(--px)*6deg));transform-origin:200px 175px;transition:transform .2s ease-out}
+#heroSvg .bubw{transform:translate(calc(var(--px)*7px),calc(var(--py)*4px));transition:transform .2s ease-out}
+#heroSvg .eyes{transform:translate(calc(var(--px)*4px),calc(var(--py)*3px));transition:transform .2s ease-out}
 #heroSvg .ey{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.8s infinite}
 #heroSvg .br{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
 html[data-skin="3"] #heroSvg .br{animation-timing-function:steps(3)}
-#heroSvg .fl,#heroSvg .fr{transform-box:fill-box;transform-origin:100% 30%;animation:padL 1.8s ease-in-out infinite}
+#heroSvg .fl,#heroSvg .fr{transform-box:fill-box;transform-origin:100% 30%;animation:padL 1.1s ease-in-out infinite}
 #heroSvg .fr{transform-origin:0% 30%;animation-name:padR}
+#heroSvg .sw{transform-origin:200px 140px;animation:swim 16s ease-in-out infinite}
+#heroSvg .sw.hold{animation-play-state:paused}
 #heroSvg .rx{transform-box:fill-box;transform-origin:50% 100%}
-#heroSvg .rx.hop{animation:hop .75s cubic-bezier(.3,.7,.4,1)}
-#heroSvg .rx.spin{animation:spin .9s ease-in-out;transform-origin:50% 50%}
-#heroSvg .rx.shy{animation:shy 1.4s ease-in-out}
+#heroSvg .rx.praying{animation:bow .7s ease-in-out 3}
 #heroSvg .rx.duck{animation:duck 1.2s ease-in-out}
 #heroSvg .rx.peek{animation:peek 1.8s ease-in-out}
-#heroSvg .shy .ey,#heroSvg .duck .ey{animation:shut 1.3s ease-in-out}
+#heroSvg .duck .ey{animation:shut 1.3s ease-in-out}
 #heroSvg .peek .eyes{animation:look 1.8s ease-in-out}
+#heroSvg .pfin{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+#heroSvg .praying .pfin{opacity:1;animation:rub .35s ease-in-out infinite alternate}
+#heroSvg .praying .arm{opacity:0}
+#heroSvg .praying :is(.fl,.fr){animation-play-state:paused}
 #heroSvg .blush{opacity:0;transition:opacity .3s}
-#heroSvg .shy .blush{opacity:.85}
-#heroSvg .ht{fill:#ff6b9a;stroke:#fff;stroke-width:1.5;transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:heart 1.3s ease-out forwards;pointer-events:none}
+#heroSvg .plead .blush{opacity:.85}
 @keyframes blink{0%,90%,96%,100%{transform:none}93%{transform:scaleY(.1)}}
 @keyframes breathe{50%{transform:scale(1.025,.975)}}
-@keyframes padL{50%{transform:rotate(-14deg)}}
-@keyframes padR{50%{transform:rotate(14deg)}}
-@keyframes hop{0%,100%{transform:none}15%{transform:scale(1.12,.86)}42%{transform:translateY(-28px) scale(.94,1.08)}68%{transform:scale(1.1,.88)}84%{transform:scale(.97,1.03)}}
-@keyframes spin{0%,100%{transform:none}25%{transform:translateY(-10px) scaleX(.08)}50%{transform:translateY(-14px) scaleX(-1)}75%{transform:translateY(-10px) scaleX(-.08)}}
-@keyframes shy{0%,100%{transform:none}20%,60%{transform:rotate(-6deg) scale(.96,1.02)}40%,80%{transform:rotate(-3deg) scale(.96,1.02)}}
+@keyframes padL{50%{transform:rotate(-16deg)}}
+@keyframes padR{50%{transform:rotate(16deg)}}
+@keyframes swim{0%,100%{transform:none}18%{transform:translateX(38px) translateY(-4px) rotate(6deg)}26%{transform:translateX(42px) rotate(0)}46%{transform:translateX(-20px) translateY(5px) rotate(-6deg)}66%{transform:translateX(-84px) translateY(-3px) rotate(-6deg)}74%{transform:translateX(-88px) rotate(0)}90%{transform:translateX(-18px) translateY(3px) rotate(6deg)}}
+@keyframes bow{0%,100%{transform:none}45%{transform:translateY(5px) scale(1.03,.9)}}
+@keyframes rub{to{transform:translateY(-2.5px)}}
 @keyframes duck{0%,100%{transform:none}30%,70%{transform:translateY(4px) scale(1.07,.84)}}
 @keyframes peek{0%,100%{transform:none}30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
 @keyframes shut{0%,100%{transform:none}20%,80%{transform:scaleY(.12)}}
 @keyframes look{0%,100%{transform:none}25%,45%{transform:translateX(-4px)}60%,85%{transform:translateX(4px)}}
-@keyframes heart{0%{opacity:0;transform:scale(.3)}20%{opacity:1;transform:translateY(-8px) scale(1.15)}100%{opacity:0;transform:translateY(-60px) rotate(var(--r)) scale(.9)}}
 .stars{display:flex;justify-content:center;gap:8px;margin:2px 0 8px}
 .stars svg{width:38px;height:38px;fill:#2a2f86;stroke:#4a55c4;stroke-width:1.2;transition:.3s}
 .stars svg.lit{fill:#ffe45a;stroke:#fff6b0;filter:drop-shadow(0 0 8px #ffd23a) drop-shadow(0 0 16px rgba(255,220,80,.6));animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
@@ -881,7 +883,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <g class="eyes"><g class="ey"><circle cx="191" cy="90" r="4" fill="#222"/><circle cx="209" cy="90" r="4" fill="#222"/></g></g>
           <path d="M186 80l9-3M214 80l-9-3M194 104q6-4 12 0" fill="none"/><path d="M188 97q-2 8 1 12" fill="none" stroke="#3aa0e0"/><path d="M212 97q2 8-1 12" fill="none" stroke="#3aa0e0"/>
           <path d="M200 118l-10 28h20z" fill="#eafbe9"/><path d="M200 120v26" fill="none"/>
-          <path class="fl" d="M190 140q-14 6-24-4" fill="none"/><path class="fr" d="M210 140q14 6 24-4" fill="none"/>
+          <path class="fl arm" d="M190 140q-14 6-24-4" fill="none"/><path class="fr arm" d="M210 140q14 6 24-4" fill="none"/>
           <path d="M168 120l-6-6M232 120l6-6" fill="none" stroke="#f0b400"/>
         </g>
         <g class="mz bob" data-k="2" hidden>
@@ -899,7 +901,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
         <g class="mz bob" data-k="3" id="pix" hidden shape-rendering="crispEdges"></g>
         <g class="mz bob" data-k="4" hidden>
           <path d="M152 156A48 48 0 0 1 248 156Z" fill="#2fae6f"/><path d="M176 156l12-22 12 22zM200 156l12-22 12 22z" fill="#1f8a5c"/>
-          <path class="fl" d="M160 156l-10 14h22z" fill="#8fe0a8"/><path class="fr" d="M240 156l10 14h-22z" fill="#8fe0a8"/>
+          <path class="fl arm" d="M160 156l-10 14h22z" fill="#8fe0a8"/><path class="fr arm" d="M240 156l10 14h-22z" fill="#8fe0a8"/>
           <circle cx="200" cy="90" r="26" fill="#8fe0a8"/>
           <g class="eyes"><g class="ey"><circle cx="189" cy="88" r="7.5" fill="#fff"/><circle cx="211" cy="88" r="7.5" fill="#fff"/><circle cx="189" cy="90" r="4.2" fill="#10131f"/><circle cx="211" cy="90" r="4.2" fill="#10131f"/></g></g>
           <path d="M181 96l-3 10h6zM219 96l-3 10h6z" fill="#5cc8ff"/><path d="M180 78l12-4M220 78l-12-4" stroke="#10131f" stroke-width="3" stroke-linecap="round"/>
@@ -1194,7 +1196,7 @@ window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: 
 <script>
 {
 const $=s=>document.querySelector(s);
-const APP={ver:"1.1.2",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.1.3",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？"},
@@ -1591,33 +1593,34 @@ function heroLive(){
  const sv=$("#heroSvg");if(!sv)return;
  const RM=matchMedia("(prefers-reduced-motion: reduce)"),NS="http://www.w3.org/2000/svg";
  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
- const mzs=[...sv.querySelectorAll(".mz")],ml=mk("g",{class:"ml"});mzs[0].before(ml);
+ const mzs=[...sv.querySelectorAll(".mz")],ml=mk("g",{class:"ml"}),sw=mk("g",{class:"sw"});mzs[0].before(ml);ml.appendChild(sw);
  const B=[[172,114],[183,101],[180,104],[183,112],[178,101],[174,110]];
- mzs.forEach(g=>{const rx=mk("g",{class:"rx"}),br=mk("g",{class:"br"});while(g.firstChild)br.appendChild(g.firstChild);
-  const[bx,by]=B[+g.dataset.k]||[178,104],bl=mk("g",{class:"blush",fill:"#ff7fa6",stroke:"none"});
+ // 合十的雙鰭（迷因臉本來就雙手合十，不另外畫）：[胸口 y, 填色, 線色, 線寬]
+ const P=[null,[124,"#bfe9c9","#222",2.4],[126,"#8fe0a8","#5fb987",2],[127,"#8fe0a8","#10131f",2],[126,"#5fbf86","none",0],[134,"#bdf2cb","#5fb987",1.8]];
+ mzs.forEach(g=>{const k=+g.dataset.k,rx=mk("g",{class:"rx"}),br=mk("g",{class:"br"});while(g.firstChild)br.appendChild(g.firstChild);
+  const[bx,by]=B[k]||[178,104],bl=mk("g",{class:"blush",fill:"#ff7fa6",stroke:"none"});
   bl.append(mk("ellipse",{cx:bx,cy:by,rx:7,ry:4}),mk("ellipse",{cx:400-bx,cy:by,rx:7,ry:4}));br.appendChild(bl);
-  rx.appendChild(br);g.appendChild(rx);ml.appendChild(g);g.addEventListener("click",tap);
-  rx.addEventListener("animationend",e=>{if(e.target===rx)rx.setAttribute("class","rx")})});
+  if(P[k]){const[y,f,st,w]=P[k],h=mk("g",{class:"pfin",fill:f,stroke:st,"stroke-width":w});
+   h.append(mk("ellipse",{cx:195.5,cy:y,rx:5.5,ry:12,transform:`rotate(16 195.5 ${y})`}),mk("ellipse",{cx:204.5,cy:y,rx:5.5,ry:12,transform:`rotate(-16 204.5 ${y})`}));br.appendChild(h)}
+  rx.appendChild(br);g.appendChild(rx);sw.appendChild(g);g.addEventListener("click",tap)});
  const bub=sv.querySelector(".bub text"),orig=bub.textContent;let bt;
- const say=t=>{bub.textContent=t;clearTimeout(bt);bt=setTimeout(()=>bub.textContent=orig,2400)};
- const act=n=>{const r=sv.querySelector(".mz:not([hidden]) .rx");if(!r)return;r.setAttribute("class","rx");r.getBoundingClientRect();r.setAttribute("class","rx "+n)};
- const hearts=n=>{if(RM.matches)return;for(let i=0;i<n;i++){const w=mk("g",{transform:`translate(${170+Math.random()*60|0} ${62+Math.random()*30|0})`}),h=mk("path",{class:"ht",d:"M0 6C-10-2-8-10-3-10C-1-10 0-8 0-7C0-8 1-10 3-10C8-10 10-2 0 6Z",style:`--r:${Math.random()*50-25|0}deg;animation-delay:${i*.12}s`});w.appendChild(h);sv.appendChild(w);setTimeout(()=>w.remove(),1500+i*120)}};
- const RE=[["hop",2,()=>L("嘿咻！","Boing!")],["hop",5,()=>L("愛你喔♡","Love you♡")],["shy",1,()=>L("討厭啦～害羞","Hehe, stop~")],["spin",0,()=>L("轉一圈～","Wheee~")],["shy",0,()=>L("好癢喔！","That tickles!")]];
- let last=-1,it;
- function tap(){ask();let i;do i=Math.random()*RE.length|0;while(i===last);last=i;const[n,h,t]=RE[i];say(t());act(n);hearts(h);idle()}
- const idle=()=>{clearTimeout(it);it=setTimeout(()=>{if(!document.hidden&&!RM.matches&&sv.getBoundingClientRect().bottom>0)act(Math.random()<.55?"duck":"peek");idle()},6000+Math.random()*5000)};idle();
+ const say=t=>{bub.textContent=t;clearTimeout(bt);bt=setTimeout(()=>bub.textContent=orig,2600)};
+ const cur=()=>sv.querySelector(".mz:not([hidden]) .rx");
+ const set=(r,c)=>{r.setAttribute("class","rx");r.getBoundingClientRect();r.setAttribute("class","rx "+c)};
+ const LINES=[()=>L("拜託不要碰我～","Please, no touch!"),()=>L("拜託拜託啦～","Pretty please~"),()=>L("看就好，不要摸","Look, don't touch"),()=>L("我會怕怕啦…","I get scared…")];
+ let pt=0,n=0,it;
+ const pray=(ms,c)=>{const r=cur();if(!r)return;sw.classList.add("hold");set(r,c);clearTimeout(pt);pt=setTimeout(()=>{r.setAttribute("class","rx");sw.classList.remove("hold");pt=0;n=0},ms)};
+ function tap(){n++;pray(2400,"praying"+(n>1?" plead":""));say(LINES[(n-1)%LINES.length]());idle()}
+ const idle=()=>{clearTimeout(it);it=setTimeout(()=>{if(!pt&&!document.hidden&&!RM.matches&&sv.getBoundingClientRect().bottom>0){const q=Math.random();if(q<.35)pray(2100,"praying");else{const r=cur();r&&set(r,q<.7?"duck":"peek")}}idle()},5000+Math.random()*5000)};idle();
  let tx=0,ty=0,raf=0;
  const setP=(x,y)=>{if(RM.matches)x=y=0;tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(()=>{raf=0;sv.style.setProperty("--px",tx.toFixed(3));sv.style.setProperty("--py",ty.toFixed(3))})};
- sv.addEventListener("pointermove",e=>{const r=sv.getBoundingClientRect();setP((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
+ sv.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=sv.getBoundingClientRect();setP((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
  sv.addEventListener("pointerleave",()=>setP(0,0));
- let y0=null,lastA=null;
+ let x0=0,y0=0,lastA=null;
  const ori=e=>{if(e.gamma==null||e.beta==null)return;const a=(screen.orientation&&screen.orientation.angle)||+window.orientation||0;
   let x=e.gamma,y=e.beta;if(a===90){x=e.beta;y=-e.gamma}else if(a===270||a===-90){x=-e.beta;y=e.gamma}
-  if(a!==lastA){lastA=a;y0=y}y0+=(y-y0)*.02;setP(x/25,(y-y0)/20)};
- let on=false;const listen=()=>{if(!on){on=true;addEventListener("deviceorientation",ori)}};
- const D=window.DeviceOrientationEvent,needP=D&&typeof D.requestPermission==="function";
- if(D&&!needP)listen();
- let asked=false;function ask(){if(asked||!needP||RM.matches)return;asked=true;D.requestPermission().then(s=>{if(s==="granted")listen()}).catch(()=>{})}}
+  if(a!==lastA){lastA=a;x0=x;y0=y}x0+=(x-x0)*.004;y0+=(y-y0)*.004;setP((x-x0)/18,(y-y0)/18)};
+ const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission!=="function")addEventListener("deviceorientation",ori)}
 /* ---------- 小琉畫風切換 ---------- */
 {const PX=[".....KKKKKK.....","....KGGGGGGK....","...KGWWGGWWGK...","...KGWKGGWKGK...","...KBGGGGGGBK...","...KBPGKKGPBK...","....KGGLLGGK....","..KKSKLLLLKSKK..",".KSSSKLLLLKSSSK.",".KSDSSKLLKSSDSK.",".KSSSDSKKSDSSSK.","..KSSSSSSSSSSK..","..KGK......KGK..","..KK........KK.."];
  const C={K:"#10131f",G:"#8fe0a8",L:"#d9ffe0",D:"#1f8a5c",S:"#3fbf7f",W:"#fff",B:"#5cc8ff",P:"#ff9aa8"},z=6.5,x0=200-8*z,y0=122-7*z;
