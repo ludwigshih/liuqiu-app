@@ -1,5 +1,5 @@
 /* 小琉球你了！Service Worker：App 本體預先快取；字型與 AI 模型用到才快取 */
-const VER="liuqiu-1.1.1";
+const VER="liuqiu-1.1.2";
 const CORE=["./","index.html","manifest.webmanifest","favicon.svg","favicon-32.png","icon-180.png","icon-192.png","icon-512.png","icon-maskable-192.png","icon-maskable-512.png","logo.svg"];
 const MP="liuqiu-mp-1",FONT="liuqiu-fonts-1";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(CORE)).then(()=>self.registration.active?null:self.skipWaiting()))});

@@ -190,6 +190,40 @@ header h1::after{font-family:"Noto Sans TC",sans-serif}
 .hero svg.night .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:200px 120px}
 .hero svg.night .tw{animation:tw 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}@keyframes tw{50%{opacity:.25}}
+/* ===== 小琉活起來：眨眼、呼吸、划鰭、點擊反應、傾斜視差 ===== */
+#heroSvg{--px:0;--py:0;touch-action:pan-y}
+#heroSvg .bk{transform:translate(calc(var(--px)*-7px),calc(var(--py)*-4px)) scale(1.04);transform-origin:200px 125px;transition:transform .3s ease-out}
+#heroSvg .ml{transform:translate(calc(var(--px)*6px),calc(var(--py)*4px)) rotate(calc(var(--px)*3deg));transform-origin:200px 175px;transition:transform .3s ease-out}
+#heroSvg .bubw{transform:translate(calc(var(--px)*3px),calc(var(--py)*2px));transition:transform .3s ease-out}
+#heroSvg .eyes{transform:translate(calc(var(--px)*2.5px),calc(var(--py)*2px));transition:transform .3s ease-out}
+#heroSvg .ey{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.8s infinite}
+#heroSvg .br{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+html[data-skin="3"] #heroSvg .br{animation-timing-function:steps(3)}
+#heroSvg .fl,#heroSvg .fr{transform-box:fill-box;transform-origin:100% 30%;animation:padL 1.8s ease-in-out infinite}
+#heroSvg .fr{transform-origin:0% 30%;animation-name:padR}
+#heroSvg .rx{transform-box:fill-box;transform-origin:50% 100%}
+#heroSvg .rx.hop{animation:hop .75s cubic-bezier(.3,.7,.4,1)}
+#heroSvg .rx.spin{animation:spin .9s ease-in-out;transform-origin:50% 50%}
+#heroSvg .rx.shy{animation:shy 1.4s ease-in-out}
+#heroSvg .rx.duck{animation:duck 1.2s ease-in-out}
+#heroSvg .rx.peek{animation:peek 1.8s ease-in-out}
+#heroSvg .shy .ey,#heroSvg .duck .ey{animation:shut 1.3s ease-in-out}
+#heroSvg .peek .eyes{animation:look 1.8s ease-in-out}
+#heroSvg .blush{opacity:0;transition:opacity .3s}
+#heroSvg .shy .blush{opacity:.85}
+#heroSvg .ht{fill:#ff6b9a;stroke:#fff;stroke-width:1.5;transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:heart 1.3s ease-out forwards;pointer-events:none}
+@keyframes blink{0%,90%,96%,100%{transform:none}93%{transform:scaleY(.1)}}
+@keyframes breathe{50%{transform:scale(1.025,.975)}}
+@keyframes padL{50%{transform:rotate(-14deg)}}
+@keyframes padR{50%{transform:rotate(14deg)}}
+@keyframes hop{0%,100%{transform:none}15%{transform:scale(1.12,.86)}42%{transform:translateY(-28px) scale(.94,1.08)}68%{transform:scale(1.1,.88)}84%{transform:scale(.97,1.03)}}
+@keyframes spin{0%,100%{transform:none}25%{transform:translateY(-10px) scaleX(.08)}50%{transform:translateY(-14px) scaleX(-1)}75%{transform:translateY(-10px) scaleX(-.08)}}
+@keyframes shy{0%,100%{transform:none}20%,60%{transform:rotate(-6deg) scale(.96,1.02)}40%,80%{transform:rotate(-3deg) scale(.96,1.02)}}
+@keyframes duck{0%,100%{transform:none}30%,70%{transform:translateY(4px) scale(1.07,.84)}}
+@keyframes peek{0%,100%{transform:none}30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+@keyframes shut{0%,100%{transform:none}20%,80%{transform:scaleY(.12)}}
+@keyframes look{0%,100%{transform:none}25%,45%{transform:translateX(-4px)}60%,85%{transform:translateX(4px)}}
+@keyframes heart{0%{opacity:0;transform:scale(.3)}20%{opacity:1;transform:translateY(-8px) scale(1.15)}100%{opacity:0;transform:translateY(-60px) rotate(var(--r)) scale(.9)}}
 .stars{display:flex;justify-content:center;gap:8px;margin:2px 0 8px}
 .stars svg{width:38px;height:38px;fill:#2a2f86;stroke:#4a55c4;stroke-width:1.2;transition:.3s}
 .stars svg.lit{fill:#ffe45a;stroke:#fff6b0;filter:drop-shadow(0 0 8px #ffd23a) drop-shadow(0 0 16px rgba(255,220,80,.6));animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
@@ -822,20 +856,20 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
         <circle cx="200" cy="118" r="70" fill="none" stroke="#9ff4ff" stroke-width="2.5" opacity=".8"/>
         <circle cx="200" cy="118" r="60" fill="none" stroke="#9ff4ff" stroke-width="1" opacity=".5" stroke-dasharray="3 6"/></g>
         <g class="mz bob" data-k="0" stroke="#10131f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-          <ellipse cx="180" cy="160" rx="11" ry="8" fill="#9fe6b2"/><ellipse cx="222" cy="160" rx="11" ry="8" fill="#9fe6b2"/>
+          <ellipse class="fl" cx="180" cy="160" rx="11" ry="8" fill="#9fe6b2"/><ellipse class="fr" cx="222" cy="160" rx="11" ry="8" fill="#9fe6b2"/>
           <ellipse cx="200" cy="140" rx="42" ry="31" fill="url(#shell)"/>
           <path d="M200 118l12 8v14l-12 8-12-8v-14z M175 130l9 6v12M225 130l-9 6v12" fill="none" stroke="#16704a" stroke-width="2.5"/>
           <path d="M188 66 q-26 4-28 30 q0 26 40 28 q40-2 40-28 q-2-26-28-30z" fill="#b8f0c6"/>
           <path d="M175 81l15-8M225 81l-15-8" stroke-width="4"/>
-          <ellipse cx="186" cy="94" rx="11" ry="12.5" fill="#fff"/><ellipse cx="214" cy="94" rx="11" ry="12.5" fill="#fff"/>
+          <g class="eyes"><g class="ey"><ellipse cx="186" cy="94" rx="11" ry="12.5" fill="#fff"/><ellipse cx="214" cy="94" rx="11" ry="12.5" fill="#fff"/>
           <circle cx="187" cy="97" r="8" fill="#10131f" stroke="none"/><circle cx="213" cy="97" r="8" fill="#10131f" stroke="none"/>
           <circle cx="190" cy="93" r="3.2" fill="#fff" stroke="none"/><circle cx="216" cy="93" r="3.2" fill="#fff" stroke="none"/>
-          <circle cx="184.5" cy="100.5" r="1.6" fill="#fff" stroke="none"/><circle cx="210.5" cy="100.5" r="1.6" fill="#fff" stroke="none"/>
+          <circle cx="184.5" cy="100.5" r="1.6" fill="#fff" stroke="none"/><circle cx="210.5" cy="100.5" r="1.6" fill="#fff" stroke="none"/></g></g>
           <path d="M176 104q-3 10 0 18q4 6 6-1q1-8-6-17z" fill="#8fdcff" stroke-width="2"/>
           <path d="M224 104q3 10 0 18q-4 6-6-1q-1-8 6-17z" fill="#8fdcff" stroke-width="2"/>
           <path d="M193 110q2.5-3 5 0t5 0t5 0" fill="none" stroke-width="2.6"/>
-          <path d="M191 140Q176 148 164 134M209 140Q224 148 236 134" fill="none" stroke-width="13"/>
-          <path d="M191 140Q176 148 164 134M209 140Q224 148 236 134" fill="none" stroke="#b8f0c6" stroke-width="7"/>
+          <g class="fl"><path d="M191 140Q176 148 164 134" fill="none" stroke-width="13"/><path d="M191 140Q176 148 164 134" fill="none" stroke="#b8f0c6" stroke-width="7"/></g>
+          <g class="fr"><path d="M209 140Q224 148 236 134" fill="none" stroke-width="13"/><path d="M209 140Q224 148 236 134" fill="none" stroke="#b8f0c6" stroke-width="7"/></g>
           <path d="M199.5 121C191 126 186 135 187.5 143C189 148 195 149 199.5 147Z" fill="#c9f7d2"/>
           <path d="M200.5 121C209 126 214 135 212.5 143C211 148 205 149 200.5 147Z" fill="#b8f0c6"/>
           <g stroke="#fff3b0" stroke-width="2.4"><path d="M172 122l-8-4M228 122l8-4M168 132h-8M232 132h8"/></g>
@@ -844,20 +878,20 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <ellipse cx="203" cy="143" rx="40" ry="28" fill="#bfe9c9" stroke="none"/><ellipse cx="200" cy="140" rx="40" ry="28" fill="none"/>
           <path d="M184 128q16-10 32 0M178 146q22 8 44 0" fill="none"/>
           <circle cx="203" cy="95" r="25" fill="#dff7e4" stroke="none"/><circle cx="200" cy="92" r="25" fill="none"/>
-          <circle cx="191" cy="90" r="4" fill="#222"/><circle cx="209" cy="90" r="4" fill="#222"/>
+          <g class="eyes"><g class="ey"><circle cx="191" cy="90" r="4" fill="#222"/><circle cx="209" cy="90" r="4" fill="#222"/></g></g>
           <path d="M186 80l9-3M214 80l-9-3M194 104q6-4 12 0" fill="none"/><path d="M188 97q-2 8 1 12" fill="none" stroke="#3aa0e0"/><path d="M212 97q2 8-1 12" fill="none" stroke="#3aa0e0"/>
           <path d="M200 118l-10 28h20z" fill="#eafbe9"/><path d="M200 120v26" fill="none"/>
-          <path d="M190 140q-14 6-24-4M210 140q14 6 24-4" fill="none"/>
+          <path class="fl" d="M190 140q-14 6-24-4" fill="none"/><path class="fr" d="M210 140q14 6 24-4" fill="none"/>
           <path d="M168 120l-6-6M232 120l6-6" fill="none" stroke="#f0b400"/>
         </g>
         <g class="mz bob" data-k="2" hidden>
           <g stroke="#fff" stroke-width="14" stroke-linejoin="round" fill="#fff" filter="url(#dsh)">
-            <ellipse cx="200" cy="142" rx="44" ry="32"/><circle cx="200" cy="92" r="28"/><ellipse cx="178" cy="166" rx="12" ry="8"/><ellipse cx="222" cy="166" rx="12" ry="8"/>
+            <ellipse cx="200" cy="142" rx="44" ry="32"/><circle cx="200" cy="92" r="28"/><ellipse class="fl" cx="178" cy="166" rx="12" ry="8"/><ellipse class="fr" cx="222" cy="166" rx="12" ry="8"/>
           </g>
-          <ellipse cx="178" cy="166" rx="12" ry="8" fill="#6fd08f"/><ellipse cx="222" cy="166" rx="12" ry="8" fill="#6fd08f"/>
+          <ellipse class="fl" cx="178" cy="166" rx="12" ry="8" fill="#6fd08f"/><ellipse class="fr" cx="222" cy="166" rx="12" ry="8" fill="#6fd08f"/>
           <ellipse cx="200" cy="142" rx="44" ry="32" fill="url(#shell)"/><ellipse cx="186" cy="126" rx="18" ry="7" fill="#fff" opacity=".55"/>
           <circle cx="200" cy="92" r="28" fill="url(#skin)"/><ellipse cx="190" cy="76" rx="10" ry="5" fill="#fff" opacity=".7"/>
-          <ellipse cx="189" cy="93" rx="6" ry="8" fill="#15204a"/><ellipse cx="211" cy="93" rx="6" ry="8" fill="#15204a"/><circle cx="191" cy="90" r="2.4" fill="#fff"/><circle cx="213" cy="90" r="2.4" fill="#fff"/>
+          <g class="eyes"><g class="ey"><ellipse cx="189" cy="93" rx="6" ry="8" fill="#15204a"/><ellipse cx="211" cy="93" rx="6" ry="8" fill="#15204a"/><circle cx="191" cy="90" r="2.4" fill="#fff"/><circle cx="213" cy="90" r="2.4" fill="#fff"/></g></g>
           <ellipse cx="180" cy="104" rx="5" ry="3" fill="#ff9aa8"/><ellipse cx="220" cy="104" rx="5" ry="3" fill="#ff9aa8"/>
           <path d="M195 107q5 3 10 0" fill="none" stroke="#15204a" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M200 118c-10 8-14 20-12 28h24c2-8-2-20-12-28z" fill="#d9ffe0" stroke="#5fb987" stroke-width="2"/><path d="M200 120v26" stroke="#5fb987" stroke-width="1.6"/>
@@ -865,25 +899,25 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
         <g class="mz bob" data-k="3" id="pix" hidden shape-rendering="crispEdges"></g>
         <g class="mz bob" data-k="4" hidden>
           <path d="M152 156A48 48 0 0 1 248 156Z" fill="#2fae6f"/><path d="M176 156l12-22 12 22zM200 156l12-22 12 22z" fill="#1f8a5c"/>
-          <path d="M160 156l-10 14h22zM240 156l10 14h-22z" fill="#8fe0a8"/>
+          <path class="fl" d="M160 156l-10 14h22z" fill="#8fe0a8"/><path class="fr" d="M240 156l10 14h-22z" fill="#8fe0a8"/>
           <circle cx="200" cy="90" r="26" fill="#8fe0a8"/>
-          <circle cx="189" cy="88" r="7.5" fill="#fff"/><circle cx="211" cy="88" r="7.5" fill="#fff"/><circle cx="189" cy="90" r="4.2" fill="#10131f"/><circle cx="211" cy="90" r="4.2" fill="#10131f"/>
+          <g class="eyes"><g class="ey"><circle cx="189" cy="88" r="7.5" fill="#fff"/><circle cx="211" cy="88" r="7.5" fill="#fff"/><circle cx="189" cy="90" r="4.2" fill="#10131f"/><circle cx="211" cy="90" r="4.2" fill="#10131f"/></g></g>
           <path d="M181 96l-3 10h6zM219 96l-3 10h6z" fill="#5cc8ff"/><path d="M180 78l12-4M220 78l-12-4" stroke="#10131f" stroke-width="3" stroke-linecap="round"/>
           <rect x="195" y="104" width="10" height="3" rx="1.5" fill="#10131f"/>
           <path d="M200 116l-12 34h24z" fill="#d9ffe0"/><path d="M200 118v32" stroke="#8fe0a8" stroke-width="2"/>
         </g>
         <g class="mz bob" data-k="5" hidden>
-          <ellipse cx="200" cy="154" rx="30" ry="18" fill="url(#shell)" stroke="#2c8a5d" stroke-width="2"/><ellipse cx="184" cy="168" rx="8" ry="5" fill="url(#skin)"/><ellipse cx="216" cy="168" rx="8" ry="5" fill="url(#skin)"/>
+          <ellipse cx="200" cy="154" rx="30" ry="18" fill="url(#shell)" stroke="#2c8a5d" stroke-width="2"/><ellipse class="fl" cx="184" cy="168" rx="8" ry="5" fill="url(#skin)"/><ellipse class="fr" cx="216" cy="168" rx="8" ry="5" fill="url(#skin)"/>
           <circle cx="200" cy="96" r="38" fill="url(#skin)" stroke="#5fb987" stroke-width="2"/>
-          <ellipse cx="186" cy="98" rx="9" ry="11" fill="#2a2350"/><ellipse cx="214" cy="98" rx="9" ry="11" fill="#2a2350"/>
-          <circle cx="189" cy="93" r="4" fill="#fff"/><circle cx="217" cy="93" r="4" fill="#fff"/><circle cx="183" cy="103" r="2" fill="#fff"/><circle cx="211" cy="103" r="2" fill="#fff"/>
+          <g class="eyes"><g class="ey"><ellipse cx="186" cy="98" rx="9" ry="11" fill="#2a2350"/><ellipse cx="214" cy="98" rx="9" ry="11" fill="#2a2350"/>
+          <circle cx="189" cy="93" r="4" fill="#fff"/><circle cx="217" cy="93" r="4" fill="#fff"/><circle cx="183" cy="103" r="2" fill="#fff"/><circle cx="211" cy="103" r="2" fill="#fff"/></g></g>
           <path d="M184 86q4-4 10-2M216 86q-4-4-10-2" fill="none" stroke="#2a2350" stroke-width="2" stroke-linecap="round"/>
           <ellipse cx="174" cy="110" rx="8" ry="4.5" fill="#ff8fb0" opacity=".85"/><ellipse cx="226" cy="110" rx="8" ry="4.5" fill="#ff8fb0" opacity=".85"/>
           <path d="M194 112q3 3 6 0q3 3 6 0" fill="none" stroke="#2a2350" stroke-width="2" stroke-linecap="round"/>
           <path d="M200 124c-7 5-10 13-8 20h16c2-7-1-15-8-20z" fill="#e6ffea" stroke="#5fb987" stroke-width="1.8"/>
           <g fill="#fff6a8"><path d="M240 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M160 74l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g>
         </g>
-        <g class="bub" transform="translate(300 50)"><rect x="-70" y="-18" width="140" height="36" rx="18" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2"/><path d="M-30 18l-8 12 18-12z" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2" stroke-linejoin="round"/><path d="M-36 16.5h20" stroke="#1a2a78" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-size="15" fill="#bff6ff" style="font-family:Huninn,'Noto Sans TC',sans-serif">求你…石頭放下啦</text></g>
+        <g class="bubw"><g class="bub" transform="translate(300 50)"><rect x="-70" y="-18" width="140" height="36" rx="18" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2"/><path d="M-30 18l-8 12 18-12z" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2" stroke-linejoin="round"/><path d="M-36 16.5h20" stroke="#1a2a78" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-size="15" fill="#bff6ff" style="font-family:Huninn,'Noto Sans TC',sans-serif">求你…石頭放下啦</text></g></g>
       </svg>
       <button class="ghost" id="styleBtn" aria-label="換小琉畫風">換畫風・迷因臉</button>
       <div class="txt">
@@ -1160,7 +1194,7 @@ window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: 
 <script>
 {
 const $=s=>document.querySelector(s);
-const APP={ver:"1.1.1",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.1.2",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？"},
@@ -1552,10 +1586,43 @@ $("#coupons").onclick=e=>{const b=e.target.closest("[data-r]");if(!b||b.disabled
 $("#mX").onclick=()=>$("#modal").classList.remove("on");
 $("#reset").onclick=()=>{if($("#reset").dataset.k){S={pts:0,log:[],quiz:{},red:[],set:S.set,onb:S.onb,style:S.style};save();renderPts();renderCards();$("#reset").textContent="清除點數（重新試玩）";delete $("#reset").dataset.k;toast("已清除")}else{$("#reset").dataset.k=1;$("#reset").textContent="再按一次確認清除"}};
 
+/* ---------- 小琉活起來：點擊反應、閒置小動作、傾斜／滑動視差 ---------- */
+function heroLive(){
+ const sv=$("#heroSvg");if(!sv)return;
+ const RM=matchMedia("(prefers-reduced-motion: reduce)"),NS="http://www.w3.org/2000/svg";
+ const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ const mzs=[...sv.querySelectorAll(".mz")],ml=mk("g",{class:"ml"});mzs[0].before(ml);
+ const B=[[172,114],[183,101],[180,104],[183,112],[178,101],[174,110]];
+ mzs.forEach(g=>{const rx=mk("g",{class:"rx"}),br=mk("g",{class:"br"});while(g.firstChild)br.appendChild(g.firstChild);
+  const[bx,by]=B[+g.dataset.k]||[178,104],bl=mk("g",{class:"blush",fill:"#ff7fa6",stroke:"none"});
+  bl.append(mk("ellipse",{cx:bx,cy:by,rx:7,ry:4}),mk("ellipse",{cx:400-bx,cy:by,rx:7,ry:4}));br.appendChild(bl);
+  rx.appendChild(br);g.appendChild(rx);ml.appendChild(g);g.addEventListener("click",tap);
+  rx.addEventListener("animationend",e=>{if(e.target===rx)rx.setAttribute("class","rx")})});
+ const bub=sv.querySelector(".bub text"),orig=bub.textContent;let bt;
+ const say=t=>{bub.textContent=t;clearTimeout(bt);bt=setTimeout(()=>bub.textContent=orig,2400)};
+ const act=n=>{const r=sv.querySelector(".mz:not([hidden]) .rx");if(!r)return;r.setAttribute("class","rx");r.getBoundingClientRect();r.setAttribute("class","rx "+n)};
+ const hearts=n=>{if(RM.matches)return;for(let i=0;i<n;i++){const w=mk("g",{transform:`translate(${170+Math.random()*60|0} ${62+Math.random()*30|0})`}),h=mk("path",{class:"ht",d:"M0 6C-10-2-8-10-3-10C-1-10 0-8 0-7C0-8 1-10 3-10C8-10 10-2 0 6Z",style:`--r:${Math.random()*50-25|0}deg;animation-delay:${i*.12}s`});w.appendChild(h);sv.appendChild(w);setTimeout(()=>w.remove(),1500+i*120)}};
+ const RE=[["hop",2,()=>L("嘿咻！","Boing!")],["hop",5,()=>L("愛你喔♡","Love you♡")],["shy",1,()=>L("討厭啦～害羞","Hehe, stop~")],["spin",0,()=>L("轉一圈～","Wheee~")],["shy",0,()=>L("好癢喔！","That tickles!")]];
+ let last=-1,it;
+ function tap(){ask();let i;do i=Math.random()*RE.length|0;while(i===last);last=i;const[n,h,t]=RE[i];say(t());act(n);hearts(h);idle()}
+ const idle=()=>{clearTimeout(it);it=setTimeout(()=>{if(!document.hidden&&!RM.matches&&sv.getBoundingClientRect().bottom>0)act(Math.random()<.55?"duck":"peek");idle()},6000+Math.random()*5000)};idle();
+ let tx=0,ty=0,raf=0;
+ const setP=(x,y)=>{if(RM.matches)x=y=0;tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(()=>{raf=0;sv.style.setProperty("--px",tx.toFixed(3));sv.style.setProperty("--py",ty.toFixed(3))})};
+ sv.addEventListener("pointermove",e=>{const r=sv.getBoundingClientRect();setP((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
+ sv.addEventListener("pointerleave",()=>setP(0,0));
+ let y0=null,lastA=null;
+ const ori=e=>{if(e.gamma==null||e.beta==null)return;const a=(screen.orientation&&screen.orientation.angle)||+window.orientation||0;
+  let x=e.gamma,y=e.beta;if(a===90){x=e.beta;y=-e.gamma}else if(a===270||a===-90){x=-e.beta;y=e.gamma}
+  if(a!==lastA){lastA=a;y0=y}y0+=(y-y0)*.02;setP(x/25,(y-y0)/20)};
+ let on=false;const listen=()=>{if(!on){on=true;addEventListener("deviceorientation",ori)}};
+ const D=window.DeviceOrientationEvent,needP=D&&typeof D.requestPermission==="function";
+ if(D&&!needP)listen();
+ let asked=false;function ask(){if(asked||!needP||RM.matches)return;asked=true;D.requestPermission().then(s=>{if(s==="granted")listen()}).catch(()=>{})}}
 /* ---------- 小琉畫風切換 ---------- */
 {const PX=[".....KKKKKK.....","....KGGGGGGK....","...KGWWGGWWGK...","...KGWKGGWKGK...","...KBGGGGGGBK...","...KBPGKKGPBK...","....KGGLLGGK....","..KKSKLLLLKSKK..",".KSSSKLLLLKSSSK.",".KSDSSKLLKSSDSK.",".KSSSDSKKSDSSSK.","..KSSSSSSSSSSK..","..KGK......KGK..","..KK........KK.."];
  const C={K:"#10131f",G:"#8fe0a8",L:"#d9ffe0",D:"#1f8a5c",S:"#3fbf7f",W:"#fff",B:"#5cc8ff",P:"#ff9aa8"},z=6.5,x0=200-8*z,y0=122-7*z;
- $("#pix").innerHTML=PX.map((r,y)=>[...r].map((c,x)=>C[c]?`<rect x="${x0+x*z}" y="${y0+y*z}" width="${z+.3}" height="${z+.3}" fill="${C[c]}"/>`:"").join("")).join("");
+ const px=(x,y,c)=>`<rect x="${x0+x*z}" y="${y0+y*z}" width="${z+.3}" height="${z+.3}" fill="${C[c]}"/>`,isE=(c,x,y)=>(y===2||y===3)&&x>4&&x<11&&(c==="W"||c==="K");
+ $("#pix").innerHTML=PX.map((r,y)=>[...r].map((c,x)=>C[c]?px(x,y,isE(c,x,y)?"G":c):"").join("")).join("")+'<g class="eyes"><g class="ey">'+PX.map((r,y)=>[...r].map((c,x)=>isE(c,x,y)?px(x,y,c):"").join("")).join("")+'</g></g>';
  const NM=["迷因臉","塗鴉風","貼紙風","像素風","幾何風","萌系風"];
  const setStyle=k=>{document.querySelectorAll("#heroSvg .mz").forEach(g=>g.toggleAttribute("hidden",+g.dataset.k!==k));$("#styleBtn").textContent="換畫風・"+NM[k];document.querySelectorAll(".skinseg button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===k)));S.style=k;save();document.documentElement.dataset.skin=k;const tc=["#0b1446","#fffdf7","#1c2245","#0b0d1c","#111111","#ffd6e4"][k];document.querySelector('meta[name=theme-color]').content=tc;pixelize();document.querySelectorAll('.kxl canvas').forEach(c=>c.remove());pixelMeme(document)};
  setStyle(+S.style||0);
@@ -1565,7 +1632,7 @@ $("#reset").onclick=()=>{if($("#reset").dataset.k){S={pts:0,log:[],quiz:{},red:[
  sb.onclick=e=>{e.stopPropagation();popOn(pop.hidden)};
  document.addEventListener("click",e=>{if(!pop.hidden&&!pop.contains(e.target))popOn(false)});
  addEventListener("keydown",e=>{if(e.key==="Escape")popOn(false)});
- document.querySelectorAll(".skinseg").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;setStyle(+b.dataset.k);toast(L("已換成","Style: ")+L(NM[+b.dataset.k],(window.__EN||{})[NM[+b.dataset.k]]||NM[+b.dataset.k]))}));document.querySelectorAll("#heroSvg .mz").forEach(g=>g.addEventListener("click",next));}
+ document.querySelectorAll(".skinseg").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;setStyle(+b.dataset.k);toast(L("已換成","Style: ")+L(NM[+b.dataset.k],(window.__EN||{})[NM[+b.dataset.k]]||NM[+b.dataset.k]))}));heroLive();}
 /* ---------- 景點地圖 ---------- */
 const CAT={tide:"潮間帶",cave:"洞穴岩石",view:"看海夕陽",port:"港口",cult:"人文"};
 const SPOTS=[
