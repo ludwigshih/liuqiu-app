@@ -212,7 +212,7 @@ html[data-skin="3"] #heroSvg .br{animation-timing-function:steps(3)}
 #heroSvg .pfin{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
 #heroSvg .praying .pfin{opacity:1;animation:rub .35s ease-in-out infinite alternate}
 .mz .rx:not(.praying) :is(.fl,.fr,.arm,.hands){display:none}
-.mz .rx.praying .lim{display:none}
+.mz .rx.praying :is(.lim,.happy){display:none}.mz .rx:not(.praying) .sad{display:none}
 .mz .lim :is(.lf,.rf,.lb,.rb){transform-box:fill-box;animation:limF 1.3s ease-in-out infinite}
 .mz .lim .lf{transform-origin:100% 70%}.mz .lim .rf{transform-origin:0% 70%;animation-name:limFR;animation-delay:-.65s}
 .mz .lim .lb{transform-origin:100% 0%;animation-name:limB;animation-delay:-.65s}.mz .lim .rb{transform-origin:0% 0%;animation-name:limBR}
@@ -922,14 +922,14 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <ellipse cx="200" cy="140" rx="42" ry="31" fill="url(#shell)"/>
           <path d="M200 118l12 8v14l-12 8-12-8v-14z M175 130l9 6v12M225 130l-9 6v12" fill="none" stroke="#16704a" stroke-width="2.5"/>
           <path d="M188 66 q-26 4-28 30 q0 26 40 28 q40-2 40-28 q-2-26-28-30z" fill="#b8f0c6"/>
-          <path d="M175 81l15-8M225 81l-15-8" stroke-width="4"/>
+          <path class="sad" d="M175 81l15-8M225 81l-15-8" stroke-width="4"/><path class="happy" d="M176 77q10-7 20-2M224 77q-10-7-20-2" fill="none" stroke-width="4"/>
           <g class="eyes"><g class="ey"><ellipse cx="186" cy="94" rx="11" ry="12.5" fill="#fff"/><ellipse cx="214" cy="94" rx="11" ry="12.5" fill="#fff"/>
           <circle cx="187" cy="97" r="8" fill="#10131f" stroke="none"/><circle cx="213" cy="97" r="8" fill="#10131f" stroke="none"/>
           <circle cx="190" cy="93" r="3.2" fill="#fff" stroke="none"/><circle cx="216" cy="93" r="3.2" fill="#fff" stroke="none"/>
           <circle cx="184.5" cy="100.5" r="1.6" fill="#fff" stroke="none"/><circle cx="210.5" cy="100.5" r="1.6" fill="#fff" stroke="none"/></g></g>
-          <path d="M176 104q-3 10 0 18q4 6 6-1q1-8-6-17z" fill="#8fdcff" stroke-width="2"/>
+          <g class="sad"><path d="M176 104q-3 10 0 18q4 6 6-1q1-8-6-17z" fill="#8fdcff" stroke-width="2"/>
           <path d="M224 104q3 10 0 18q-4 6-6-1q-1-8 6-17z" fill="#8fdcff" stroke-width="2"/>
-          <path d="M193 110q2.5-3 5 0t5 0t5 0" fill="none" stroke-width="2.6"/>
+          <path d="M193 110q2.5-3 5 0t5 0t5 0" fill="none" stroke-width="2.6"/></g><path class="happy" d="M189 106q11 12 22 0" fill="#ff8fa8" stroke-width="2.8"/>
           <g class="fl"><path d="M191 140Q176 148 164 134" fill="none" stroke-width="13"/><path d="M191 140Q176 148 164 134" fill="none" stroke="#b8f0c6" stroke-width="7"/></g>
           <g class="fr"><path d="M209 140Q224 148 236 134" fill="none" stroke-width="13"/><path d="M209 140Q224 148 236 134" fill="none" stroke="#b8f0c6" stroke-width="7"/></g>
           <g class="hands"><path d="M199.5 121C191 126 186 135 187.5 143C189 148 195 149 199.5 147Z" fill="#c9f7d2"/>
@@ -941,7 +941,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <path d="M184 128q16-10 32 0M178 146q22 8 44 0" fill="none"/>
           <circle cx="203" cy="95" r="25" fill="#dff7e4" stroke="none"/><circle cx="200" cy="92" r="25" fill="none"/>
           <g class="eyes"><g class="ey"><circle cx="191" cy="90" r="4" fill="#222"/><circle cx="209" cy="90" r="4" fill="#222"/></g></g>
-          <path d="M186 80l9-3M214 80l-9-3M194 104q6-4 12 0" fill="none"/><path d="M188 97q-2 8 1 12" fill="none" stroke="#3aa0e0"/><path d="M212 97q2 8-1 12" fill="none" stroke="#3aa0e0"/>
+          <g class="sad"><path d="M186 80l9-3M214 80l-9-3M194 104q6-4 12 0" fill="none"/><path d="M188 97q-2 8 1 12" fill="none" stroke="#3aa0e0"/><path d="M212 97q2 8-1 12" fill="none" stroke="#3aa0e0"/></g><path class="happy" d="M186 78q5-4 10-1M214 78q-5-4-10-1M189 99q11 11 22 0" fill="none" stroke-width="3"/>
           <g class="hands"><path d="M200 118l-10 28h20z" fill="#eafbe9"/><path d="M200 120v26" fill="none"/></g>
           <path class="fl arm" d="M190 140q-14 6-24-4" fill="none"/><path class="fr arm" d="M210 140q14 6 24-4" fill="none"/>
           <path class="hands" d="M168 120l-6-6M232 120l6-6" fill="none" stroke="#f0b400"/>
@@ -955,7 +955,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <circle cx="200" cy="92" r="28" fill="url(#skin)"/><ellipse cx="190" cy="76" rx="10" ry="5" fill="#fff" opacity=".7"/>
           <g class="eyes"><g class="ey"><ellipse cx="189" cy="93" rx="6" ry="8" fill="#15204a"/><ellipse cx="211" cy="93" rx="6" ry="8" fill="#15204a"/><circle cx="191" cy="90" r="2.4" fill="#fff"/><circle cx="213" cy="90" r="2.4" fill="#fff"/></g></g>
           <ellipse cx="180" cy="104" rx="5" ry="3" fill="#ff9aa8"/><ellipse cx="220" cy="104" rx="5" ry="3" fill="#ff9aa8"/>
-          <path d="M195 107q5 3 10 0" fill="none" stroke="#15204a" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="happy" d="M195 107q5 3 10 0" fill="none" stroke="#15204a" stroke-width="2.4" stroke-linecap="round"/><g class="sad"><path d="M195 109q5-4 10 0M182 80l9-3M218 80l-9-3" fill="none" stroke="#15204a" stroke-width="2.4" stroke-linecap="round"/><path d="M185 101q-3 7 0 10q3 2 3-2q0-4-3-8zM215 101q3 7 0 10q-3 2-3-2q0-4 3-8z" fill="#8fdcff" stroke="#15204a" stroke-width="1.2"/></g>
           <g class="hands"><path d="M200 118c-10 8-14 20-12 28h24c2-8-2-20-12-28z" fill="#d9ffe0" stroke="#5fb987" stroke-width="2"/><path d="M200 120v26" stroke="#5fb987" stroke-width="1.6"/></g>
         </g>
         <g class="mz bob" data-k="3" id="pix" hidden shape-rendering="crispEdges"></g>
@@ -964,8 +964,8 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <path class="fl arm" d="M160 156l-10 14h22z" fill="#8fe0a8"/><path class="fr arm" d="M240 156l10 14h-22z" fill="#8fe0a8"/>
           <circle cx="200" cy="90" r="26" fill="#8fe0a8"/>
           <g class="eyes"><g class="ey"><circle cx="189" cy="88" r="7.5" fill="#fff"/><circle cx="211" cy="88" r="7.5" fill="#fff"/><circle cx="189" cy="90" r="4.2" fill="#10131f"/><circle cx="211" cy="90" r="4.2" fill="#10131f"/></g></g>
-          <path d="M181 96l-3 10h6zM219 96l-3 10h6z" fill="#5cc8ff"/><path d="M180 78l12-4M220 78l-12-4" stroke="#10131f" stroke-width="3" stroke-linecap="round"/>
-          <rect x="195" y="104" width="10" height="3" rx="1.5" fill="#10131f"/>
+          <g class="sad"><path d="M181 96l-3 10h6zM219 96l-3 10h6z" fill="#5cc8ff"/><path d="M180 78l12-4M220 78l-12-4" stroke="#10131f" stroke-width="3" stroke-linecap="round"/>
+          <rect x="195" y="104" width="10" height="3" rx="1.5" fill="#10131f"/></g><path class="happy" d="M192 101h16l-8 8z" fill="#10131f"/>
           <g class="hands"><path d="M200 116l-12 34h24z" fill="#d9ffe0"/><path d="M200 118v32" stroke="#8fe0a8" stroke-width="2"/></g>
         </g>
         <g class="mz bob" data-k="5" hidden>
@@ -975,7 +975,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <circle cx="189" cy="93" r="4" fill="#fff"/><circle cx="217" cy="93" r="4" fill="#fff"/><circle cx="183" cy="103" r="2" fill="#fff"/><circle cx="211" cy="103" r="2" fill="#fff"/></g></g>
           <path d="M184 86q4-4 10-2M216 86q-4-4-10-2" fill="none" stroke="#2a2350" stroke-width="2" stroke-linecap="round"/>
           <ellipse cx="174" cy="110" rx="8" ry="4.5" fill="#ff8fb0" opacity=".85"/><ellipse cx="226" cy="110" rx="8" ry="4.5" fill="#ff8fb0" opacity=".85"/>
-          <path d="M194 112q3 3 6 0q3 3 6 0" fill="none" stroke="#2a2350" stroke-width="2" stroke-linecap="round"/>
+          <path class="happy" d="M194 112q3 3 6 0q3 3 6 0" fill="none" stroke="#2a2350" stroke-width="2" stroke-linecap="round"/><g class="sad"><path d="M195 115q5-4 10 0" fill="none" stroke="#2a2350" stroke-width="2" stroke-linecap="round"/><path d="M178 106q-3 7 0 10q3 2 3-2q0-4-3-8zM222 106q3 7 0 10q-3 2-3-2q0-4 3-8z" fill="#8fdcff" stroke="#5fb987" stroke-width="1.2"/></g>
           <path class="hands" d="M200 124c-7 5-10 13-8 20h16c2-7-1-15-8-20z" fill="#e6ffea" stroke="#5fb987" stroke-width="1.8"/>
           <g fill="#fff6a8"><path d="M240 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M160 74l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g>
         </g>
@@ -1269,7 +1269,7 @@ window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: 
 <script>
 {
 const $=s=>document.querySelector(s);
-const APP={ver:"1.2.2",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.2.3",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？"},
@@ -1703,7 +1703,7 @@ function heroLive(){
 {const PX=[".....KKKKKK.....","....KGGGGGGK....","...KGWWGGWWGK...","...KGWKGGWKGK...","...KBGGGGGGBK...","...KBPGKKGPBK...","....KGGLLGGK....","..KKSKLLLLKSKK..",".KSSSKLLLLKSSSK.",".KSDSSKLLKSSDSK.",".KSSSDSKKSDSSSK.","..KSSSSSSSSSSK..","..KGK......KGK..","..KK........KK.."];
  const C={K:"#10131f",G:"#8fe0a8",L:"#d9ffe0",D:"#1f8a5c",S:"#3fbf7f",W:"#fff",B:"#5cc8ff",P:"#ff9aa8"},z=6.5,x0=200-8*z,y0=122-7*z;
  const px=(x,y,c)=>`<rect x="${x0+x*z}" y="${y0+y*z}" width="${z+.3}" height="${z+.3}" fill="${C[c]}"/>`,isE=(c,x,y)=>(y===2||y===3)&&x>4&&x<11&&(c==="W"||c==="K");
- const PS=PX.slice();PS[6]="....KGGGGGGK....";PS[7]="..KKSSSSSSSSKK..";PS[8]=".KSSSSDSSDSSSSK.";PS[9]=".KSDSSSDDSSSDSK.";PS[10]=".KSSSDSSSSDSSSK.";
+ const PS=PX.slice();PS[4]="...KGGGGGGGGK...";PS[5]="...KGPKGGKPGK...";PS[6]="....KGGKKGGK....";PS[7]="..KKSSSSSSSSKK..";PS[8]=".KSSSSDSSDSSSSK.";PS[9]=".KSDSSSDDSSSDSK.";PS[10]=".KSSSDSSSSDSSSK.";
  const cell=(rows,f)=>rows.map((r,y)=>[...r].map((c,x)=>C[c]&&f(c,x,y)?px(x,y,isE(c,x,y)?"G":c):"").join("")).join("");
  const fpx=(cls,cs)=>`<g class="${cls}">${cs.map(([x,y,c])=>px(x,y,c)).join("")}</g>`;
  const FL=[[0,7,"K"],[-1,6,"K"],[-2,6,"K"],[-1,7,"G"],[0,8,"K"],[-2,7,"K"],[-1,8,"K"]],BL=[[2,12,"K"],[1,13,"K"],[2,13,"G"],[1,12,"K"],[3,13,"K"],[2,14,"K"]],mx=a=>a.map(([x,y,c])=>[15-x,y,c]);
