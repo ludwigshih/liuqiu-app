@@ -211,7 +211,16 @@ html[data-skin="3"] #heroSvg .br{animation-timing-function:steps(3)}
 #heroSvg .peek .eyes{animation:look 1.8s ease-in-out}
 #heroSvg .pfin{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
 #heroSvg .praying .pfin{opacity:1;animation:rub .35s ease-in-out infinite alternate}
-#heroSvg .praying .arm{opacity:0}
+.mz .rx:not(.praying) :is(.fl,.fr,.arm,.hands){display:none}
+.mz .rx.praying .lim{display:none}
+.mz .lim :is(.lf,.rf,.lb,.rb){transform-box:fill-box;animation:limF 1.3s ease-in-out infinite}
+.mz .lim .lf{transform-origin:100% 70%}.mz .lim .rf{transform-origin:0% 70%;animation-name:limFR;animation-delay:-.65s}
+.mz .lim .lb{transform-origin:100% 0%;animation-name:limB;animation-delay:-.65s}.mz .lim .rb{transform-origin:0% 0%;animation-name:limBR}
+@keyframes limF{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-24deg)}}
+@keyframes limFR{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(24deg)}}
+@keyframes limB{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+@keyframes limBR{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-16deg)}}
+html[data-skin="3"] .mz .lim :is(.lf,.rf,.lb,.rb){animation-timing-function:steps(3)}
 #heroSvg .praying :is(.fl,.fr){animation-play-state:paused}
 #heroSvg .blush{opacity:0;transition:opacity .3s}
 #heroSvg .plead .blush{opacity:.85}
@@ -297,7 +306,7 @@ header h1{line-height:1.2}
 @media (prefers-reduced-motion:reduce){html:not([data-motion=on]) *{transition:none!important;animation:none!important}
  html:not([data-motion]) #heroSvg .sw{animation:swimS 24s ease-in-out infinite!important}
  html:not([data-motion]) #heroSvg .ey{animation:blink 4.8s infinite!important}
- html:not([data-motion]) #heroSvg .praying .pfin{opacity:1}}
+ html:not([data-motion]) .mz .lim .lf,html:not([data-motion]) .mz .lim .rb{animation:limF 2.6s ease-in-out infinite!important}html:not([data-motion]) .mz .lim .rf,html:not([data-motion]) .mz .lim .lb{animation:limFR 2.6s ease-in-out infinite!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 @keyframes swimS{0%,100%{transform:none}25%{transform:translateX(14px)}75%{transform:translateX(-14px)}}
 /* ===== 整套主題：隨小琉畫風切換（data-skin） ===== */
@@ -923,9 +932,9 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <path d="M193 110q2.5-3 5 0t5 0t5 0" fill="none" stroke-width="2.6"/>
           <g class="fl"><path d="M191 140Q176 148 164 134" fill="none" stroke-width="13"/><path d="M191 140Q176 148 164 134" fill="none" stroke="#b8f0c6" stroke-width="7"/></g>
           <g class="fr"><path d="M209 140Q224 148 236 134" fill="none" stroke-width="13"/><path d="M209 140Q224 148 236 134" fill="none" stroke="#b8f0c6" stroke-width="7"/></g>
-          <path d="M199.5 121C191 126 186 135 187.5 143C189 148 195 149 199.5 147Z" fill="#c9f7d2"/>
+          <g class="hands"><path d="M199.5 121C191 126 186 135 187.5 143C189 148 195 149 199.5 147Z" fill="#c9f7d2"/>
           <path d="M200.5 121C209 126 214 135 212.5 143C211 148 205 149 200.5 147Z" fill="#b8f0c6"/>
-          <g stroke="#fff3b0" stroke-width="2.4"><path d="M172 122l-8-4M228 122l8-4M168 132h-8M232 132h8"/></g>
+          <g stroke="#fff3b0" stroke-width="2.4"><path d="M172 122l-8-4M228 122l8-4M168 132h-8M232 132h8"/></g></g>
         </g>
         <g class="mz bob" data-k="1" filter="url(#wob)" stroke="#222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" hidden>
           <ellipse cx="203" cy="143" rx="40" ry="28" fill="#bfe9c9" stroke="none"/><ellipse cx="200" cy="140" rx="40" ry="28" fill="none"/>
@@ -933,9 +942,9 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <circle cx="203" cy="95" r="25" fill="#dff7e4" stroke="none"/><circle cx="200" cy="92" r="25" fill="none"/>
           <g class="eyes"><g class="ey"><circle cx="191" cy="90" r="4" fill="#222"/><circle cx="209" cy="90" r="4" fill="#222"/></g></g>
           <path d="M186 80l9-3M214 80l-9-3M194 104q6-4 12 0" fill="none"/><path d="M188 97q-2 8 1 12" fill="none" stroke="#3aa0e0"/><path d="M212 97q2 8-1 12" fill="none" stroke="#3aa0e0"/>
-          <path d="M200 118l-10 28h20z" fill="#eafbe9"/><path d="M200 120v26" fill="none"/>
+          <g class="hands"><path d="M200 118l-10 28h20z" fill="#eafbe9"/><path d="M200 120v26" fill="none"/></g>
           <path class="fl arm" d="M190 140q-14 6-24-4" fill="none"/><path class="fr arm" d="M210 140q14 6 24-4" fill="none"/>
-          <path d="M168 120l-6-6M232 120l6-6" fill="none" stroke="#f0b400"/>
+          <path class="hands" d="M168 120l-6-6M232 120l6-6" fill="none" stroke="#f0b400"/>
         </g>
         <g class="mz bob" data-k="2" hidden>
           <g stroke="#fff" stroke-width="14" stroke-linejoin="round" fill="#fff" filter="url(#dsh)">
@@ -947,7 +956,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <g class="eyes"><g class="ey"><ellipse cx="189" cy="93" rx="6" ry="8" fill="#15204a"/><ellipse cx="211" cy="93" rx="6" ry="8" fill="#15204a"/><circle cx="191" cy="90" r="2.4" fill="#fff"/><circle cx="213" cy="90" r="2.4" fill="#fff"/></g></g>
           <ellipse cx="180" cy="104" rx="5" ry="3" fill="#ff9aa8"/><ellipse cx="220" cy="104" rx="5" ry="3" fill="#ff9aa8"/>
           <path d="M195 107q5 3 10 0" fill="none" stroke="#15204a" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M200 118c-10 8-14 20-12 28h24c2-8-2-20-12-28z" fill="#d9ffe0" stroke="#5fb987" stroke-width="2"/><path d="M200 120v26" stroke="#5fb987" stroke-width="1.6"/>
+          <g class="hands"><path d="M200 118c-10 8-14 20-12 28h24c2-8-2-20-12-28z" fill="#d9ffe0" stroke="#5fb987" stroke-width="2"/><path d="M200 120v26" stroke="#5fb987" stroke-width="1.6"/></g>
         </g>
         <g class="mz bob" data-k="3" id="pix" hidden shape-rendering="crispEdges"></g>
         <g class="mz bob" data-k="4" hidden>
@@ -957,7 +966,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <g class="eyes"><g class="ey"><circle cx="189" cy="88" r="7.5" fill="#fff"/><circle cx="211" cy="88" r="7.5" fill="#fff"/><circle cx="189" cy="90" r="4.2" fill="#10131f"/><circle cx="211" cy="90" r="4.2" fill="#10131f"/></g></g>
           <path d="M181 96l-3 10h6zM219 96l-3 10h6z" fill="#5cc8ff"/><path d="M180 78l12-4M220 78l-12-4" stroke="#10131f" stroke-width="3" stroke-linecap="round"/>
           <rect x="195" y="104" width="10" height="3" rx="1.5" fill="#10131f"/>
-          <path d="M200 116l-12 34h24z" fill="#d9ffe0"/><path d="M200 118v32" stroke="#8fe0a8" stroke-width="2"/>
+          <g class="hands"><path d="M200 116l-12 34h24z" fill="#d9ffe0"/><path d="M200 118v32" stroke="#8fe0a8" stroke-width="2"/></g>
         </g>
         <g class="mz bob" data-k="5" hidden>
           <ellipse cx="200" cy="154" rx="30" ry="18" fill="url(#shell)" stroke="#2c8a5d" stroke-width="2"/><ellipse class="fl" cx="184" cy="168" rx="8" ry="5" fill="url(#skin)"/><ellipse class="fr" cx="216" cy="168" rx="8" ry="5" fill="url(#skin)"/>
@@ -967,7 +976,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <path d="M184 86q4-4 10-2M216 86q-4-4-10-2" fill="none" stroke="#2a2350" stroke-width="2" stroke-linecap="round"/>
           <ellipse cx="174" cy="110" rx="8" ry="4.5" fill="#ff8fb0" opacity=".85"/><ellipse cx="226" cy="110" rx="8" ry="4.5" fill="#ff8fb0" opacity=".85"/>
           <path d="M194 112q3 3 6 0q3 3 6 0" fill="none" stroke="#2a2350" stroke-width="2" stroke-linecap="round"/>
-          <path d="M200 124c-7 5-10 13-8 20h16c2-7-1-15-8-20z" fill="#e6ffea" stroke="#5fb987" stroke-width="1.8"/>
+          <path class="hands" d="M200 124c-7 5-10 13-8 20h16c2-7-1-15-8-20z" fill="#e6ffea" stroke="#5fb987" stroke-width="1.8"/>
           <g fill="#fff6a8"><path d="M240 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M160 74l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g>
         </g>
         <g class="bubw"><g class="bub" transform="translate(300 50)"><rect x="-70" y="-18" width="140" height="36" rx="18" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2"/><path d="M-30 18l-8 12 18-12z" fill="#1a2a78" stroke="#7fe6ff" stroke-width="2" stroke-linejoin="round"/><path d="M-36 16.5h20" stroke="#1a2a78" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-size="15" fill="#bff6ff" style="font-family:Huninn,'Noto Sans TC',sans-serif">求你…石頭放下啦</text></g></g>
@@ -1260,7 +1269,7 @@ window.__ENR=[[/^(\d+) 點$/,"$1 pts"],[/^這張目前 (\d+) 點$/,"This photo: 
 <script>
 {
 const $=s=>document.querySelector(s);
-const APP={ver:"1.2.1",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.2.2",updated:"2026-12-10",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家"},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？"},
@@ -1659,13 +1668,18 @@ function heroLive(){
  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
  const mzs=[...sv.querySelectorAll(".mz")],ml=mk("g",{class:"ml"}),sw=mk("g",{class:"sw"});mzs[0].before(ml);ml.appendChild(sw);
  const B=[[172,114],[183,101],[180,104],[183,112],[178,101],[174,110]];
- // 合十的雙鰭（迷因臉本來就雙手合十，不另外畫）：[胸口 y, 填色, 線色, 線寬]
- const P=[null,[124,"#bfe9c9","#222",2.4],[126,"#8fe0a8","#5fb987",2],[127,"#8fe0a8","#10131f",2],[126,"#5fbf86","none",0],[134,"#bdf2cb","#5fb987",1.8]];
+ // 游泳時四肢張開划水（被碰才改成合十）：[殼中心 y, 殼半寬, 殼半高, 填色, 線色, 線寬, 形狀]
+ const P=[[140,42,31,"#9fe6b2","#10131f",3.5],[140,40,28,"#bfe9c9","#222",2.6],[142,44,32,"#6fd08f","#fff",3],null,[146,46,12,"#8fe0a8","none",0,"t"],[154,30,18,"#bdf2cb","#5fb987",1.8]];
+ const limbs=k=>{const q=P[k];if(!q)return null;const[cy,rx,ry,f,st,w,sh]=q,L=mk("g",{class:"lim",fill:f,stroke:st,"stroke-width":w,"stroke-linejoin":"round"});
+  const m=x=>400-x,add=(c,d)=>{const e=mk("path",{class:c,d});L.appendChild(e)};
+  if(sh==="t"){[["lf",[200-rx+6,cy-6,200-rx-30,cy-22,200-rx-2,cy+6]],["lb",[200-rx+20,cy+8,200-rx+2,cy+26,200-rx+28,cy+18]]].forEach(([c,p])=>{add(c,`M${p[0]} ${p[1]}L${p[2]} ${p[3]}L${p[4]} ${p[5]}Z`);add(c.replace("l","r"),`M${m(p[0])} ${p[1]}L${m(p[2])} ${p[3]}L${m(p[4])} ${p[5]}Z`)});return L}
+  const el=(x,y,a,b,r)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${a*2} 0a${a} ${b} 0 1 0 ${-a*2} 0Z`,fx=200-rx-12,fy=cy-ry*.3,bx=200-rx*.7,by=cy+ry*.85;
+  const E=(c,x,y,a,b,r)=>{const o=mk("g",{transform:`rotate(${r} ${x} ${y})`});o.appendChild(mk("path",{class:c,d:el(x,y,a,b)}));L.appendChild(o)};
+  E("lf",fx,fy,18,7.5,-28);E("rf",m(fx),fy,18,7.5,28);E("lb",bx,by,11,6,38);E("rb",m(bx),by,11,6,-38);return L};
  mzs.forEach(g=>{const k=+g.dataset.k,rx=mk("g",{class:"rx"}),br=mk("g",{class:"br"});while(g.firstChild)br.appendChild(g.firstChild);
   const[bx,by]=B[k]||[178,104],bl=mk("g",{class:"blush",fill:"#ff7fa6",stroke:"none"});
   bl.append(mk("ellipse",{cx:bx,cy:by,rx:7,ry:4}),mk("ellipse",{cx:400-bx,cy:by,rx:7,ry:4}));br.appendChild(bl);
-  if(P[k]){const[y,f,st,w]=P[k],h=mk("g",{class:"pfin",fill:f,stroke:st,"stroke-width":w});
-   h.append(mk("ellipse",{cx:195.5,cy:y,rx:5.5,ry:12,transform:`rotate(16 195.5 ${y})`}),mk("ellipse",{cx:204.5,cy:y,rx:5.5,ry:12,transform:`rotate(-16 204.5 ${y})`}));br.appendChild(h)}
+  const lm=limbs(k);if(lm)br.insertBefore(lm,k===2?br.children[1]:br.firstChild);
   rx.appendChild(br);g.appendChild(rx);sw.appendChild(g);g.addEventListener("click",tap)});
  const bub=sv.querySelector(".bub text"),orig=bub.textContent;let bt;
  const say=t=>{bub.textContent=t;clearTimeout(bt);bt=setTimeout(()=>bub.textContent=orig,2600)};
@@ -1675,7 +1689,7 @@ function heroLive(){
  let pt=0,n=0,it;
  const pray=(ms,c)=>{const r=cur();if(!r)return;sw.classList.add("hold");set(r,c);clearTimeout(pt);pt=setTimeout(()=>{r.setAttribute("class","rx");sw.classList.remove("hold");pt=0;n=0},ms)};
  function tap(){n++;pray(2400,"praying"+(n>1?" plead":""));say(LINES[(n-1)%LINES.length]());idle()}
- const idle=()=>{clearTimeout(it);it=setTimeout(()=>{if(!pt&&!document.hidden&&!RM.matches&&sv.getBoundingClientRect().bottom>0){const q=Math.random();if(q<.35)pray(2100,"praying");else{const r=cur();r&&set(r,q<.7?"duck":"peek")}}idle()},5000+Math.random()*5000)};idle();
+ const idle=()=>{clearTimeout(it);it=setTimeout(()=>{if(!pt&&!document.hidden&&!RM.matches&&sv.getBoundingClientRect().bottom>0){const r=cur();r&&set(r,Math.random()<.5?"duck":"peek")}idle()},5000+Math.random()*5000)};idle();
  let tx=0,ty=0,raf=0;
  const setP=(x,y)=>{if(RM.matches)x=y=0;tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(()=>{raf=0;sv.style.setProperty("--px",tx.toFixed(3));sv.style.setProperty("--py",ty.toFixed(3))})};
  sv.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=sv.getBoundingClientRect();setP((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
@@ -1689,7 +1703,11 @@ function heroLive(){
 {const PX=[".....KKKKKK.....","....KGGGGGGK....","...KGWWGGWWGK...","...KGWKGGWKGK...","...KBGGGGGGBK...","...KBPGKKGPBK...","....KGGLLGGK....","..KKSKLLLLKSKK..",".KSSSKLLLLKSSSK.",".KSDSSKLLKSSDSK.",".KSSSDSKKSDSSSK.","..KSSSSSSSSSSK..","..KGK......KGK..","..KK........KK.."];
  const C={K:"#10131f",G:"#8fe0a8",L:"#d9ffe0",D:"#1f8a5c",S:"#3fbf7f",W:"#fff",B:"#5cc8ff",P:"#ff9aa8"},z=6.5,x0=200-8*z,y0=122-7*z;
  const px=(x,y,c)=>`<rect x="${x0+x*z}" y="${y0+y*z}" width="${z+.3}" height="${z+.3}" fill="${C[c]}"/>`,isE=(c,x,y)=>(y===2||y===3)&&x>4&&x<11&&(c==="W"||c==="K");
- $("#pix").innerHTML=PX.map((r,y)=>[...r].map((c,x)=>C[c]?px(x,y,isE(c,x,y)?"G":c):"").join("")).join("")+'<g class="eyes"><g class="ey">'+PX.map((r,y)=>[...r].map((c,x)=>isE(c,x,y)?px(x,y,c):"").join("")).join("")+'</g></g>';
+ const PS=PX.slice();PS[6]="....KGGGGGGK....";PS[7]="..KKSSSSSSSSKK..";PS[8]=".KSSSSDSSDSSSSK.";PS[9]=".KSDSSSDDSSSDSK.";PS[10]=".KSSSDSSSSDSSSK.";
+ const cell=(rows,f)=>rows.map((r,y)=>[...r].map((c,x)=>C[c]&&f(c,x,y)?px(x,y,isE(c,x,y)?"G":c):"").join("")).join("");
+ const fpx=(cls,cs)=>`<g class="${cls}">${cs.map(([x,y,c])=>px(x,y,c)).join("")}</g>`;
+ const FL=[[0,7,"K"],[-1,6,"K"],[-2,6,"K"],[-1,7,"G"],[0,8,"K"],[-2,7,"K"],[-1,8,"K"]],BL=[[2,12,"K"],[1,13,"K"],[2,13,"G"],[1,12,"K"],[3,13,"K"],[2,14,"K"]],mx=a=>a.map(([x,y,c])=>[15-x,y,c]);
+ $("#pix").innerHTML=cell(PX,(c,x,y)=>PS[y][x]===c&&!(y>=12&&(x<=4||x>=11)))+`<g class="hands">${cell(PX,(c,x,y)=>PS[y][x]!==c||(y>=12&&(x<=4||x>=11)))}</g><g class="lim">${cell(PS,(c,x,y)=>PX[y][x]!==c)}${fpx("lf",FL)}${fpx("rf",mx(FL))}${fpx("lb",BL)}${fpx("rb",mx(BL))}</g>`+'<g class="eyes"><g class="ey">'+PX.map((r,y)=>[...r].map((c,x)=>isE(c,x,y)?px(x,y,c):"").join("")).join("")+'</g></g>';
  const NM=["迷因臉","塗鴉風","貼紙風","像素風","幾何風","萌系風"];
  const setStyle=k=>{document.querySelectorAll("#heroSvg .mz").forEach(g=>g.toggleAttribute("hidden",+g.dataset.k!==k));$("#styleBtn").textContent="換畫風・"+NM[k];document.querySelectorAll(".skinseg button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===k)));S.style=k;save();document.documentElement.dataset.skin=k;const tc=["#0b1446","#fffdf7","#1c2245","#0b0d1c","#111111","#ffd6e4"][k];document.querySelector('meta[name=theme-color]').content=tc;pixelize();document.querySelectorAll('.kxl canvas').forEach(c=>c.remove());pixelMeme(document)};
  setStyle(+S.style||0);
@@ -2279,7 +2297,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
  /* ---- 小琉拜拜（沿用首頁吉祥物，跟著目前畫風） ---- */
  function mascot(mode){const z=document.querySelector("#heroSvg .mz:not([hidden])");if(!z)return"";
   const c=z.cloneNode(true);c.removeAttribute("hidden");c.classList.remove("bob");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
-  c.querySelectorAll(mode==="pray"?".arm":".pfin,.blush").forEach(e=>e.remove());
+  const r0=c.querySelector(".rx");if(r0)r0.setAttribute("class",mode==="pray"?"rx praying":"rx");if(mode!=="pray")c.querySelectorAll(".blush").forEach(e=>e.remove());
   const hands=mode==="pray"?`<g stroke="#ffe45a" stroke-width="3" stroke-linecap="round" class="gspk"><path d="M168 112l-8-5M166 126h-9M232 112l8-5M234 126h9"/></g>`:"";
   return`<svg viewBox="130 40 140 150" aria-hidden="true"><g class="gmz ${mode}">${c.outerHTML}${hands}</g></svg>`}
  let pt;function pray(){const p=$("#gPray");p.querySelector(".gsay b").textContent=L("拜託不要碰我！","Please don't touch me!");
