@@ -1003,7 +1003,14 @@ html[data-skin="0"] p.entitle{color:#ffe45a}
 html[data-skin="4"]:not(#_) p.entitle{text-align:left}
 html[data-skin="3"]:not(#_) .entitle{font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:0;color:#fff}
 html[data-skin="3"]:not(#_) p.entitle{font-size:clamp(11px,3.4vw,14px);line-height:1.5;color:#ffcd38}
-html body .app{padding-bottom:calc(var(--nh,84px) + 24px)!important}
+html body .app{padding-bottom:calc(max(var(--nh,0px),64px + env(safe-area-inset-bottom)) + 24px)!important}
+nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:16px;background:linear-gradient(transparent,rgba(0,0,0,.16));pointer-events:none}
+@media (orientation:portrait) and (max-height:900px){#heroSvg{height:min(50vw,172px)}}
+header h1::after,html[lang=en] header h1::after{display:none!important}
+header h1 .entitle{margin-top:4px;font-size:13px;line-height:1.2}
+html[data-skin="3"]:not(#_) header h1 .entitle{font-size:9px;line-height:1.4;margin-top:6px;color:#ffcd38}
+html[data-skin] p.entitle{text-align:center!important}
+html[data-skin="4"]:not(#_) .hero .txt{text-align:center}html[data-skin="4"]:not(#_) .hero .stars{justify-content:center}html[data-skin="4"]:not(#_) .logo-big{text-align:center}html[data-skin="4"]:not(#_) .logo-big .logosvg{margin:0 auto}
 .strip button.gold{background:linear-gradient(#fff3a6,#ffc928 55%,#e09a00)!important;color:#3a2400!important;font-weight:900;box-shadow:0 0 0 2px #7a4b00,0 0 14px rgba(255,200,40,.7)!important}
 .strip button.lock{background:transparent!important;color:var(--mute)!important;box-shadow:inset 0 0 0 2px var(--line)!important;font-size:13px;max-width:280px}
 .tier.honor>b span{background:linear-gradient(#fff3a6,#ffc928);color:#3a2400}
@@ -1033,7 +1040,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 <section class="view on" id="v-cam">
   <div id="start">
     <div class="hero">
-      <svg viewBox="0 0 400 250" aria-hidden="true" class="night" id="heroSvg">
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="night" id="heroSvg">
         <defs>
           <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8ff3ff" stop-opacity=".95"/><stop offset=".55" stop-color="#3fb6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fb6ff" stop-opacity="0"/></radialGradient>
           <radialGradient id="shell" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9df0b0"/><stop offset=".6" stop-color="#3fbf7f"/><stop offset="1" stop-color="#1f8a5c"/></radialGradient>
@@ -1120,10 +1127,10 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 <g class="tail"><path d="M760 560L872 718" fill="none" stroke="#16704a" stroke-width="96"/><path d="M836 680C870 760 930 800 992 770C950 812 892 818 858 790C842 776 830 752 826 730Z" fill="#3fbf7f" stroke="#16704a" stroke-width="18" stroke-linejoin="round"/><path d="M760 560L872 718" fill="none" stroke="#7fdc9c" stroke-width="78"/></g>
 </g></g></svg></div>
         <p class="entitle" lang="en" translate="no" title="Liuqiu (琉球) ≈ &quot;leave you&quot;: leave the shells on Liuqiu">Leave It to Liuqiu!</p>
-        <div class="stars" id="starsHero" aria-label="今日海星"></div>
-        <p class="note" style="text-align:center;margin:-2px 0 12px" id="starsTxt"></p>
         <h2>這顆石頭想留在家</h2>
         <p>把旅伴的「彎腰撿拾」變成遊戲：對準剪影，AI 一判定吻合就「抓到了！」再做成貼圖分享，背後附上為什麼不能撿。</p>
+        <div class="stars" id="starsHero" aria-label="今日海星"></div>
+        <p class="note" style="text-align:center;margin:-2px 0 12px" id="starsTxt"></p>
         <button class="big" id="snapGo" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>開始「彎腰抓拍」</button>
         <label class="bigsec" for="file"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>拍照或選照片做貼圖</label>
         <input id="file" type="file" accept="image/*" capture="environment" hidden>
@@ -1466,7 +1473,7 @@ window.__SRCX=[["TVBS 新聞", "TVBS News"], ["海大程一駿", "I-Jiunn Cheng,
 {
 const $=s=>document.querySelector(s);
 const H0=location.hash.slice(1);
-const APP={ver:"1.5.0",updated:"2026-12-12",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.5.1",updated:"2026-12-12",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家",k:0},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？",k:0},
