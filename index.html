@@ -982,6 +982,21 @@ html[data-skin="1"] #mIsle{filter:url(#mWob)}
  html:not([data-motion]) #map .m-foam{animation:mFoam 16s linear infinite!important}
  html:not([data-motion]) #map .pin.on .ring{animation:mPulse 2.6s ease-out infinite!important}}
 /* 景點生物 */
+.bcirc{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px 6px}
+.bc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:4px 2px;border-radius:14px;text-align:center;-webkit-tap-highlight-color:transparent}
+.bc>svg{width:68px;height:68px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));transition:transform .15s}
+.bc:active>svg{transform:scale(.92)}.bc:focus-visible{outline:3px solid var(--sea)}
+.bc b{font-size:13px;line-height:1.25;color:var(--ink);font-weight:800}
+.bhint{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.bmp{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;text-align:left!important;max-width:420px!important}
+.bmh{display:flex;align-items:center;gap:12px;margin-bottom:6px}.bmh>svg{width:72px;height:72px;flex:none}
+.bmh h3{margin:0;font-size:22px;line-height:1.2}.bmh em{display:inline-block;margin-top:4px;font-style:normal;font-size:13px;font-weight:800;border-radius:99px;padding:1px 10px}
+.bmh.no em{background:#e0262b;color:#fff}.bmh.look em{background:#f0a000;color:#2a1a00}.bmh.ok em{background:#3aa65a;color:#fff}
+.bs{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--sea2);color:var(--ink)}
+.bs h4{margin:0 0 4px;font-size:15px}.bs p{margin:0;font-size:14.5px;line-height:1.65}
+.bs.c{background:rgba(224,38,43,.12);box-shadow:inset 0 0 0 1.5px rgba(224,38,43,.4)}.bs.c h4{color:#e0262b}
+.bs.d{background:rgba(58,166,90,.14)}.bs.d h4{color:#2f8f4c}
+html[data-skin="0"] .bs,html[data-skin="0"] .bs.c,html[data-skin="0"] .bs.d{color:#f2f6ff}html[data-skin="0"] .bs.c h4{color:#ff8a8a}html[data-skin="0"] .bs.d h4{color:#7fe3a0}
 .bio{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
 .bio h4{margin:0 0 4px;font-size:17px;color:var(--ink)}
 .bleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin:2px 0 8px}
@@ -1315,6 +1330,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
   <h3 id="mT"></h3><div class="code" id="mC"></div><p class="mute" id="mP"></p>
   <button class="sec" id="mX" style="width:100%">好</button>
 </div></div>
+<div class="modal" id="bioModal" role="dialog" aria-modal="true" aria-labelledby="bmT"><div class="panel bmp"><div id="bmB"></div><button class="sec" id="bmX" type="button" style="width:100%">知道了</button></div></div>
 <div class="modal" id="srcModal" role="dialog" aria-modal="true" aria-labelledby="srcT"><div class="panel srcpanel">
   <h3 id="srcT">資料來源</h3>
   <div class="srclist"><h3>知識卡</h3><ul><li><b>海龜數量、產卵季、觀察距離</b><br>TVBS 新聞（2023），引用海大程一駿研究、海保署空拍調查、鵬管處建議<br><a href="https://news.tvbs.com.tw/life/2280925" target="_blank" rel="noopener">news.tvbs.com.tw</a></li><li><b>冬季綠蠵龜產卵、夜間減少強光</b><br>聯合報（2026），海洋保育署說明<br><a href="https://udn.com/news/story/7470/9383284" target="_blank" rel="noopener">udn.com</a></li><li><b>潮間帶人數上限、保育費、休養期、夜觀紅光</b><br>風傳媒（2024），屏東縣政府公告<br><a href="https://www.storm.mg/lifestyle/5089851" target="_blank" rel="noopener">www.storm.mg</a></li><li><b>巡守隊勸阻統計</b><br>海洋保育署 2025 年發布之 2024 年琉球保育巡守報告</li><li><b>迎王祭典、燒王船、碧雲寺神轎</b><br>鏡週刊（2024）<br><a href="https://www.mirrormedia.mg/story/20240807tour002" target="_blank" rel="noopener">www.mirrormedia.mg</a></li><li><b>拉美島、1636 年事件、烏鬼洞</b><br>Wikipedia：Lamey Island Massacre<br><a href="https://en.wikipedia.org/wiki/Lamey_Island_Massacre" target="_blank" rel="noopener">en.wikipedia.org</a></li><li><b>面積、地質、氣候、船程</b><br>Wikipedia：Xiaoliuqiu<br><a href="https://en.wikipedia.org/wiki/Xiaoliuqiu" target="_blank" rel="noopener">en.wikipedia.org</a></li><li><b>鬼頭刀、飛魚卵、麻花捲、香腸</b><br>蕃薯藤旅遊（2026）<br><a href="https://travel.yam.com/article/134775" target="_blank" rel="noopener">travel.yam.com</a></li><li><b>夜間導覽生物、「廟多校長多船長多」</b><br>蕃薯藤旅遊<br><a href="https://travel.yam.com/article/116265" target="_blank" rel="noopener">travel.yam.com</a></li><li><b>遠洋漁船船長的故事</b><br>中央社（2018）<br><a href="https://www.cna.com.tw/news/aloc/201804300225.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>遊客人數、海底管線供水與限水</b><br>報導者（2022）<br><a href="https://www.twreporter.org/a/xiao-liuqiu-total-amount-control-issue" target="_blank" rel="noopener">www.twreporter.org</a></li><li><b>琉行杯環保杯共享</b><br>鏡週刊（2019）<br><a href="https://www.mirrormedia.mg/story/20190218edi018" target="_blank" rel="noopener">www.mirrormedia.mg</a></li><li><b>無塑低碳島、飲水機</b><br>公視新聞<br><a href="https://news.pts.org.tw/article/430378" target="_blank" rel="noopener">news.pts.org.tw</a></li><li><b>世界環境日淨灘</b><br>中央社（2024）<br><a href="https://www.cna.com.tw/news/aloc/202406050236.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>入島機車排氣定檢</b><br>中央社（2021）<br><a href="https://www.cna.com.tw/news/ahel/202112310128.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>電動機車數量與補助</b><br>ETtoday（2025）<br><a href="https://www.ettoday.net/news/20251127/3074326.htm" target="_blank" rel="noopener">www.ettoday.net</a></li></ul><h3>景點地圖</h3><ul><li><b>景點可能遇到的生物</b><br>張水鍇等（2021），環境資訊中心／中山大學：各潮間帶物種紀錄<br><a href="https://sdg.nsysu.edu.tw/static/file/311/1311/img/3807/731421631.pdf" target="_blank" rel="noopener">sdg.nsysu.edu.tw</a></li><li><b>騷擾海龜罰則</b><br>公視新聞（2020）<br><a href="https://news.pts.org.tw/article/491127" target="_blank" rel="noopener">news.pts.org.tw</a></li><li><b>海龜出沒地點、潮間帶生物</b><br>微笑台灣（2017）<br><a href="https://smiletaiwan.cw.com.tw/index.php/article/2915" target="_blank" rel="noopener">smiletaiwan.cw.com.tw</a></li><li><b>硨磲貝禁捕與罰則</b><br>中央社（2022）<br><a href="https://www.cna.com.tw/news/ahel/202207170161.aspx" target="_blank" rel="noopener">www.cna.com.tw</a></li><li><b>美人洞陸蟹（紫地蟹、毛足特氏蟹、椰子蟹）</b><br>TVBS（2025）<br><a href="https://news.tvbs.com.tw/life/2993576" target="_blank" rel="noopener">news.tvbs.com.tw</a></li><li><b>陸蟹路殺熱點</b><br>公視《我們的島》（2026）<br><a href="https://news.pts.org.tw/article/797953" target="_blank" rel="noopener">news.pts.org.tw</a></li><li><b>杉福海域綠蠵龜</b><br>綠色和平（2023）<br><a href="https://www.greenpeace.org/taiwan/update/37752/" target="_blank" rel="noopener">www.greenpeace.org</a></li><li><b>死珊瑚不得帶出潮間帶</b><br>TVBS（2023）<br><a href="https://news.tvbs.com.tw/esg/2280921" target="_blank" rel="noopener">news.tvbs.com.tw</a></li><li><b>水芫花</b><br>葉子的沙龍（2018）<br><a href="https://vocus.cc/article/5aa3631afd89780001409a53" target="_blank" rel="noopener">vocus.cc</a></li><li><b>景點座標</b><br>維基百科條目（花瓶岩、美人洞、龍蝦洞）與 Mapcarta（烏鬼洞）；其餘依維基百科「琉球嶼」及旅遊網站方位描述示意</li><li><b>潮間帶管制</b><br>屏東縣政府公告（風傳媒報導）<br><a href="https://www.storm.mg/lifestyle/5089851" target="_blank" rel="noopener">www.storm.mg</a></li></ul><p class="note">資料整理日期：2026 年 12 月。數字以各來源發布當時為準；規定可能更新，出發前請查「屏東縣潮琉生態保育網」等官方公告。優惠店家為提案示意，尚無實際合作。</p></div>
@@ -1385,7 +1401,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
 "換一張":"New photo","完成":"Done","完成的貼圖照片":"Finished sticker photo","手機上長按圖片也可以直接儲存。":"On a phone you can also long-press the image to save it.",
 "分享":"Share","存到手機":"Save","回去修改":"Keep editing","再拍一張":"Another photo",
 "怎麼得點：照片放上「上上之選」標語 +10、「必須的」標語 +5，AI 判定蹲下觀察再加 5（照片每天最多 5 張計點）；答對知識卡 +5；小遊戲「不要碰我」得 20 分以上 +2（每天一次）。":"How to earn: \"Top pick\" slogan +10, \"Must-have\" +5, AI-confirmed squat-and-watch +5 (up to 5 photos a day); each correct card +5; \"Don't Touch Me\" game score 20+ gives +2 (once a day).",
-"動畫":"Animation","開":"On","關":"Off","iPhone 開啟「減少動態」時，小琉只會輕輕游；想看完整動畫請選「開」。":"With Reduce Motion on, Liu only swims gently. Choose On for full animation.","玩小遊戲「不要碰我」":"Play \"Don't Touch Me\"","小遊戲：不要碰我":"Mini game: Don't Touch Me","點水上活動，別碰海龜":"Tap water activities, not turtles","不要碰我！":"Don't Touch Me!","開始":"Start","只看不拿・不碰海龜":"Look, don't take. Never touch turtles.","離開遊戲":"Leave game","遊戲畫面：點水上活動，不要碰海龜":"Game: tap water activities, don't touch turtles",
+"動畫":"Animation","開":"On","關":"Off","iPhone 開啟「減少動態」時，小琉只會輕輕游；想看完整動畫請選「開」。":"With Reduce Motion on, Liu only swims gently. Choose On for full animation.","知道了":"Got it","玩小遊戲「不要碰我」":"Play \"Don't Touch Me\"","小遊戲：不要碰我":"Mini game: Don't Touch Me","點水上活動，別碰海龜":"Tap water activities, not turtles","不要碰我！":"Don't Touch Me!","開始":"Start","只看不拿・不碰海龜":"Look, don't take. Never touch turtles.","離開遊戲":"Leave game","遊戲畫面：點水上活動，不要碰海龜":"Game: tap water activities, don't touch turtles",
 "只看不拿友善店家":"Look-don't-take partner shops","以下店家與優惠皆為示意，供提案展示，尚無實際合作。":"These shops and offers are mock-ups for the proposal. No real partnership yet.",
 "海景民宿（示意）":"Sea-view B&B (mock)","續住一晚 9 折":"10% off an extra night","浮潛體驗（示意）":"Snorkel tour (mock)","折抵 100 元":"NT$100 off","在地冰店（示意）":"Local ice shop (mock)","招牌剉冰加料免費":"Free toppings on shaved ice","半潛艇（示意）":"Glass-bottom boat (mock)","親子票折 50 元":"NT$50 off family tickets",
 "兌換":"Redeem","紀錄":"History","清除點數（重新試玩）":"Clear points (start over)","再按一次確認清除":"Tap again to confirm","已清除":"Cleared",
@@ -1473,7 +1489,7 @@ window.__SRCX=[["TVBS 新聞", "TVBS News"], ["海大程一駿", "I-Jiunn Cheng,
 {
 const $=s=>document.querySelector(s);
 const H0=location.hash.slice(1);
-const APP={ver:"1.5.1",updated:"2026-12-12",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.6.0",updated:"2026-12-12",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家",k:0},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？",k:0},
@@ -2196,6 +2212,10 @@ const BSRC={
  g:["綠色和平（2023）〈公民科學家參與海洋生態調查〉","https://www.greenpeace.org/taiwan/update/37752/"],
  b:["TVBS（2023）〈保育觀光怎平衡？在地業者：需加深遊客環保觀念〉","https://news.tvbs.com.tw/esg/2280921"],
  v:["葉子的沙龍（2018）〈曙光乍現：水芫花〉","https://vocus.cc/article/5aa3631afd89780001409a53"],
+ r:["公視新聞（2026）〈小琉球外籍遊客騷擾海龜 遭海巡移送偵辦〉","https://news.pts.org.tw/article/828083"],
+ l:["自由時報（2024）〈小琉球7/1起收觀光保育費60元 硨磲貝、珊瑚列保育物種〉","https://news.ltn.com.tw/news/life/breakingnews/4701874"],
+ y:["公視新聞（2018）〈保育類椰子蟹墾丁現蹤 14天7隻遭路殺〉","https://news.pts.org.tw/article/410073"],
+ m:["公視新聞（2025）〈調查指小琉球逾千隻陸蟹遭路殺 鵬管處：5至9月夜間部分封路〉","https://news.pts.org.tw/article/765953"],
  x:["寄居蟹、潮池小魚依一般生物常識列出（這兩個景點沒有查到專屬調查紀錄）",""]};
 const BIO={
  turtle:["綠蠵龜","Green sea turtle","no","turtle","保育類，摸、追都算騷擾，最高可罰 30 萬","Protected. Touching or chasing is harassment, fines up to NT$300,000","ps"],
@@ -2222,6 +2242,91 @@ const BIO={
  damsel:["豆娘魚","Sergeant fish","look","damsel","岸邊淺水常見，不餵食","Common in the shallows. Don't feed","e"],
  seaweed:["海藻","Seaweed","ok","seaweed","海龜的食物，不拔不踩","Turtle food. Don't pull or trample","es"],
  pemphis:["水芫花","Pemphis","ok","pemphis","長在珊瑚礁岩上的海岸植物，看就好不摘","Coastal shrub on reef rock. Enjoy, don't pick","v"]};
+/* ---- 生物詳細說明：w 為什麼不能碰、h 對牠的影響、c 後果與罰則、d 正確做法、s 額外出處 ---- */
+const ZONE=["在杉福、漁埕尾、肚仔坪的潮間帶保育示範區，所有生物都公告禁止採捕，違者依漁業法可罰新台幣 3 萬至 15 萬元。","In the Shanfu, Yuchengwei and Duzaiping intertidal conservation zones, collecting any creature is banned. Violators can be fined NT$30,000–150,000 under the Fisheries Act."];
+const BDET={
+ turtle:{w:["綠蠵龜是野生動物，也是保育類。牠在淺水區吃海藻、休息，人一靠近、伸手或追著拍，牠就得中斷進食和休息，急著游走。","Green turtles are wild, protected animals. They feed and rest in the shallows. When people reach out or chase them for photos, they stop eating and resting and flee."],
+  h:["人手上的細菌、防曬乳和乳液會沾到牠的皮膚和眼睛。被追、被圍住會讓牠緊張、耗掉體力，還可能擋住牠浮上水面換氣的路。習慣人類的海龜也可能更常靠近船隻，增加被螺旋槳打傷的風險。","Germs, sunscreen and lotion on hands get onto its skin and eyes. Being chased or crowded stresses it, wastes energy and can block its way up to breathe. Turtles used to people may also approach boats more, risking propeller injuries."],
+  c:["觸摸、追逐、騷擾海龜違反《野生動物保育法》第 18 條，依第 42 條可處 1 年以下有期徒刑、拘役，並可併科新台幣 6 萬至 30 萬元罰金。2026 年就有遊客在美人洞岸邊摸海龜，被海巡移送偵辦。","Touching, chasing or harassing turtles breaks Article 18 of the Wildlife Conservation Act. Under Article 42 it can mean up to 1 year in prison or detention, plus a fine of NT$60,000–300,000. In 2026 a tourist who touched a turtle off Meiren Cave was referred to prosecutors."],
+  d:["保持至少 5 公尺，不追、不摸、不餵、不擋路，拍照不用閃光燈。","Keep at least 5 m away. Don't chase, touch, feed or block it, and don't use flash."],s:"r"},
+ coral:{w:["珊瑚不是石頭，是會長大的動物。表面那層薄薄的組織和黏液就是牠的保護層，一摸、一踩就會磨破。","Coral isn't rock. It's a living animal, and its thin tissue and mucus layer is its protection. A touch or a step scrapes it off."],
+  h:["組織破了容易感染、白化甚至死亡；斷掉的枝條要好幾年才長得回來。死珊瑚和碎片也是小魚、螃蟹、螺貝的家，帶走就少一個家。","Damaged tissue gets infected, bleaches or dies, and a broken branch takes years to regrow. Dead coral and rubble are homes for small fish, crabs and snails, so taking them removes a home."],
+  c:["屏東縣在 2024 年把珊瑚（含珊瑚礁）列為小琉球的保育物種。人也會受傷：珊瑚邊緣很利，割傷容易發炎。","In 2024 Pingtung County listed coral (including the reef) as a protected species on Xiaoliuqiu. It can hurt you too: coral edges are sharp and cuts get infected easily."],
+  d:["退潮走礁岩只踩裸露的岩面與沙地，浮潛時讓身體浮在水面，不站在珊瑚上。","On the reef flat, step only on bare rock or sand. When snorkeling, float and never stand on coral."],s:"lc"},
+ urchinL:{w:["梅氏長海膽的長刺又細又脆，碰到會刺進皮膚、斷在裡面。","The long spines are thin and brittle. They pierce skin and break off inside."],
+  h:["把牠從石縫拿出來，牠就失去躲藏處，容易被吃掉；海膽會啃海藻，幫珊瑚爭取生長空間。","Pulled out of its crack it has nowhere to hide and gets eaten. Urchins graze algae, which gives coral room to grow."],
+  c:["被刺到會劇痛、紅腫，斷刺留在體內可能感染，嚴重要就醫取出。","Stings are very painful and swollen, and broken spines can cause infection. Bad cases need a doctor."],
+  d:["穿包鞋、蹲遠一點看，手不要伸進石縫。","Wear closed shoes, look from a step back, and keep hands out of cracks."],s:"c"},
+ cone:{w:["芋螺有毒，會從殼口射出像魚叉的毒針，連薄手套都可能刺穿。","Cone snails are venomous. They fire a harpoon-like tooth that can go through thin gloves."],
+  h:["牠是潮間帶的捕食者，撿走或帶回家牠就活不了，也打亂食物鏈。","They're tide-flat predators. Taken home they die, and the food web loses a link."],
+  c:["被刺可能劇痛、麻木，少數種類的毒性會讓人呼吸困難，必須立刻就醫。","A sting can cause intense pain and numbness. A few species can cause breathing problems, so get medical help at once."],
+  d:["好看的螺殼一律不撿，看就好。","Never pick up pretty cone shells. Just look."],s:"c"},
+ scorpS:{w:["石狗公顏色像石頭，躲在石縫和海藻間，背鰭硬棘有毒。","Scorpionfish look like rocks and hide in cracks and seaweed. Their dorsal spines are venomous."],
+  h:["抓起來會刮掉牠身上的保護黏液，離水也很快就受傷。","Handling strips its protective slime, and it's quickly hurt out of water."],
+  c:["被刺會劇烈疼痛、腫脹，可能頭暈、噁心。急救可用能忍受的熱水（約 45°C）泡傷口，並盡快就醫。","A sting causes severe pain and swelling, sometimes dizziness or nausea. First aid: soak in water as hot as you can bear (about 45°C) and see a doctor soon."],
+  d:["穿包鞋，不赤腳踩石縫，手不伸進看不見的地方。","Wear closed shoes, don't step barefoot into cracks, and don't reach where you can't see."],s:"c"},
+ moray:{w:["裸胸鯙（錢鰻）白天躲在石洞裡，覺得被威脅就會咬。","Moray eels hide in holes by day and bite when they feel threatened."],
+  h:["戳牠、拉牠出洞會讓牠受傷、失去藏身處。","Poking or pulling it out injures it and costs it its shelter."],
+  c:["牙齒往內彎，咬住不易鬆開，傷口深、容易感染，常需要縫合和抗生素。","Its teeth curve backward and hold on. Bites are deep, get infected easily and often need stitches and antibiotics."],
+  d:["看到洞口有頭探出來，保持距離慢慢離開。","If a head pokes out of a hole, keep your distance and move away slowly."],s:"c"},
+ clam:{w:["硨磲貝體內和珊瑚一樣住著共生藻，要靠陽光生活，長得很慢、活得很久。","Giant clams host algae like coral does, live off sunlight, grow slowly and live long."],
+  h:["挖起來牠就會死，小琉球的大型硨磲貝已經很少見；海保署也提議把 7 種硨磲貝列為珍貴稀有保育類。","Dug up, it dies. Large clams are already rare on Xiaoliuqiu, and the Ocean Conservation Administration has proposed listing 7 species as rare protected wildlife."],
+  c:["小琉球潮間帶保育示範區公告禁止採捕硨磲貝，違者依漁業法可罰 3 萬至 15 萬元；屏東縣 2024 年也把牠列為保育物種。","Collecting giant clams is banned in the intertidal conservation zones, with fines of NT$30,000–150,000 under the Fisheries Act. Pingtung County also listed them as protected in 2024."],
+  d:["看到殼縫裡藍綠色的外套膜，拍照就好，不要用手指戳。","See the blue-green mantle in the shell gap? Take a photo, but don't poke it."],s:"cl"},
+ coco:{w:["椰子蟹是台灣唯一的二級保育類螃蟹，大螯力氣大到能夾開椰子。","The coconut crab is Taiwan's only crab listed as a second-class protected species. Its claws can crack coconuts."],
+  h:["牠長得非常慢，要很多年才成熟；被抓、被路殺都會讓族群更難恢復。","It grows very slowly and takes many years to mature, so capture and road kill make recovery hard."],
+  c:["捕捉、騷擾保育類屬違反《野生動物保育法》。人被夾到可能骨折、撕裂傷。","Catching or harassing it breaks the Wildlife Conservation Act. A pinch can break bones or tear skin."],
+  d:["夜裡騎車放慢，看到牠在路上就停下讓路，不要伸手抓。","Ride slowly at night, stop and let it cross, and never grab it."],s:"y"},
+ cuke:{w:["海參被抓、被擠壓時會緊張，有些種類會把內臟或黏絲噴出來自保。","Sea cucumbers get stressed when lifted or squeezed, and some expel their guts or sticky threads to defend themselves."],
+  h:["噴出內臟要花很多力氣才長回來，這段時間很容易死掉。牠吞沙、吐出乾淨的沙，是海底的清道夫。","Regrowing guts costs a lot of energy and it may die meanwhile. It swallows sand and leaves it cleaner, acting as the reef's janitor."],
+  c:[ZONE[0],ZONE[1]],
+  d:["蹲下來看，不拿出水面，不當成玩具傳來傳去。","Crouch and look, don't lift it out of the water or pass it around."],s:"cs"},
+ cukeW:{w:["蚓參身體細長又軟，一拉就斷。","Worm sea cucumbers are long and soft, and tear when pulled."],
+  h:["身體斷裂會讓牠受傷、感染；牠也會在沙裡吃有機物，幫忙清理潮間帶。","Tearing injures it and invites infection. It also feeds on organic matter in the sand, helping clean the flat."],
+  c:[ZONE[0],ZONE[1]],d:["看到就讓牠留在原地，不用手撈。","Leave it where it is; don't scoop it up."],s:"c"},
+ urchinS:{w:["短刺海膽常躲在石頭底下，翻開石頭就等於掀掉牠的屋頂。","Short-spined urchins hide under rocks; flipping one rips off its roof."],
+  h:["石頭沒照原樣放回，牠和底下的小生物會被曬乾或被吃掉。","If the rock isn't put back, it and the small creatures beneath dry out or get eaten."],
+  c:[ZONE[0],ZONE[1]],d:["翻石頭看完，輕輕照原樣放回，再離開。","After looking under a rock, put it back gently exactly as it was."],s:"c"},
+ turban:{w:["活的蠑螺是潮間帶的住戶，不是紀念品。","Living turban snails are residents, not souvenirs."],
+  h:["牠們會啃食藻類；空殼還會變成寄居蟹的新家，殼越來越少，寄居蟹就沒房子住。","They graze algae, and their empty shells become hermit crab homes. Fewer shells means homeless hermit crabs."],
+  c:[ZONE[0],ZONE[1]],d:["活的螺、空的殼都留在原地。","Leave both living snails and empty shells."],s:"c"},
+ cowrie:{w:["寶螺殼亮亮的很漂亮，但裡面常常還住著寶螺或寄居蟹。","Cowrie shells are shiny and pretty, but often still have a cowrie or hermit crab inside."],
+  h:["帶走就帶走一條命，或一間房子。","Taking one takes a life, or a home."],
+  c:[ZONE[0],ZONE[1]],d:["拍照留念，殼留在海邊。","Take a photo and leave the shell on the beach."],s:"c"},
+ crab:{w:["螃蟹被抓住時會自斷腳逃走。","Crabs drop a leg to escape when grabbed."],
+  h:["斷腳要好幾次脫殼才長回來，這段時間覓食、逃命都比較慢；放進桶子、袋子裡也容易悶死。","A lost leg takes several molts to regrow, slowing feeding and escape. Crabs kept in buckets or bags often suffocate."],
+  c:[ZONE[0],ZONE[1]],d:["只看不抓，別擋住牠回石縫的路。","Look, don't catch, and leave its way home clear."],s:"c"},
+ lcrab:{w:["紫地蟹住在海岸林，5～9 月的夜裡會成群過馬路，到海邊釋放幼體。","Purple land crabs live in coastal forest. On May–September nights they cross roads to release larvae at the sea."],
+  h:["路殺是最大威脅：調查指出小琉球已有上千隻陸蟹被車壓死，抱卵的母蟹一死，整窩幼體都沒了。","Road kill is the top threat: surveys counted over a thousand land crabs killed by vehicles on Xiaoliuqiu, and each dead mother means a whole brood lost."],
+  c:["美人洞 1.2 公里路段在 5～9 月晚上 7～10 點禁止車輛進入，只能步行。","The 1.2 km Meiren Cave road is closed to vehicles from 7–10 pm, May to September. Walking only."],
+  d:["夜裡騎車放慢、看路面，停車讓牠過；不要撿回家當寵物。","Ride slowly at night, watch the road, stop to let them cross, and don't take one home."],s:"tkm"},
+ fish:{w:["潮池裡的小魚是被退潮暫時留下的，水很淺、空間很小。","Tide-pool fish are temporarily trapped by low tide in small, shallow water."],
+  h:["用手或袋子撈起來，牠會缺氧、水溫升高，很快就虛弱死亡。","Scooped into hands or bags, they run out of oxygen and overheat, and soon die."],
+  c:[ZONE[0],ZONE[1]],d:["蹲在旁邊靜靜看，影子不要一直蓋住水池。","Crouch quietly beside the pool and don't keep your shadow over it."],s:"c"},
+ poolfish:{w:["壺穴裡的小魚是被退潮暫時留下的，水很淺、空間很小。","Rock-pool fish are temporarily trapped by low tide in small, shallow water."],
+  h:["用手或袋子撈起來，牠會缺氧、水溫升高，很快就虛弱死亡。","Scooped into hands or bags, they run out of oxygen and overheat, and soon die."],
+  c:["帶走潮池生物會讓壺穴生態越來越空。龍蝦洞漲潮時很危險，務必查好潮汐。","Taking pool creatures empties the rock pools. Lobster Cave is dangerous at high tide, so check the tide first."],
+  d:["蹲在旁邊靜靜看，影子不要一直蓋住水池。","Crouch quietly beside the pool and don't keep your shadow over it."],s:""},
+ damsel:{w:["岸邊的豆娘魚看到人會靠過來，是因為有人餵過。","Sergeant fish swim up to people because they've been fed before."],
+  h:["麵包、餅乾不是牠的食物，吃了會生病；被餵食的魚會聚集、變得依賴人，打亂原本的生態。","Bread and crackers aren't fish food and make them sick. Fed fish crowd together, depend on people and upset the natural balance."],
+  c:["餵食海洋生物也會引來更多魚和海龜靠近人，增加被碰觸、被船撞的機會。","Feeding also draws fish and turtles toward people, raising the risk of touching and boat strikes."],
+  d:["只看不餵，吃東西的時候也別把碎屑丟進海裡。","Look, don't feed, and don't drop crumbs into the sea."],s:"e"},
+ brittle:{w:["陽燧足的腕又細又長，被抓時會自己斷掉逃命。","Brittle stars have long thin arms that snap off when grabbed so they can escape."],
+  h:["斷掉的腕要花很長時間和很多能量才長回來，這段時間行動、覓食都變差。","Regrowing an arm takes a long time and a lot of energy, and meanwhile it moves and feeds poorly."],
+  c:[ZONE[0],ZONE[1]],d:["看到牠在石頭下面動，蹲下來看就好，石頭照原樣放回。","If you see one under a rock, just crouch and watch, then put the rock back."],s:"e"},
+ hermit:{w:["寄居蟹自己不會長殼，要靠撿別人留下的空螺殼當房子。","Hermit crabs can't grow shells; they live in empty snail shells."],
+  h:["遊客把空殼、貝殼帶走，寄居蟹就沒有大一點的房子可以換，只能住塑膠瓶蓋或擠在太小的殼裡。硬拉出殼會把牠的身體扯傷。","When visitors take shells, hermit crabs have nothing bigger to move into and end up in bottle caps or cramped shells. Pulling one out of its shell tears its body."],
+  c:["殼越來越少，寄居蟹族群會跟著變少。","Fewer shells means fewer hermit crabs."],
+  d:["空殼、貝殼都留在海邊，看到寄居蟹不要拉牠出殼。","Leave every empty shell, and never pull a hermit crab out of its shell."],s:"x"},
+ seaweed:{w:["海藻是綠蠵龜的主食，也是小魚和螃蟹躲藏的地方。","Seaweed is the green turtle's main food and a hiding place for small fish and crabs."],
+  h:["拔掉、踩爛海藻，海龜就少了食物，小生物也少了家。","Pulling or trampling seaweed takes food from turtles and homes from small creatures."],
+  c:[ZONE[0],ZONE[1]],d:["可以看、可以拍，不拔、不踩。","Look and photograph, but don't pull or trample."],s:"e"},
+ pemphis:{w:["水芫花長在珊瑚礁岩縫裡，是很耐鹽、耐風的海岸植物。","Pemphis is a salt- and wind-tough coastal shrub that grows in reef-rock cracks."],
+  h:["它長得非常慢，被摘、被挖去當盆景後很難再長回來，礁岩海岸就少了綠色和遮蔭。","It grows very slowly. Picked or dug up for bonsai, it rarely comes back, leaving the reef coast bare."],
+  c:["隨意採挖海岸植物會破壞海岸景觀，請以公告規定為準。","Digging up coastal plants damages the shoreline; follow posted rules."],
+  d:["看就好，不摘花、不折枝。","Enjoy it; don't pick flowers or break branches."],s:"v"}};
+BDET.scorpG=Object.assign({},BDET.scorpS,{w:["關島小鮋是鮋類，體色像岩石，背鰭硬棘有毒。","The Guam scorpionfish is camouflaged like rock and has venomous dorsal spines."]});
+BDET.scorpM=Object.assign({},BDET.scorpS,{w:["莫三比克圓鱗鮋是鮋類，常伏在潮池底，背鰭硬棘有毒。","The Mozambique scorpionfish lies on tide-pool floors and has venomous dorsal spines."]});
 const SBIO={vase:["turtle","seaweed","damsel"],zhongao:["turtle"],baisha:["turtle"],duzi:["urchinL","clam","cuke","crab"],
  beauty:["turtle","scorpG","coco","lcrab","hermit","turban"],geban:["clam","urchinS"],shanfu:["turtle","coral","cone","scorpS","moray","clam","cukeW","turban","cowrie"],
  pig:["lcrab"],sunset:["lcrab"],yucheng:["scorpM","clam","brittle","fish"],houshi:["pemphis"],lobster:["coral","poolfish"],dafu:["turtle","seaweed"]};
@@ -2252,16 +2357,25 @@ const BIC=(()=>{const o='stroke="#1d1d24" stroke-width="2" stroke-linejoin="roun
 const BTX={no:["不能碰","No touching"],look:["只看不抓","Look only"],ok:["可以看・不採摘","Enjoy, don't pick"]};
 function bioIcon(t,ic){const inner=BIC[ic]||"";
  if(t==="no")return`<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="21" fill="#fff"/><g transform="scale(.82)">${inner}</g><circle r="20" fill="none" stroke="#e0262b" stroke-width="4.4"/><path d="M-14-14L14 14" stroke="#e0262b" stroke-width="4.4" stroke-linecap="round"/></svg>`;
- if(t==="look")return`<svg viewBox="-24 -24 48 48" aria-hidden="true"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#fff" stroke="#f0a000" stroke-width="3" stroke-dasharray="6 4"/><g transform="scale(.82)">${inner}</g><g transform="translate(15 -15)"><circle r="7" fill="#f0a000"/><path d="M-4.5 0q4.5-4.5 9 0q-4.5 4.5-9 0z" fill="#fff"/><circle r="1.6" fill="#7a4e00"/></g></svg>`;
- return`<svg viewBox="-24 -24 48 48" aria-hidden="true"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#fff" stroke="#3aa65a" stroke-width="3"/><g transform="scale(.82)">${inner}</g><g transform="translate(15 -15)"><circle r="7" fill="#3aa65a"/><path d="M-3 3q0-6 6-6q0 6-6 6zM-3 3l3-3" fill="#fff" stroke="#fff" stroke-width="1"/></g></svg>`}
+ if(t==="look")return`<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="21" fill="#fff" stroke="#f0a000" stroke-width="3" stroke-dasharray="6 4"/><g transform="scale(.82)">${inner}</g><g transform="translate(15 -15)"><circle r="7" fill="#f0a000"/><path d="M-4.5 0q4.5-4.5 9 0q-4.5 4.5-9 0z" fill="#fff"/><circle r="1.6" fill="#7a4e00"/></g></svg>`;
+ return`<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="21" fill="#fff" stroke="#3aa65a" stroke-width="3"/><g transform="scale(.82)">${inner}</g><g transform="translate(15 -15)"><circle r="7" fill="#3aa65a"/><path d="M-3 3q0-6 6-6q0 6-6 6zM-3 3l3-3" fill="#fff" stroke="#fff" stroke-width="1"/></g></svg>`}
 function bioHTML(s){const ks=SBIO[s.id]||[];
  if(!ks.length)return`<div class="bio"><h4>${L("可能遇到的生物","Wildlife you may meet")}</h4><p class="mute" style="margin:4px 0 0">${L("這裡以步道與地景為主，我們沒有查到可靠的生物紀錄，所以不列出來。","Mostly trails and landscape here. We found no reliable wildlife records, so none are listed.")}</p></div>`;
  const order={no:0,look:1,ok:2},list=ks.map(k=>[k,BIO[k]]).filter(x=>x[1]).sort((a,b)=>order[a[1][2]]-order[b[1][2]]);
  const srcs=[...new Set(list.flatMap(x=>[...x[1][6]]))];
  return`<div class="bio"><h4>${L("可能遇到的生物","Wildlife you may meet")}</h4>
  <p class="bleg"><span class="no">${bioIcon("no","")}${L(BTX.no[0],BTX.no[1])}</span><span class="look">${bioIcon("look","")}${L(BTX.look[0],BTX.look[1])}</span><span class="ok">${bioIcon("ok","")}${L(BTX.ok[0],BTX.ok[1])}</span></p>
- <ul class="bgrid">${list.map(([k,b])=>`<li class="bt ${b[2]}">${bioIcon(b[2],b[3])}<div><b>${L(b[0],b[1])}</b><em>${L(BTX[b[2]][0],BTX[b[2]][1])}</em><span>${L(b[4],b[5])}</span></div></li>`).join("")}</ul>
+ <ul class="bcirc">${list.map(([k,b])=>`<li><button type="button" class="bc ${b[2]}" data-b="${k}" aria-label="${L(b[0],b[1])}・${L(BTX[b[2]][0],BTX[b[2]][1])}">${bioIcon(b[2],b[3])}<b>${L(b[0],b[1])}</b></button></li>`).join("")}</ul>
+ <p class="bhint">${L("點圖示看：為什麼不能碰、會傷害牠什麼、有什麼後果","Tap an icon: why not touch, how it's harmed, and what happens")}</p>
  <p class="ksrc">${L("出處","Sources")}：${srcs.map(c=>BSRC[c][1]?`<a href="${BSRC[c][1]}" target="_blank" rel="noopener">${srcE(BSRC[c][0])}</a>`:srcE(BSRC[c][0])).join(L("；","; "))}。${L("有毒、會咬人等提醒依一般生物常識。","Venom and bite warnings are general biology.")}</p></div>`}
+function bioOpen(k){const b=BIO[k],D=BDET[k]||{},t=b[2],en=window.__lang==="en"?1:0,sec=(h,v,c)=>v?`<section class="bs ${c||""}"><h4>${h}</h4><p>${v[en]}</p></section>`:"";
+ const codes=[...new Set([...(b[6]||""),...(D.s||"")])].filter(c=>BSRC[c]);
+ $("#bmB").innerHTML=`<div class="bmh ${t}">${bioIcon(t,b[3])}<div><h3 id="bmT">${L(b[0],b[1])}</h3><em>${L(BTX[t][0],BTX[t][1])}</em></div></div>
+ ${sec(t==="no"?L("為什麼不能碰","Why not touch"):L("為什麼只能看","Why look only"),D.w,"w")}${sec(L("對牠造成的傷害","How it's harmed"),D.h,"h")}${sec(L("後果與罰則","Consequences & penalties"),D.c,"c")}${sec(L("正確做法","What to do"),D.d,"d")}
+ ${codes.length?`<p class="ksrc">${L("出處","Sources")}：${codes.map(c=>BSRC[c][1]?`<a href="${BSRC[c][1]}" target="_blank" rel="noopener">${srcE(BSRC[c][0])}</a>`:srcE(BSRC[c][0])).join(L("；","; "))}。${L("急救與有毒提醒依一般醫療與生物常識；實際規定以政府公告為準。","First-aid and venom notes are general knowledge; official notices prevail.")}</p>`:""}`;
+ $("#bioModal").querySelector(".panel").scrollTop=0;openLayer("bioModal");track("bio_"+k)}
+$("#spot").addEventListener("click",e=>{const b=e.target.closest(".bc[data-b]");if(b)bioOpen(b.dataset.b)});
+$("#bmX").onclick=()=>closeTop();
 $("#tips").innerHTML=(window.__lang==="en"?TIPS_EN:TIPS).map(([h,b])=>`<li><b>${h}</b>${b}</li>`).join("");
 renderMap();
 document.querySelector('nav button[data-v="map"]').addEventListener("click",()=>requestAnimationFrame(()=>{if(!map._f){map._f=1;fitAspect();setVB()}swimKick()}));
