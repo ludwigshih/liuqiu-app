@@ -116,7 +116,7 @@ nav svg{width:26px;height:26px}
 .mz{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .mz button{width:44px;padding:0;background:#fff;color:#0b2a2f;box-shadow:0 2px 8px #0003;font-size:20px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px}
-.chips button{flex:none;background:var(--sea2);font-size:14px;min-height:38px;border-radius:99px}
+.chips button{flex:none;background:var(--sea2);font-size:14px;min-height:44px;border-radius:99px}
 .chips button.on{background:var(--sea);color:#fff}
 .legend{font-size:13px;color:var(--mute);margin:6px 0 0}
 .spot h3{font-size:22px;margin:0}.spot .tag{display:inline-block;font-size:13px;border-radius:99px;padding:1px 10px;background:var(--sea2);margin:6px 6px 8px 0}
@@ -559,7 +559,7 @@ html[data-skin="3"]:not(#_) .kstep{display:none}
 html[data-skin="2"] .kc:not(.open),html[data-skin="4"] .kc:not(.open){padding:12px 8px}
 html[data-skin="2"] .kc:not(.open) .kh .ic,html[data-skin="4"] .kc:not(.open) .kh .ic{--is:46px}
 html[data-skin="1"] .cards{gap:14px!important}
-.srcBtn{display:block;margin:14px auto 0;min-height:36px;font-size:13px;padding:0 14px;background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:99px}
+.srcBtn{display:block;margin:14px auto 0;min-height:44px;font-size:13px;padding:0 14px;background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:99px}
 html[data-skin]:not([data-skin="0"]) .srcBtn{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);border:0}
 .srcpanel{max-height:82vh;display:flex;flex-direction:column;text-align:left!important;max-width:440px!important}
 .srclist{overflow-y:auto;margin:0 -4px 12px;padding:0 4px;font-size:14px;line-height:1.5}
@@ -601,7 +601,7 @@ html[data-skin="3"] .kcount,html[data-skin="4"] .kcount{border-radius:0}
 
 /* ===== 知識卡哏圖 ===== */
 .kdetail .kb>p:first-child{font-size:15px;line-height:1.5;margin-bottom:4px}
-.kdetail .kc .q{padding-top:8px;margin-top:4px}.kdetail .kc .q .note{margin:4px 0 0}.kdetail .kc .q button{min-height:38px;margin-top:4px}
+.kdetail .kc .q{padding-top:8px;margin-top:4px}.kdetail .kc .q .note{margin:4px 0 0}.kdetail .kc .q button{min-height:44px;margin-top:4px}
 .kdetail .kh .ic{--is:38px}.kdetail .kt b{font-size:17px}
 
 .kdetail .kc{display:flex!important;flex-direction:column}.kdetail .kc>*{flex-shrink:0}
@@ -1028,6 +1028,9 @@ html[data-skin] p.entitle{text-align:center!important}
 .skinseg{grid-template-columns:repeat(2,minmax(0,1fr))!important}.skinseg button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:4px 6px!important}html[data-skin="3"]:not(#_) .skinseg button{font-size:10px!important;letter-spacing:0!important}
 #styleBtn{position:relative!important;display:block;margin:12px auto -6px;top:auto!important;left:auto!important;z-index:2;min-height:28px!important;height:auto!important;font-size:11.5px!important;padding:2px 10px!important;line-height:1.3}
 html[data-skin="3"]:not(#_) #styleBtn{font-size:9px!important;padding:2px 7px!important;letter-spacing:0!important}
+/* v1.6.4: invisible 44px tap areas for small-looking buttons; quiz/category chips 44px */
+#styleBtn::after,.karr::after{content:"";position:absolute;inset:-8px -4px}.karr::after{inset:-5px}
+.kh{min-height:44px}
 html[data-skin="4"]:not(#_) .hero .txt{text-align:center}html[data-skin="4"]:not(#_) .hero .stars{justify-content:center}html[data-skin="4"]:not(#_) .logo-big{text-align:center}html[data-skin="4"]:not(#_) .logo-big .logosvg{margin:0 auto}
 .strip button.gold{background:linear-gradient(#fff3a6,#ffc928 55%,#e09a00)!important;color:#3a2400!important;font-weight:900;box-shadow:0 0 0 2px #7a4b00,0 0 14px rgba(255,200,40,.7)!important}
 .strip button.lock{background:transparent!important;color:var(--mute)!important;box-shadow:inset 0 0 0 2px var(--line)!important;font-size:13px;max-width:280px}
@@ -1061,7 +1064,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
       <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="night" id="heroSvg">
         <defs>
           <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8ff3ff" stop-opacity=".95"/><stop offset=".55" stop-color="#3fb6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fb6ff" stop-opacity="0"/></radialGradient>
-          <radialGradient id="shell" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9df0b0"/><stop offset=".6" stop-color="#3fbf7f"/><stop offset="1" stop-color="#1f8a5c"/></radialGradient>
+          <radialGradient id="shell" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f3d58e"/><stop offset=".6" stop-color="#c8913f"/><stop offset="1" stop-color="#8a5a28"/></radialGradient>
           <radialGradient id="skin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d9ffe0"/><stop offset="1" stop-color="#8fe0a8"/></radialGradient>
           <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><filter id="dsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-opacity=".35"/></filter>
           <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3fa8" stop-opacity="0"/><stop offset="1" stop-color="#0f6fc0" stop-opacity=".7"/></linearGradient>
@@ -1076,7 +1079,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
         <g class="mz bob" data-k="0" stroke="#10131f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
           <ellipse class="fl" cx="180" cy="160" rx="11" ry="8" fill="#9fe6b2"/><ellipse class="fr" cx="222" cy="160" rx="11" ry="8" fill="#9fe6b2"/>
           <ellipse cx="200" cy="140" rx="42" ry="31" fill="url(#shell)"/>
-          <path d="M200 118l12 8v14l-12 8-12-8v-14z M175 130l9 6v12M225 130l-9 6v12" fill="none" stroke="#16704a" stroke-width="2.5"/>
+          <path d="M200 118l12 8v14l-12 8-12-8v-14z M175 130l9 6v12M225 130l-9 6v12M188 148l-6 14M212 148l6 14" fill="none" stroke="#6b4318" stroke-width="2.5"/><path d="M200 171l-5 6h10z" fill="#9fe6b2" stroke-width="2.5"/>
           <path d="M188 66 q-26 4-28 30 q0 26 40 28 q40-2 40-28 q-2-26-28-30z" fill="#b8f0c6"/>
           <path class="sad" d="M175 81l15-8M225 81l-15-8" stroke-width="4"/><path class="happy" d="M176 77q10-7 20-2M224 77q-10-7-20-2" fill="none" stroke-width="4"/>
           <g class="eyes"><g class="ey"><ellipse cx="186" cy="94" rx="11" ry="12.5" fill="#fff"/><ellipse cx="214" cy="94" rx="11" ry="12.5" fill="#fff"/>
@@ -1093,8 +1096,8 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <g stroke="#fff3b0" stroke-width="2.4"><path d="M172 122l-8-4M228 122l8-4M168 132h-8M232 132h8"/></g></g>
         </g>
         <g class="mz bob" data-k="1" filter="url(#wob)" stroke="#222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" hidden>
-          <ellipse cx="203" cy="143" rx="40" ry="28" fill="#bfe9c9" stroke="none"/><ellipse cx="200" cy="140" rx="40" ry="28" fill="none"/>
-          <path d="M184 128q16-10 32 0M178 146q22 8 44 0" fill="none"/>
+          <ellipse cx="203" cy="143" rx="40" ry="28" fill="#ecd29b" stroke="none"/><ellipse cx="200" cy="140" rx="40" ry="28" fill="none"/>
+          <path d="M190 132l10-7 10 7-3 11h-14zM190 132l-14-2M210 132l14-2M193 143l-7 11M207 143l7 11" fill="none" stroke-width="2"/><path d="M196 168l4 7 4-7" fill="none"/>
           <circle cx="203" cy="95" r="25" fill="#dff7e4" stroke="none"/><circle cx="200" cy="92" r="25" fill="none"/>
           <g class="eyes"><g class="ey"><circle cx="191" cy="90" r="4" fill="#222"/><circle cx="209" cy="90" r="4" fill="#222"/></g></g>
           <g class="sad"><path d="M186 80l9-3M214 80l-9-3M194 104q6-4 12 0" fill="none"/><path d="M188 97q-2 8 1 12" fill="none" stroke="#3aa0e0"/><path d="M212 97q2 8-1 12" fill="none" stroke="#3aa0e0"/></g><path class="happy" d="M186 78q5-4 10-1M214 78q-5-4-10-1M189 99q11 11 22 0" fill="none" stroke-width="3"/>
@@ -1107,7 +1110,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
             <ellipse cx="200" cy="142" rx="44" ry="32"/><circle cx="200" cy="92" r="28"/><ellipse class="fl" cx="178" cy="166" rx="12" ry="8"/><ellipse class="fr" cx="222" cy="166" rx="12" ry="8"/>
           </g>
           <ellipse class="fl" cx="178" cy="166" rx="12" ry="8" fill="#6fd08f"/><ellipse class="fr" cx="222" cy="166" rx="12" ry="8" fill="#6fd08f"/>
-          <ellipse cx="200" cy="142" rx="44" ry="32" fill="url(#shell)"/><ellipse cx="186" cy="126" rx="18" ry="7" fill="#fff" opacity=".55"/>
+          <path d="M200 172l-6 9h12z" fill="#6fd08f"/><ellipse cx="200" cy="142" rx="44" ry="32" fill="url(#shell)"/><ellipse cx="200" cy="142" rx="38" ry="26" fill="none" stroke="#8a5a28" stroke-width="2" opacity=".55"/><path d="M200 128l11 7v12l-11 7-11-7v-12zM189 135l-14-4M211 135l14-4M189 147l-9 10M211 147l9 10" fill="none" stroke="#8a5a28" stroke-width="2.2" stroke-linejoin="round" opacity=".8"/><ellipse cx="186" cy="126" rx="18" ry="7" fill="#fff" opacity=".45"/>
           <circle cx="200" cy="92" r="28" fill="url(#skin)"/><ellipse cx="190" cy="76" rx="10" ry="5" fill="#fff" opacity=".7"/>
           <g class="eyes"><g class="ey"><ellipse cx="189" cy="93" rx="6" ry="8" fill="#15204a"/><ellipse cx="211" cy="93" rx="6" ry="8" fill="#15204a"/><circle cx="191" cy="90" r="2.4" fill="#fff"/><circle cx="213" cy="90" r="2.4" fill="#fff"/></g></g>
           <ellipse cx="180" cy="104" rx="5" ry="3" fill="#ff9aa8"/><ellipse cx="220" cy="104" rx="5" ry="3" fill="#ff9aa8"/>
@@ -1116,7 +1119,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
         </g>
         <g class="mz bob" data-k="3" id="pix" hidden shape-rendering="crispEdges"></g>
         <g class="mz bob" data-k="4" hidden>
-          <path d="M152 156A48 48 0 0 1 248 156Z" fill="#2fae6f"/><path d="M176 156l12-22 12 22zM200 156l12-22 12 22z" fill="#1f8a5c"/>
+          <path d="M196 156l4 9 4-9z" fill="#8fe0a8"/><path d="M152 156A48 48 0 0 1 248 156Z" fill="#c8913f"/><path d="M176 156l12-22 12 22zM200 156l12-22 12 22z" fill="#8a5a28"/>
           <path class="fl arm" d="M160 156l-10 14h22z" fill="#8fe0a8"/><path class="fr arm" d="M240 156l10 14h-22z" fill="#8fe0a8"/>
           <ellipse cx="200" cy="91" rx="27" ry="24" fill="#8fe0a8"/><path d="M188 72l12-5 12 5-12 6z" fill="#5cc88c"/><path d="M178 80l7-4 3 8zM222 80l-7-4-3 8z" fill="#5cc88c"/>
           <g class="eyes"><g class="ey"><circle cx="189" cy="88" r="7.5" fill="#fff"/><circle cx="211" cy="88" r="7.5" fill="#fff"/><circle cx="189" cy="90" r="4.2" fill="#10131f"/><circle cx="211" cy="90" r="4.2" fill="#10131f"/></g></g>
@@ -1125,7 +1128,7 @@ if(o.fz)d.style.setProperty("--fz",o.fz);window.__lang=o.lang==="en"?"en":"zh";i
           <g class="hands"><path d="M200 116l-12 34h24z" fill="#d9ffe0"/><path d="M200 118v32" stroke="#8fe0a8" stroke-width="2"/></g>
         </g>
         <g class="mz bob" data-k="5" hidden>
-          <ellipse cx="200" cy="154" rx="30" ry="18" fill="url(#shell)" stroke="#2c8a5d" stroke-width="2"/><ellipse class="fl" cx="184" cy="168" rx="8" ry="5" fill="url(#skin)"/><ellipse class="fr" cx="216" cy="168" rx="8" ry="5" fill="url(#skin)"/>
+          <path d="M200 172l-4 6h8z" fill="url(#skin)" stroke="#5fb987" stroke-width="1.5"/><ellipse cx="200" cy="154" rx="34" ry="20" fill="url(#shell)" stroke="#8a5a28" stroke-width="2"/><path d="M200 144l8 5v8l-8 5-8-5v-8zM192 149l-12-2M208 149l12-2M192 157l-7 8M208 157l7 8" fill="none" stroke="#8a5a28" stroke-width="1.6" opacity=".75"/><ellipse class="fl" cx="184" cy="168" rx="8" ry="5" fill="url(#skin)"/><ellipse class="fr" cx="216" cy="168" rx="8" ry="5" fill="url(#skin)"/>
           <circle cx="200" cy="96" r="38" fill="url(#skin)" stroke="#5fb987" stroke-width="2"/>
           <g class="eyes"><g class="ey"><ellipse cx="186" cy="98" rx="9" ry="11" fill="#2a2350"/><ellipse cx="214" cy="98" rx="9" ry="11" fill="#2a2350"/>
           <circle cx="189" cy="93" r="4" fill="#fff"/><circle cx="217" cy="93" r="4" fill="#fff"/><circle cx="183" cy="103" r="2" fill="#fff"/><circle cx="211" cy="103" r="2" fill="#fff"/></g></g>
@@ -1492,7 +1495,7 @@ window.__SRCX=[["TVBS 新聞", "TVBS News"], ["海大程一駿", "I-Jiunn Cheng,
 {
 const $=s=>document.querySelector(s);
 const H0=location.hash.slice(1);
-const APP={ver:"1.6.3",updated:"2026-12-13",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.6.4",updated:"2026-12-14",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家",k:0},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？",k:0},
@@ -1689,7 +1692,7 @@ function addPts(n,why){const b=$("#ptsBox");b.classList.remove("pop");void b.off
 /* ---------- 分頁 ---------- */
 const TABS=["cam","pts","map","know","more"];let curTab="cam";
 function setTab(v){if(!TABS.includes(v))v="cam";const ch=v!==curTab;curTab=v;
- document.querySelectorAll("nav button").forEach(x=>{const on=x.dataset.v===v;x.classList.toggle("on",on);on?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current")});
+ document.querySelectorAll("nav button").forEach(x=>{const on=x.dataset.v===v;x.classList.toggle("on",on);on?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current")});pixelize(document.querySelector("nav"));
  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));if(ch)scrollTo(0,0);
  if(v==="map"){requestAnimationFrame(()=>{if(!map._f){map._f=1;fitAspect();setVB()}});typeof swimKick==="function"&&swimKick()}}
 const curCam=()=>["start","edit","out"].find(k=>!$("#"+k).hidden)||"start";
@@ -1990,7 +1993,7 @@ function heroLive(){
  const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission!=="function")addEventListener("deviceorientation",ori)}
 /* ---------- 小琉畫風切換 ---------- */
 {const PX=[".....KKKKKK.....","....KGGGGGGK....","...KGWWGGWWGK...","...KGWKGGWKGK...","...KBGGGGGGBK...","...KBPGKKGPBK...","....KGGLLGGK....","..KKSKLLLLKSKK..",".KSSSKLLLLKSSSK.",".KSDSSKLLKSSDSK.",".KSSSDSKKSDSSSK.","..KSSSSSSSSSSK..","..KGK......KGK..","..KK........KK.."];
- const C={K:"#10131f",G:"#8fe0a8",L:"#d9ffe0",D:"#1f8a5c",S:"#3fbf7f",W:"#fff",B:"#5cc8ff",P:"#ff9aa8"},z=6.5,x0=200-8*z,y0=122-7*z;
+ const C={K:"#10131f",G:"#8fe0a8",L:"#d9ffe0",D:"#7a4f22",S:"#c8913f",W:"#fff",B:"#5cc8ff",P:"#ff9aa8"},z=6.5,x0=200-8*z,y0=122-7*z;
  const px=(x,y,c)=>`<rect x="${x0+x*z}" y="${y0+y*z}" width="${z+.3}" height="${z+.3}" fill="${C[c]}"/>`,isE=(c,x,y)=>(y===2||y===3)&&x>4&&x<11&&(c==="W"||c==="K");
  const PS=PX.slice();PS[4]="...KGGGGGGGGK...";PS[5]="...KGPKGGKPGK...";PS[6]="....KGGKKGGK....";PS[7]="..KKSSSSSSSSKK..";PS[8]=".KSSSSDSSDSSSSK.";PS[9]=".KSDSSSDDSSSDSK.";PS[10]=".KSSSDSSSSDSSSK.";
  const cell=(rows,f)=>rows.map((r,y)=>[...r].map((c,x)=>C[c]&&f(c,x,y)?px(x,y,isE(c,x,y)?"G":c):"").join("")).join("");
@@ -2482,7 +2485,7 @@ $("#kdetail").onclick=e=>{if(e.target.closest(".kprev"))return kStep(-1);if(e.ta
 {let x0=null;const d=$("#kdetail");d.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)kStep(dx<0?1:-1)})}
 const setNH=()=>document.documentElement.style.setProperty("--nh",document.querySelector("nav").offsetHeight+"px");setNH();addEventListener("resize",setNH);new ResizeObserver(setNH).observe(document.querySelector("nav"));
 const setHH=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");setHH();addEventListener("resize",setHH);new ResizeObserver(setHH).observe(document.querySelector("header"));
-document.querySelectorAll("nav button").forEach(b=>{const k={cam:"cam",pts:"star",map:"map",know:"card",more:"more"}[b.dataset.v];b.querySelector("svg").outerHTML=icon(k)});
+document.querySelectorAll("nav button").forEach(b=>{const k={cam:"cam",pts:"star",map:"map",know:"card",more:"more"}[b.dataset.v];b.querySelector("svg").outerHTML=icon(k)});pixelize(document.querySelector("nav"));
 
 /* ---------- 小琉球特效：相框、比例、配件、變成海龜 ---------- */
 const SVGNS="http://www.w3.org/2000/svg";
