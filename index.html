@@ -1543,7 +1543,7 @@ window.__SRCX=[["TVBS 新聞", "TVBS News"], ["海大程一駿", "I-Jiunn Cheng,
 {
 const $=s=>document.querySelector(s);
 const H0=location.hash.slice(1);
-const APP={ver:"1.7.0",updated:"2026-12-24",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.7.1",updated:"2026-12-24",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家",k:0},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？",k:0},
@@ -1676,7 +1676,7 @@ const FACTS={
  3:["看海龜保持 5 公尺。2023 上半年空拍，沿岸平均約 511 隻次綠蠵龜（海保署）。","Stay 5 m from turtles. Early-2023 aerial surveys counted about 511 green-turtle sightings along the coast."],
  4:["海保署報告寫著：大部分遊客經提醒後，都願意配合放回。你也是其中一個。","The official patrol report says most visitors are willing to put things back once reminded. You can be one of them."],
  5:["小琉球周邊是水產動植物繁殖保育區。看就好、不伸手，是大家在這裡的共同約定。","The waters around Liuqiu are a conservation area. Look, hands off: that is the shared promise here."],
- econ:["百萬人次遊客 × 每人 2,323 元：生態撐起每年約 23 億元觀光消費。","A million visitors × NT$2,323 each: the ecosystem supports about NT$2.3 billion of tourism a year."],
+ econ:["2025 年上半年有 51 萬 6,030 人次來到琉球。每個人少撿一顆，海邊就多留 51 萬顆。","Liuqiu had 516,030 visits in the first half of 2025. If everyone leaves one stone, 510,000 stones stay home."],
  peak:["春天是潮間帶最需要幫忙的季節：3、4 月每小時巡守遇到的狀況最多。揪旅伴一起只看不拿。","Spring is when the tide pools need the most help: patrols are busiest per hour in March and April. Bring your friends along: look, don't take."],
  hand:["勸阻有效：多數遊客被提醒後願意放回。2024 年通報 0 次，都靠勸導解決。","Reminders work: most visitors put things back when asked. In 2024 all 291 cases were solved by talking, none reported."]};
 const FSRC=["海洋保育署 2025","Ocean Conservation Administration 2025"];
@@ -2987,7 +2987,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
  document.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>window.__game()))}
 
 /* ===================== v1.3.0 評審強化：彎腰抓拍、示範模式、統計、在地連結 ===================== */
-const FSRCS={2:["TVBS 2023","TVBS 2023"],3:["TVBS 2023（海保署空拍）","TVBS 2023 (aerial survey)"],econ:["提案估算：觀光署、國人旅遊狀況調查","Proposal estimate: Tourism Administration data"]};
+const FSRCS={2:["TVBS 2023","TVBS 2023"],3:["TVBS 2023（海保署空拍）","TVBS 2023 (aerial survey)"],econ:["交通部觀光署統計（2025 上半年）","Tourism Administration (first half of 2025)"]};
 const factOf=k=>{const f=FACTS[k]||FACTS[4],s=FSRCS[k]||FSRC;return{t:L(...f),s:L(...s)}};
 const factHtml=k=>{const f=factOf(k);return`<div class="fact"><b>${L("生態小知識","Did you know?")}</b><p>${f.t}</p><small>${L("出處：","Source: ")}${f.s}</small></div>`};
 const SNAPF=[4,0,1,5,"peak","econ","hand"];
