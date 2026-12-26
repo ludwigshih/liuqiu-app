@@ -2,7 +2,7 @@
 
 「只看不拿」貼圖相機網頁 App（海洋保護區經營管理創意提案競賽展示用）。照片與 AI 辨識全部在手機瀏覽器內執行，不會上傳。
 
-網址：https://ludwigshih.github.io/liuqiu-app/　版本：1.12.3（2026-12-26）
+網址：https://ludwigshih.github.io/liuqiu-app/　版本：1.12.4（2026-12-26）
 
 - `index.html`：App 本體（含中英介面、隱私權政策、關於、授權頁）
 - `sw.js`：離線快取（App 本體預先快取；字型與 AI 模型用到才快取）
@@ -19,3 +19,5 @@
 發新版時請同步修改 `index.html` 裡的 `APP.ver` 與 `sw.js` 的 `VER`，使用者就會看到「有新版本」提示。
 匿名統計：https://countapi.mileshilliard.com/api/v1/get/liuqiu-app-open （另有 open_app、photo、done、share、quiz、install 等）
 立牌網址參數：`?p=baisha|zhongao|vase|beauty|shanfu|stay`，計次事件為 `site_<地點>` 與 `site_<地點>_h<時段>`；問答事件為 `q_pre_ok/no`、`q_post_ok/no`。
+
+雷聲：「Lightning strike 2」，alexdarek 錄音，CC0 公眾領域貢獻，https://freesound.org/people/alexdarek/sounds/646912/ （剪輯並調整音色）
