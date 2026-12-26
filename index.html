@@ -1963,7 +1963,7 @@ window.__SRCX=[["TVBS 新聞", "TVBS News"], ["海大程一駿", "I-Jiunn Cheng,
 {
 const $=s=>document.querySelector(s);
 const H0=location.hash.slice(1);
-const APP={ver:"1.12.1",updated:"2026-12-26",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.12.2",updated:"2026-12-26",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家",k:0},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？",k:0},
@@ -2329,7 +2329,7 @@ const SD=(()=>{let A,out,sfx,mus,amb,verb,nz,plk={},bg=null,want={m:0,p:0,a:0},l
   ultgo:t=>{sgong(t,.1);pluck(74,t+.05,.3);pluck(81,t+.13,.34)},
   ultin:t=>{hiss(t,.6,.2,240,2600,{a:.45,wet:.3});tone(90,320,t,.6,.2,{type:"triangle",a:.3});[0,.12,.22,.3,.37].forEach((o,i)=>drum(t+o,100+i*14,.22+i*.05));hiss(t+.56,.4,.26,700,3600,{a:.05,wet:.4})},
   ultsp:t=>{for(let i=0;i<4;i++)hiss(t+i*.33,.34,.17,600,2800,{a:.14,wet:.3});[62,66,69,74,78,81,86,90].forEach((m,i)=>pluck(m,t+i*.16,.3))},
-  ultyell:t=>{gong(t,.3);sgong(t+.02,.2);drum(t,92,.7);drum(t+.16,92,.5);[50,57,62].forEach(m=>pluck(m,t,.4))},
+  ultyell:t=>{gong(t,.13);sgong(t,.12);drum(t,92,.5)},
   ultboom:t=>{drum(t,58,.95);drum(t+.05,84,.6);hiss(t,.9,.34,900,120,{type:"lowpass",a:.01,wet:.4});gong(t+.04,.22);gravel(t+.3,.8,18,.2);[74,78,81,86].forEach((m,i)=>pluck(m,t+.55+i*.09,.3))},
   horn:t=>horn(t),breath:t=>breath(t),step:t=>pluck(69,t,.2)};
  /* 景點的聲音 */
@@ -2364,7 +2364,10 @@ const SD=(()=>{let A,out,sfx,mus,amb,verb,nz,plk={},bg=null,want={m:0,p:0,a:0},l
  document.addEventListener("visibilitychange",()=>{if(!AC0)return;if(document.hidden)AC0.suspend().catch(()=>{});else{if(sndOn()||musOn())AC0.resume().catch(()=>{});sig="";apply(1)}});
  addEventListener("pagehide",()=>{AC0&&AC0.suspend().catch(()=>{})});
  const watch=()=>{const mo=new MutationObserver(()=>apply(.8));[["story"],["game"],["snap"],["snRes"],["gIntro"],["gEnd"]].forEach(([i])=>$("#"+i)&&mo.observe($("#"+i),{attributes:true,attributeFilter:["class","hidden","data-m"]}))};
- return{fx,place,duck,refresh,watch,get dbg(){return{state:A&&A.state,bg:!!bg,want:scene(),m:mus&&mus.gain.value,a:amb&&amb.gain.value,b:bg&&bg.map(g=>g.gain.value)}},_t:{FX,PLACE,init,wave,cricket,set:(a)=>{A=a}}}})();
+ /* 必殺技的喊聲：App 自帶聲音檔，不靠裝置的語音功能 */
+ const YB={},yload=n=>{if(YB[n]!==undefined||!init())return;YB[n]=null;fetch(`yell-${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>{const p=A.decodeAudioData(ab,ok,no);p&&p.catch&&p.catch(()=>{})})).then(b=>{YB[n]=b}).catch(()=>{delete YB[n]})};
+ const yell=n=>{if(!sndOn())return true;if(!YB[n]){yload(n);return false}run(t=>{const s=A.createBufferSource(),g=A.createGain();s.buffer=YB[n];g.gain.value=1.25;s.connect(g);g.connect(out);s.start(t)});return true};
+ return{fx,yell,yload,place,duck,refresh,watch,get dbg(){return{state:A&&A.state,bg:!!bg,want:scene(),m:mus&&mus.gain.value,a:amb&&amb.gain.value,b:bg&&bg.map(g=>g.gain.value)}},_t:{FX,PLACE,init,wave,cricket,set:(a)=>{A=a}}}})();
 function beep(){SD.fx("caught")}
 function speak(t,lang,force,pt){if(!force&&!sndOn())return false;try{const sy=window.speechSynthesis;if(!sy)return false;const l=lang||L("zh-TW","en-US"),vs=sy.getVoices(),v=vs.find(x=>x.lang.replace("_","-")===l)||vs.find(x=>x.lang.slice(0,2)===l.slice(0,2));if(vs.length&&!v)return false;sy.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l;if(v)u.voice=v;u.rate=pt?1.1:.95;u.pitch=pt||(force?1:1.25);let dk=1;SD.duck(1);const un=()=>{if(dk){dk=0;SD.duck(0)}};u.onend=u.onerror=un;setTimeout(un,9000);sy.speak(u);return true}catch(e){return false}}
 document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{if(sel){sel.s=Math.max(.4,Math.min(4,sel.s*(b.dataset.z>0?1.2:1/1.2)));draw()}});
@@ -4153,7 +4156,7 @@ let tags=[],hudR=[];const tag=(p,d,x,y,t,bg,fg,s)=>tags.push({p,d,x,y,t,bg,fg,s}
  /* 主角：比較大、有白邊、腳下一圈光、頭上一個小箭頭 */
  function me(X,Y,s){const k=s*1.260,o={d:P.dir,ph:P.ph,mv:P.mv>.12,run:clamp(P.mv,.45,1),pose:ride?"ride":"",look:hero||(hero=look())};if(U){hero0(X,Y,s,k,o);return}chibi(X,Y-P.j*s,k,{...o,wh:1});chibi(X,Y-P.j*s,k,o);const y=Y-(P.j+(ride?17.200:16)+Math.sin(T*4)*.35)*s;g.fillStyle="#ffd23f";g.strokeStyle="#fff";g.lineWidth=.55*s;g.beginPath();g.moveTo(X-1.150*s,y-1.300*s);g.lineTo(X+1.150*s,y-1.300*s);g.lineTo(X,y);g.closePath();g.stroke();g.fill()}
  /* ---- 必殺技：跳上去、繞場一圈、大喊「給我放回去！」 ---- */
- const UN=5,UCD=30,UR=80,UK=[.55,1,2.350,3.400,3.600,3.900];let U=null,ucd=0,un=0,urdy=false,usig="",wav=null;
+ const UN=5,UCD=30,UR=80,UK=[.55,1,2.350,3.750,3.950,4.250];let U=null,ucd=0,un=0,urdy=false,usig="",wav=null;
  const eo=u=>1-Math.pow(1-clamp(u,0,1),3),es=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
  function cape(X,Y,k,o,wh){const c=Math.cos(o.d),sd=Math.abs(c)>.55,z=sd?-Math.sign(c):0,w=Math.sin(T*17)*.55,w2=Math.cos(T*14)*.5,q=(a,b)=>[X+a*k,Y+b*k],P2=sd?[[0,-6],[-z*.9,-5.900],[z*2.600,-5.200+w*.4],[z*5.600,-3.700+w],[z*5.200,-1.300+w2],[z*2.200,-1.500+w*.6],[z*.2,-2.600]]:[[-1.300,-5.900],[1.300,-5.900],[3.500+w*.5,-3.200],[3.300+w,-.5+w2],[1.200,-1.200+w*.5],[-1+w2*.4,-.6],[-3.300+w,-.7-w2],[-3.500+w*.5,-3.200]];g.beginPath();P2.forEach((a,i)=>{const e=q(a[0],a[1]),n=q(...P2[(i+1)%P2.length]),m=[(e[0]+n[0])/2,(e[1]+n[1])/2];i?g.quadraticCurveTo(e[0],e[1],m[0],m[1]):g.moveTo(m[0],m[1])});{const e=q(...P2[0]),n=q(...P2[1]);g.quadraticCurveTo(e[0],e[1],(e[0]+n[0])/2,(e[1]+n[1])/2)}g.closePath();g.lineJoin="round";g.fillStyle=wh?"#fff":"#e0301e";g.fill();g.strokeStyle=wh?"#fff":INK;g.lineWidth=(wh?1.450:.42)*k;g.stroke()}
  function hero0(X,Y,s,k,o){shadow(X,Y,(2.700-Math.min(1.400,P.j*.07))*s);const t=U.t,y=Y-P.j*s,sq=!U.calm&&t<UK[0]?1-.2*es(t/UK[0]*1.300):1,back=Math.abs(Math.cos(o.d))<=.55&&Math.sin(o.d)>0,fist=U.calm||t>UK[1],yell=U.calm||t>UK[2];o={...o,mv:false,fist,yell};g.save();g.translate(X,y);g.scale(2-sq,sq);g.translate(-X,-y);
@@ -4164,17 +4167,18 @@ let tags=[],hudR=[];const tag=(p,d,x,y,t,bg,fg,s)=>tags.push({p,d,x,y,t,bg,fg,s}
   if(sndOn())try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}if(!U.calm)SD.fx("ultin");SD.duck(1)}
  function endU(){if(!U)return;P.x=U.x;P.y=U.y;P.j=P.jv=0;P.to=null;P.dir=-Math.PI/2;U=null;joy=null;Z.classList.remove("ult");SD.duck(0);ultUI()}
  const once=(k,f)=>{if(!U[k]){U[k]=1;f()}};
- function yell(){SD.fx("ultyell");const G=(hero||look()).g;setTimeout(()=>speak(L("給我放回去！","Put it back!"),0,0,G==="girl"?1.150:G==="boy"?.750:.950),90);try{navigator.vibrate&&navigator.vibrate([60,40,140])}catch(e){}}
+ const yk=()=>{const G=look().g;return L(G==="girl"||G==="boy"?G:"n",G==="girl"?"en-f":"en-m")};
+ function yell(){SD.fx("ultyell");const G=look().g;setTimeout(()=>{if(!SD.yell(yk()))speak(L("給我放回去！","Put it back!"),0,0,G==="girl"?1.150:G==="boy"?.750:.950)},90);try{navigator.vibrate&&navigator.vibrate([60,40,140])}catch(e){}}
  function slam(){const s=IS();let n=0;SD.fx("ultboom");if(!U.calm)wav={x:U.x,y:U.y,t:T};let sb=0,so=0;U.l.slice().sort((a,b)=>Math.hypot(a.p.x-U.x,a.p.y-U.y)-Math.hypot(b.p.x-U.x,b.p.y-U.y)).forEach(q=>{const p=q.p;proj(p.x,p.y,hAt(p.x,p.y),A);const vis=A[0]>20*dpr&&A[0]<W-20*dpr&&A[1]>0&&A[1]<H;p.say="";if(p.st==="bend"){n++;p.st="back";p.t=0;if(vis&&sb<3){p.sayT=T+.35+sb*.16;p.say=[L("對不起，我放回去！","Sorry, putting it back!"),L("好，放回去！","OK, back it goes!"),L("我不拿了！","I won't take it!"),L("還給寄居蟹！","It's the crab's home!")][sb++];p.sc="#ff5a3c"}for(let k=0;k<2;k++)fxs.push({x:p.x,y:p.y,t:T+.2+k*.12,d:1.500,heart:k*2+1,z:5});crabs.push({n:"crab",x:p.x+3,y:p.y-1.500,d:1,t:2,go:1})}else{if(vis&&so<1&&p.st==="squat"){so++;p.sayT=T+.5;p.say=L("我只看不拿！","Just looking!");p.sc="#0a8a5a"}if(p.st==="walk")p.next="squat"}});if(crabs.length>34)crabs.splice(0,crabs.length-34);
   s.put+=n;s.all=(s.all||0)+n;streak=0;save();ucd=T+UCD;urdy=false;U.n=n;const r=cv.getBoundingClientRect();burst(r.left+r.width/2,r.top+mey/dpr,{n:22,k:"shell",r:170})}
- function ultStep(dt){U.t+=dt;const t=U.t,c=U.calm;if(c){P.dir=-.9;once("y",yell);if(t>1.500)once("s",slam)}
+ function ultStep(dt){U.t+=dt;const t=U.t,c=U.calm;if(c){P.dir=-.9;once("yl",yell);if(t>1.500)once("s",slam)}
   else{const e=1-Math.exp(-dt*5);cam.x+=(U.x-cam.x)*e;cam.y+=(U.y-cam.y)*e;cam.b+=(94-cam.b)*e;cam.H+=(66+hAt(U.x,U.y)*.85-cam.H)*e;
    if(t<UK[0]){P.dir=-Math.PI/2;P.j=0}else if(t<UK[1]){const u=(t-UK[0])/(UK[1]-UK[0]);P.j=21*eo(u);P.dir=-Math.PI/2+TAU*eo(u)}
    else if(t<UK[2]){once("sp",()=>SD.fx("ultsp"));const u=(t-UK[1])/(UK[2]-UK[1]),v=es(u)*TAU,a=v-Math.PI/2,q=Math.min(1,u*5,(1-u)*5);U.a=v;P.x=U.x+Math.cos(a)*15*q;P.y=U.y+Math.sin(a)*11*q;P.j=21+Math.sin(u*Math.PI*4)*.8;P.dir=a;U.l.forEach(o=>{if(!o.h&&o.a<=v){o.h=1;fxs.push({x:o.p.x,y:o.p.y,t:T,d:.8,z:18,txt:o.p.st==="bend"?"！！":"！"})}})}
-   else{P.x=U.x;P.y=U.y;P.dir=-Math.PI/2;once("y",yell);if(t<UK[3])P.j=21;else{const u=clamp((t-UK[3])/(UK[4]-UK[3]),0,1);P.j=21*(1-u*u);if(u>=1){once("s",slam);cam.x=U.x+Math.sin(T*70)*1.100*Math.max(0,1-(t-UK[4])*4)}}}}
+   else{P.x=U.x;P.y=U.y;P.dir=-Math.PI/2;once("yl",yell);if(t<UK[3])P.j=21;else{const u=clamp((t-UK[3])/(UK[4]-UK[3]),0,1);P.j=21*(1-u*u);if(u>=1){once("s",slam);cam.x=U.x+Math.sin(T*70)*1.100*Math.max(0,1-(t-UK[4])*4)}}}}
   if(t>(c?1.700:UK[5])){const n=U.n;endU();hud();tell(L(`正義必殺！${n} 個人把貝殼放回去了`,`Power move! ${n} ${n===1?"person":"people"} put shells back`),3200)}}
  /* 附近撿貝殼的人數；人太少時，讓遠處的遊客從畫面外走過來 */
- function ultTick(){let m=0;un=0;ppl.forEach(p=>{const d=Math.hypot(p.x-P.x,p.y-P.y);if(d<UR){m++;if(p.st==="bend")un++}});const w=urdy;urdy=!ride&&!ov&&!intro&&T>=ucd&&(un>=UN||urdy&&un>1);if(urdy&&!w){SD.fx("ultgo");if((S.isUt||0)<3){S.isUt=(S.isUt||0)+1;save();tell(L(`${UN} 個人在撿貝殼！按「必殺技」，叫他們全部放回去`,`${UN} people are taking shells! Press Power to stop them all`),3600)}}
+ function ultTick(){let m=0;un=0;ppl.forEach(p=>{const d=Math.hypot(p.x-P.x,p.y-P.y);if(d<UR){m++;if(p.st==="bend")un++}});const w=urdy;if(sndOn())SD.yload(yk());urdy=!ride&&!ov&&!intro&&T>=ucd&&(un>=UN||urdy&&un>1);if(urdy&&!w){SD.fx("ultgo");if((S.isUt||0)<3){S.isUt=(S.isUt||0)+1;save();tell(L(`${UN} 個人在撿貝殼！按「必殺技」，叫他們全部放回去`,`${UN} people are taking shells! Press Power to stop them all`),3600)}}
   if(!ride&&!ov&&!intro&&m<8&&dAt(P.x,P.y)<40){const p=ppl.find(q=>q!==act&&Math.hypot(q.x-P.x,q.y-P.y)>110);if(p)for(let k=0;k<12;k++){const a=R(0,TAU),d=R(36,72),x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d,e=dAt(x,y);if(e<3.500||e>17)continue;proj(x,y,hAt(x,y),A);if(A[2]>9&&A[0]>-30*dpr&&A[0]<W+30*dpr&&A[1]>0&&A[1]<H+90*dpr)continue;Object.assign(p,person([x,y]));p.d=Math.atan2(P.y-y,P.x-x)+R(-.3,.3);p.dur=R(2,5);p.next=Math.random()<.8?"bend":"squat";break}}ultUI()}
  function ultUI(){const c=Math.max(0,Math.ceil(ucd-T)),k=[c,Math.min(un,UN),urdy,L("a","b")].join();if(k===usig)return;usig=k;const b=$("#isUlt");b.classList.toggle("go",urdy);b.classList.toggle("cd",c>0);b.style.setProperty("--p",c?100-c/UCD*100:urdy?100:Math.min(un,UN)/UN*100);$("#isUltT").textContent=c?L(`${c} 秒`,`${c} s`):urdy?L("必殺技","Power!"):L(`違規 ${Math.min(un,UN)}/${UN}`,`${Math.min(un,UN)}/${UN}`);b.setAttribute("aria-label",$("#isUltT").textContent+(urdy?L("：給我放回去！"," Put it back!"):L("，必殺技還不能用",", power move not ready")))}
  function ultDraw(){if(wav){const u=(T-wav.t)/1;if(u>1||u<0)wav=null;else{proj(wav.x,wav.y,hAt(wav.x,wav.y)+.3,A);const X=A[0],Y=A[1],s=A[3];[0,.14,.28].forEach((d,i)=>{const v=eo((u-d)/(1-d));if(u<d)return;g.globalAlpha=1-u;g.strokeStyle=["#fff","#ffd23f","#ff7a2e"][i];g.lineWidth=(5-4*u)*s*.7;g.beginPath();g.ellipse(X,Y,v*70*s,v*70*s*.4,0,0,TAU);g.stroke()});g.globalAlpha=1}}
