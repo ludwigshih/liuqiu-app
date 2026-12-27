@@ -2,7 +2,7 @@
 
 「只看不拿」貼圖相機網頁 App（海洋保護區經營管理創意提案競賽展示用）。照片與 AI 辨識全部在手機瀏覽器內執行，不會上傳。
 
-網址：https://ludwigshih.github.io/liuqiu-app/　版本：1.14.1（2026-12-26）
+網址：https://ludwigshih.github.io/liuqiu-app/　版本：1.15.0（2026-12-27）
 
 - `index.html`：App 本體（含中英介面、隱私權政策、關於、授權頁）
 - `sw.js`：離線快取（App 本體預先快取；字型與 AI 模型用到才快取）
@@ -21,4 +21,4 @@
 立牌網址參數：`?p=baisha|zhongao|vase|beauty|shanfu|stay`，計次事件為 `site_<地點>` 與 `site_<地點>_h<時段>`；問答事件為 `q_pre_ok/no`、`q_post_ok/no`。
 
 雷聲：「Lightning strike 2」，alexdarek 錄音，CC0 公眾領域貢獻，https://freesound.org/people/alexdarek/sounds/646912/ ；「Lightning Strike」，Turrus 錄音，CC0，https://freesound.org/people/Turrus/sounds/242048/ （剪輯並調整音色）
-- `coin-real.jpg`：開場硬幣實體面。以虛擬面 `coin-v.jpg` 的構圖為底稿製作的仿照片示意畫面，不是實地拍攝的照片，畫面中沒有真實人物
+- `coin-real.jpg`：開場圓球的實體半球。以虛擬面 `coin-v.jpg` 的構圖為底稿製作的仿照片示意畫面，不是實地拍攝的照片，畫面中沒有真實人物
