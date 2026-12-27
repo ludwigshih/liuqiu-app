@@ -1425,7 +1425,7 @@ html:not(#_) #duo{overflow:hidden;background:#0d2733;color:#fff;padding:0;max-wi
 .duT{--lh:min(21.5vw,10.4vh,104px);position:relative;z-index:6;width:100%;max-width:560px;padding:calc(14px + env(safe-area-inset-top)) 16px 0;pointer-events:none}
 html:not(#_) .duT h2{margin:0 auto;width:calc(var(--lh)*4.36);max-width:100%;line-height:0;-webkit-text-stroke:0;text-shadow:none;background:none;border:0;padding:0}
 .duL{display:block;height:var(--lh);width:auto;overflow:hidden!important;filter:drop-shadow(0 .045em 0 #0b2a3a) drop-shadow(0 6px 12px rgba(6,20,30,.35));font-size:var(--lh)}.duL+.duL{margin:-.06em 0 0 auto}
-html:not(#_) #duo .duL>g[fill="#fff"]{fill:#fff}html:not(#_) #duo .duL .qiu>g[stroke="#fff"]{stroke:#fff}html:not(#_) #duo .duL .gq>g[stroke]{stroke:#ffd23f}
+html:not(#_) .duL[data-l="0"]>g[fill]>path:nth-child(n+3),html:not(#_) .duL[data-l="1"]>.qiu,html:not(#_) .duL[data-l="1"]>g[fill]>path:nth-child(-n+2){display:none}html:not(#_) #duo .duL>g[fill="#fff"]{fill:#fff}html:not(#_) #duo .duL .qiu>g[stroke="#fff"]{stroke:#fff}html:not(#_) #duo .duL .gq>g[stroke]{stroke:#ffd23f}
 html:not(#_) .duE{margin:9px 0 0;text-align:center;font:800 17px/1.3 system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#ffe9a3;text-shadow:0 1px 4px rgba(6,20,30,.55)}html:not(#_) .duK{margin:1px 0 0;text-align:center;font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(6,20,30,.6)}
 html:not(#_) #duT{outline:0}
 .duS{position:relative;z-index:1;flex:1;width:100%;min-height:190px;display:flex;align-items:center;justify-content:center;perspective:1100px;cursor:grab;touch-action:none}.duS:active{cursor:grabbing}
@@ -2001,7 +2001,7 @@ window.__SRCX=[["TVBS 新聞", "TVBS News"], ["海大程一駿", "I-Jiunn Cheng,
 {
 const $=s=>document.querySelector(s);
 const H0=location.hash.slice(1);
-const APP={ver:"1.15.1",updated:"2026-12-26",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
+const APP={ver:"1.15.2",updated:"2026-12-26",url:"https://ludwigshih.github.io/liuqiu-app/",repo:"ludwigshih/liuqiu-app"};
 const L=(zh,en)=>window.__lang==="en"?en:zh;
 const STK=[
  {g:"top",t:"小琉球你了！\n貝殼是寄居蟹的家",k:0},{g:"top",t:"寄居蟹：房貸還沒繳完\n你就要搬走我家？",k:0},
@@ -3934,7 +3934,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-jtab]"),g=
 {const h=H0;if(h==="snap"||h==="demo"){S.onb=1;save();setTimeout(()=>window.__snap(h==="demo"?"demo":""),300)}else if(["judge","stats","kids","pledge","help","talk","cert"].includes(h)){S.onb=1;save();setTimeout(()=>openPage(h),300)}else if(h==="isle"||h==="data"){S.onb=1;save();setTimeout(()=>window.__isle(h==="data"?"tur":""),300)}else if(h==="story"){S.onb=1;save();setTimeout(openStory,300)}}
 /* ---------- 一體兩面：旋轉地球。用程式逐格轉，不靠 CSS 動畫，所以關閉動畫的裝置也看得到 ---------- */
 {const Z=$("#duo"),soft=()=>window.__RM.matches,en=window.__lang==="en";
- const LG=document.querySelector(".logo-big svg").outerHTML;Z.innerHTML=`<div class="duB r"></div><div class="duB v"></div><div class="duT"><h2 id="duT" tabindex="-1" data-focus aria-label="小琉球你了！" translate="no">${["-20 -20 2990 1040","3030 -20 2540 1040"].map((b,i)=>LG.replace('class="logosvg"','class="duL"').replace(/viewBox="[^"]*"/,`viewBox="${b}"`).replace("<svg",`<svg data-l="${i}"`)).join("")}</h2><p class="duE" lang="en" translate="no">Leave It to Liuqiu!</p><p class="duK">${L("同一座小琉球，實體和虛擬一體兩面","One island, two sides: real and virtual")}</p></div>
+ const LG=document.querySelector(".logo-big svg").outerHTML;Z.innerHTML=`<div class="duB r"></div><div class="duB v"></div><div class="duT"><h2 id="duT" tabindex="-1" data-focus aria-label="小琉球你了！" translate="no">${["-20 -20 3100 1040","3030 -20 2540 1040"].map((b,i)=>LG.replace('class="logosvg"','class="duL"').replace(/viewBox="[^"]*"/,`viewBox="${b}"`).replace("<svg",`<svg data-l="${i}"`)).join("")}</h2><p class="duE" lang="en" translate="no">Leave It to Liuqiu!</p><p class="duK">${L("同一座小琉球，實體和虛擬一體兩面","One island, two sides: real and virtual")}</p></div>
   <div class="duS" aria-hidden="true"><div class="duH"></div><div class="duC"></div></div>
   <div class="duP"><p class="duHn">${L("轉動地球，點哪一半就進哪個世界","Spin the globe, then tap a world to enter")}</p><div class="duG"><button type="button" data-u="r">${L("實體抓拍","Real catch")}<b aria-hidden="true">›</b><small>${L("進 App，用相機玩","The app and your camera")}</small></button><button type="button" data-u="v">${L("虛擬抓拍","Virtual catch")}<b aria-hidden="true">›</b><small>${L("進立體小琉球玩","On the 3D island")}</small></button></div><p class="duD"></p><p class="duN"></p></div>`;
  const C=Z.querySelector(".duC"),BV=Z.querySelector(".duB.v"),SH=Z.querySelector(".duH"),ST=Z.querySelector(".duS"),DD=Z.querySelector(".duD");/* 兩張圖各包住半顆球：正面實體、背面虛擬，交界處海平面同高，所以接得起來 */
